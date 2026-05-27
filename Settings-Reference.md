@@ -106,7 +106,7 @@ Full table of every DSCT setting, organized by submenu.
 | Corpse Collision | Off | Defeated tokens block forced movement |
 | Crooked Push/Pull | Off | Paths can bend around obstacles |
 | Corner Cutting Mode | Collide | Diagonal behavior at corners |
-| Ignore Ally Movement | Off | Hero tokens do not block each other's movement |
+| Ignore Ally Movement | Off | Small allies can avoid forced movement caused by their allies. |
 
 ---
 
