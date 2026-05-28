@@ -32,6 +32,7 @@ Taunted is automatically removed when:
 | Setting | What It Does |
 |---|---|
 | Enable Conditions System | Master toggle; disables Taunted enforcement if off |
+| Taunted Effect Icon | Icon used for the Taunted active effect; change with the file picker |
 | Illegal Movement Mode | Block (hard stop) or Allow (soft warning message) |
 
 ## Notes

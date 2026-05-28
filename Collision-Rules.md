@@ -10,7 +10,7 @@ When a forced movement path hits an obstacle, the engine either stops the token,
 Walls block forced movement completely. The token stops at the last open square before the wall. Wall Builder walls can be breakable; see [Wall Builder](Wall-Builder) for how materials work.
 
 **Other tokens (collision damage)**
-When a moving token's path crosses another token's square, the moving token stops and both tokens may take collision damage. The damage amount depends on the remaining distance of the move at the point of impact.
+When a moving token's path crosses another token's square, the moving token stops and both tokens may take collision damage. The damage amount depends on the remaining distance of the move at the point of impact. The **Collision Damage** dropdown in the FM Panel controls who takes damage: you can suppress it for the mover, the obstacle, or both.
 
 **Tiles (obstacle tiles)**
 Certain tiles on the canvas are flagged as obstacles. Tokens colliding with obstacle tiles behave similarly to wall collisions.

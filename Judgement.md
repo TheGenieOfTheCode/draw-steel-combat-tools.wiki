@@ -34,6 +34,7 @@ Apply the Judged condition via the [Damage & Conditions Panel](../conditions/Dam
 | Setting | What It Does |
 |---|---|
 | Enable Judgement | Toggle all Judgement automation on/off |
+| Judged Effect Icon | Icon used for the Judged active effect; change with the file picker |
 | Judgement Bane Lock Duration | Seconds the roll button is locked after the bane pill appears (0 to disable) |
 
 ## Notes

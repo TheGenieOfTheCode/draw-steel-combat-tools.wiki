@@ -32,6 +32,7 @@ Toggle I'm No Threat off (run the macro again while in disguise) to restore the 
 | Setting | What It Does |
 |---|---|
 | Enable I'm No Threat | Toggle the automation on/off |
+| I'm No Threat Effect Icon | Icon used for the I'm No Threat active effects; change with the file picker |
 
 ## Notes
 

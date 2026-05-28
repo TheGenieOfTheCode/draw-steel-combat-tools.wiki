@@ -43,6 +43,8 @@ The grabber's speed is reduced while grabbing a target of equal or larger size (
 | Setting | What It Does |
 |---|---|
 | Enable Grab | Master toggle for grab automation |
+| Grabbed Effect Icon | Icon used for the Grabbed active effect on the target; change with the file picker |
+| Grabber Effect Icon | Icon used for the Grabber active effect on the grabbing token; change with the file picker |
 | Director Bypasses Size Checks | Allows grabbing any size target |
 | Restrict Grab Buttons to Director | Players cannot initiate grabs |
 

@@ -35,6 +35,7 @@ Marked is removed when:
 | Setting | What It Does |
 |---|---|
 | Enable Mark | Toggle Mark automation on/off |
+| Marked Effect Icon | Icon used for the Mark active effect; change with the file picker |
 
 ## Notes
 

@@ -25,9 +25,9 @@ All currently targeted tokens. Target as many tokens as you like before hitting 
 | Movement type | Push, Pull, or Slide |
 | Distance | How many squares to move (horizontal) |
 | Vertical Distance | Optional height component (see [Vertical Movement](Vertical-Movement-and-Falls)) |
-| Fall Reduction | Bonus squares subtracted from fall damage |
+| Fall Reduction | Bonus squares subtracted from fall damage (stacks with the target's Agility) |
+| Collision Damage | Who takes damage on impact: **All Take Damage** (default), **Moved Takes No Damage**, **Obstacles Take No Damage**, or **No Collision Damage** |
 | No Fall Damage | Target takes zero fall damage this move |
-| No Collision Damage | Target takes zero damage from hitting creatures/objects |
 | Ignore Stability | Bypass the target's Stability defense |
 | Fast Auto-Path | Skip the direction-picker for Push/Pull and go straight-line automatically |
 | Execute button | Run the movement; label shows the full move (e.g., "Execute Push 3") |

@@ -36,6 +36,7 @@ Frightened is automatically removed when:
 | Setting | What It Does |
 |---|---|
 | Enable Conditions System | Master toggle; disables Frightened enforcement if off |
+| Frightened Effect Icon | Icon used for the Frightened active effect; change with the file picker |
 | Illegal Movement Mode | Block (hard stop) or Allow (soft warning message) |
 
 ## Notes
