@@ -39,6 +39,7 @@
 
 **Squad Labels**
 - [Squad Labels](Squad-Labels)
+- [Floating Squad HUD](Squad-HUD)
 
 ---
 
