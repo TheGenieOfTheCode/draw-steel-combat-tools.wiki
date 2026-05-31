@@ -40,6 +40,7 @@
 **Squad Labels**
 - [Squad Labels](Squad-Labels)
 - [Floating Squad HUD](Squad-HUD)
+- [Squad Simultaneous Turns](Squad-Simultaneous-Turns)
 
 ---
 
@@ -63,3 +64,5 @@
 - [Settings Reference](Settings-Reference)
 - [Macro Reference](Macro-Reference)
 - [Module API](Module-API)
+- [Enrichers](Enrichers)
+- [Combat Logs](Combat-Logs)
