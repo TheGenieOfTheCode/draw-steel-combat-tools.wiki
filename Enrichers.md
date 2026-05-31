@@ -54,7 +54,7 @@ Teleport 7 squares with a red particle effect over 1.2 seconds, labeled "Blink S
 ```
 [[/teleport @spend+5]]
 ```
-Distance scales with Malice spent. Useful in Malice ability descriptions.
+Distance scales with Malice/Heroic Resources spent. Useful in some Malice features and particularly some level 1 class features.
 
 ### Shift-Click
 
