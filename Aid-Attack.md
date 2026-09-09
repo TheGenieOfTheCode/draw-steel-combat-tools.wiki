@@ -12,7 +12,7 @@ Target the ally you want to assist before running the macro. The edge is applied
 
 The targeted ally has edge on their next attack roll. When the roll is made, the effect is automatically removed. It is also removed at the end of combat.
 
-The edge appears as a named pill in the roll dialog (requires Roll Dialog Pills to be enabled).
+The edge appears as a named modifier in the roll dialog (requires the Alternative Ability Roll UI to be enabled).
 
 ## Settings
 

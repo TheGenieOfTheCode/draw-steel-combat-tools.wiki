@@ -1,54 +1,94 @@
 # Grab System
 
-Automates the full Draw Steel grab workflow: initiating a grab, applying the grabbed condition, moving grabbed tokens with the grabber, and resolving escapes. The 
+Automates the whole grab: making the attempt, applying both sides of the condition, dragging the grabbed creature along when the grabber moves, repositioning it, and ending the grab when it should end.
 
-**Grab Panel.** A panel that lists all active grabs in the scene.
+> **Visual coming soon**
 
-## Initiating a Grab
+## The Grab Panel
 
-1. Control your source token and target the token to grab.
-2. Click **New Grab** in the Grab Panel, or use the grab macro from the compendium.
-3. Roll the Grab ability. DSCT reads the result tier automatically.
-4. On T2, the target's free strike button appears in chat; confirm or cancel the grab in the panel. On T3 the grab is applied immediately.
+Grabs are managed from the **Active Grabs** section of the [Damage & Conditions panel](Damage-and-Conditions-Panel). The **Grab** toolbar button opens that panel with the section already expanded.
+
+Every active grab in the scene is listed there, with controls to reposition the grabbed creature or end the grab.
+
+## Making a Grab
+
+1. Select the grabbing token and target the creature you want to grab.
+2. Use the Grab ability, or the grab macro from the compendium.
+3. DSCT reads the result tier automatically.
+
+On a tier 2 result the target gets a free strike first, and the grab waits in the panel for you to confirm or cancel it. On a tier 3 result the grab applies immediately.
+
+You can also apply a grab directly from the panel, which skips the check entirely. That button can be restricted to the Director.
 
 ## Size Restrictions
 
-A creature can grab targets of equal or smaller size. If the grabber's Might is 2 or higher, they can target creatures with a size equal to or less than their Might score instead. The Director can bypass size checks entirely in settings.
+You can grab creatures of your size or smaller. If your Might is 2 or higher, you can instead grab creatures with a size up to your Might score.
 
-## Grabber Movement
+Holding **Shift** bypasses the size check for a single grab, and the Director can be exempted from it permanently in settings.
 
-When a grab is active, the grabbed token automatically follows the grabber's movement on the canvas.
+## Grabbing More Than One Creature
 
-## Escape Attempts
+By default a creature can hold one grab at a time. Three things can raise that limit, and the highest wins:
 
-When a grabbed token attempts to escape, a free strike opportunity appears in chat for the grabber. If the escape succeeds, the grab ends automatically.
+- **Traits and abilities.** A creature whose features include things like Several Arms, Four-Armed Martial Arts, Ribcage Chomp, or Multiple Tongues can hold the number that feature allows. Multilimb raises the cap by one per copy, and Growing Ferocity combined with Boren raises it once the hero's primary characteristic reaches 2.
+- **An active effect.** Setting the flag `flags.draw-steel-combat-tools.maxGrabs` on an actor raises its cap directly, which is how you handle anything the trait list does not cover.
+- **The ability being used.** An ability that grabs several targets at once raises the cap for that use, so a multi-target grab holds everything it caught.
+
+When a creature is already at its limit, the grab is refused with a notice naming how many it can hold.
+
+## While the Grab Is Active
+
+The grabbed creature has speed 0, cannot be force moved by anything except the creature holding it, cannot use the Knockback maneuver, and takes a bane on abilities that do not target its grabber.
+
+The grabber's speed is halved if the creature it is holding is the same size or larger.
+
+When the grabber moves, the grabbed creature comes along automatically.
+
+## Repositioning
+
+The grabber can use a maneuver to move the grabbed creature to an unoccupied space next to itself. Use the reposition control on the grab's row in the panel, and pick the square through the usual [picker](Target-Pickers), which lights only the legal squares next to the grabber.
 
 ## Knockback Guard
 
-While grabbed, the target cannot be knocked back or moved by forced movement (the grab physically prevents it). The Director can override this per-move using the **No Knockback Guard** toggle in the FM panel.
+A grabbed creature cannot be knocked back, because the grab is physically holding it in place. Forced movement aimed at it is refused, and the Director can override that for a single move with the **No Knockback Guard** toggle in the forced movement panel.
 
-## Speed Reduction
-
-The grabber's speed is reduced while grabbing a target of equal or larger size (per Draw Steel rules). This is tracked as a condition on the grabber token.
+The reverse also matters: a grabber who is force moved away from the creature it holds loses the grab, since they are no longer adjacent.
 
 ## Ending a Grab
 
-- The grabbed token successfully escapes.
-- Either the grabber or grabbed token is teleported.
-- Either token is defeated.
-- The Director clicks **End Grab** in the Grab Panel.
+A grab ends when:
+
+- The grabbed creature escapes with the Escape Grab maneuver
+- Either creature teleports
+- Forced movement separates them so they are no longer adjacent
+- The grabber releases, which costs nothing
+- Either token is defeated
+- The grab is ended from the panel
+
+Escape Grab takes a bane if the creature holding you is a larger size than you are. That bane appears by name in the roll dialog, with a line to the grabber. See [Visible Modifiers](Visible-Modifiers).
 
 ## Settings
 
 | Setting | What It Does |
 |---|---|
-| Enable Grab | Master toggle for grab automation |
-| Grabbed Effect Icon | Icon used for the Grabbed active effect on the target; change with the file picker |
-| Grabber Effect Icon | Icon used for the Grabber active effect on the grabbing token; change with the file picker |
-| Director Bypasses Size Checks | Allows grabbing any size target |
-| Restrict Grab Buttons to Director | Players cannot initiate grabs |
+| Grab | Master toggle for grab automation |
+| Show Grab Button | Show or hide the toolbar button |
+| Grabbed Effect Icon | Icon for the Grabbed effect on the target |
+| Grabber Effect Icon | Icon for the Grabber effect on the grabbing token |
+| Director Bypasses Size Check | Exempts the Director from size restrictions on grab and knockback |
+| Restrict Automatic Grab Buttons to Director | Hides the check-skipping Apply Grab and End Grab buttons from players |
+| Allow Illegal Movement | Lets tokens move even when a condition should prevent it, with a reminder instead of a block |
 
 ## Notes
 
-- Grab state is stored as active effects on the tokens, so it survives a page reload. The in-memory tracking is rebuilt automatically when the canvas loads.
-- The grab panel is accessible to players if the Director enables it.
+- Grab state lives in active effects on the tokens, so it survives a reload. The in-memory tracking rebuilds itself when the canvas loads.
+- Both sides of the grab carry the full rules text in their effect description, so players can read what applies to them.
+
+## Related Pages
+
+- [Damage & Conditions Panel](Damage-and-Conditions-Panel)
+- [Visible Modifiers](Visible-Modifiers)
+- [Push, Pull, and Slide](Push-Pull-Slide)
+- [Teleport](Teleport)
+- [Target Pickers](Target-Pickers)
+- [Settings Reference](Settings-Reference)

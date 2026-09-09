@@ -19,11 +19,13 @@ The Wall Builder has seven modes, selected by the tabs at the top of the panel.
 Place new wall squares on the canvas.
 
 1. Select a **Material** from the dropdown (Glass, Wood, Stone, Metal, or any custom materials you have configured).
-2. Optionally set **Height Bottom** and **Height Top** if the Wall Height module is active.
+2. Optionally set **Height Bottom** and **Height Top** to confine the wall to a range of elevations.
 3. Check **Stable** if the wall cannot be broken by collision damage.
 4. Check **Invisible** if the wall tiles should be hidden from players (walls still block movement and sight).
 5. Click grid squares on the canvas to toggle them on (green highlight) or off.
 6. Press **Enter** or click **Confirm** to build. Press **Escape** or right-click to cancel.
+
+While you are picking squares, a bar appears at the top of the screen with Confirm and Cancel buttons. The Wall Builder panel stays visible throughout, and an eye button in the bar hides or restores the rest of the interface. That choice is remembered for the session.
 
 ---
 
@@ -46,6 +48,8 @@ Damage a wall square so it is no longer restrictive but still exists visually.
 3. Clicking a square that is already broken shows "Already Broken."
 4. Multiple break operations can be undone as a group.
 
+Breaking a wall that is a **door** also hides the door. It is converted into a secret door, so it stops offering a door control on the map, and its original type is remembered. A broken door no longer blocks movement, which is what you want from a doorway someone has just smashed through.
+
 ---
 
 ### Fix
@@ -55,6 +59,8 @@ Repair broken wall squares back to their original intact state.
 1. Click broken squares (shown in blue) to mark them for repair.
 2. Intact squares appear dimmed and cannot be selected.
 3. Press **Enter** or **Confirm** to restore. Height information and restrictions are fully restored.
+
+A door that was hidden by breaking turns back into the door it was, of the same type it started as.
 
 ---
 
@@ -105,7 +111,16 @@ Open the **Material Settings** menu (gear icon in the panel) to configure each m
 - **Restrictions**: Which of move / sight / light / sound this material blocks while intact.
 - **Icon**: The tile graphic used for this material.
 
-The four base materials (Glass, Wood, Stone, Metal) are always present. Click **Add Material** to create custom materials. Click **Reset Settings** to restore all defaults.
+The four base materials are always present, and start with these values:
+
+| Material | Cost | Damage |
+|---|---|---|
+| Glass | 1 | 3 |
+| Wood | 3 | 5 |
+| Stone | 6 | 8 |
+| Metal | 9 | 11 |
+
+Click **Add Material** to create custom materials. Click **Reset Settings** to restore all defaults.
 
 ---
 
@@ -123,4 +138,5 @@ Use this for batch operations on connected wall structures (convert, fix, transm
 
 - The Wall Builder button is GM-only by default and cannot be shown to players.
 - Walls placed with the Wall Builder appear as tiles on the Tiles layer. They will be exported with the scene.
-- The Wall Height module is required for height-based wall features (Height Bottom / Height Top fields are hidden when the module is not active).
+- Height Bottom and Height Top are always available. DSCT stores them in the same flags the Wall Height module uses and reads them itself when working out collisions, so that module is not required, though it will honor the same values if you have it.
+- Tags on wall tiles are shared with Tagger, so tagging a wall broken from elsewhere is picked up the same way.

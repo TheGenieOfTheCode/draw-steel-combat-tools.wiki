@@ -9,6 +9,8 @@ When a forced movement path hits an obstacle, the engine either stops the token,
 **Walls (hard stop)**
 Walls block forced movement completely. The token stops at the last open square before the wall. Wall Builder walls can be breakable; see [Wall Builder](Wall-Builder) for how materials work.
 
+An **open door** is not an obstacle. A token can be pushed straight through a doorway standing open, while a closed or locked one still stops it. The same holds for doors that have been converted into Wall Builder tiles: such a tile is passable only when every wall making it up is an open door, so a partly built or stubbed out door stays solid.
+
 **Other tokens (collision damage)**
 When a moving token's path crosses another token's square, the moving token stops and both tokens may take collision damage. The damage amount depends on the remaining distance of the move at the point of impact. The **Collision Damage** dropdown in the FM Panel controls who takes damage: you can suppress it for the mover, the obstacle, or both.
 
@@ -17,6 +19,12 @@ Certain tiles on the canvas are flagged as obstacles. Tokens colliding with obst
 
 **Elevation overlap**
 At the wrong elevation, tokens that would otherwise be in each other's path do not collide. Collision only triggers when tokens are at overlapping elevations.
+
+## Elevation Steps
+
+A token being force moved normally climbs a one square rise without noticing it. With **Collide on 1-Square Elevation Steps** enabled, moving into a square one elevation higher counts as a collision instead, so shoving someone into a low ledge hurts them. Steps down are unaffected.
+
+That setting lives in the Draw Steel Terrain Designer section of the compatibility settings, since that is usually where terrain of this shape comes from.
 
 ## Corner Cutting
 
@@ -51,7 +59,12 @@ Some paths may require placing a token in a blocked space (for example, a large 
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Corner Cut Mode | Collide | How to handle diagonal corners: Block or Collide |
-| Allow Crooked Push/Pull | Off | Let paths bend around obstacles instead of hard-stopping |
-| Allow Illegal Movement | Off | Permit landing in blocked squares when no valid square exists |
-| Friendly Fire Confirmation | On | Warn before a move hits an allied token |
+| Corner Cut Movement | Collide | Whether a diagonal clipping a wall corner collides, or is disallowed outright |
+| Wiggly Lines for Push/Pull | Off | Lets push and pull bend instead of holding a straight line. Deliberately against the rules |
+| Allow Illegal Movement | Off | Lets tokens move under conditions that should forbid it, with a reminder instead of a block |
+| Friendly Fire Confirmation | On | Warn before a move collides with an allied token |
+| Allow Allies to Dodge | Off | Smaller allies can step out of the way through a chat prompt. Requires Friendly Fire Confirmation |
+| Corpses Block Movement | Off | Defeated tokens act as indestructible obstacles |
+| Collide on 1-Square Elevation Steps | Off | A one square rise collides instead of being climbed |
+| Negative Elevation Blocks FM | On | Tokens below elevation 0 count as burrowing and cannot be force moved |
+| Status Determines Movement Mode | Off | The Burrow and Fly statuses alone decide movement mode, whatever the elevation |

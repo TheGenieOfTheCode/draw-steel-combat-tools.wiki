@@ -27,9 +27,11 @@ The full DSCT API is available at `game.modules.get('draw-steel-combat-tools').a
 
 | Function | Description |
 |---|---|
-| `api.teleport(tokenId, position)` | Teleport a token to a position |
-| `api.burstTeleport(options)` | Teleport all tokens in a burst radius |
-| `api.teleportUI()` | Open the Teleport picker |
+| `api.teleport(options)` | Run a teleport. Called with nothing, it opens the panel instead |
+| `api.burstTeleport(options)` | Teleport every token within a burst radius, one at a time |
+| `api.teleportUI()` | Open or close the Teleport panel |
+
+`api.teleport()` takes `distance`, `sourceId`, `targetId`, `mode` (`normal`, `swap`, or `adjacent`), `animate`, `colorHex`, and `duration`. See [Teleport](Teleport).
 
 ---
 
@@ -92,7 +94,7 @@ The full DSCT API is available at `game.modules.get('draw-steel-combat-tools').a
 |---|---|
 | `api.installMacros()` | Install the macro compendium |
 | `api.distributeAbilities()` | Add DSCT abilities to all actors |
-| `api.fall(tokenId, distance)` | Trigger a fall for a token |
+| `api.fall(token, targetElev, options)` | Drop a token to an elevation, applying fall damage |
 | `api.parsePowerRollState(message)` | Parse power roll state from a chat message |
 | `api.applyRollMod(options)` | Apply a roll modifier |
 | `api.applyFrightened(options)` | Apply the Frightened condition |
@@ -102,11 +104,43 @@ The full DSCT API is available at `game.modules.get('draw-steel-combat-tools').a
 
 ---
 
+## Pickers and Overlay
+
+| Function | Description |
+|---|---|
+| `api.pickerOverlay.begin(options)` | Start the shared picker chrome, returning a handle |
+| `api.pickerOverlay.end(focus)` | End it, optionally panning to a world point |
+| `api.colorTokenPicker(options)` | Run a token picker with per-token colors |
+
+The handle returned by `begin` carries `setStatus`, `flashWarning`, `setTokens`, `setHoleRects`, `setReady`, and `end`. See [Target Pickers](Target-Pickers).
+
+---
+
+## Visible Modifiers
+
+| Function | Description |
+|---|---|
+| `api.rollDialog.addPill(app, options)` | Add a modifier to an open roll dialog |
+| `api.damagePills.registerProvider(fn)` | Register a provider of extra damage modifiers |
+| `api.damagePills.open(config)` | Open the damage modifier editor directly |
+| `api.damagePills.fold(base, pills)` | Compute the final amount from a base and a modifier list |
+| `api.damagePills.displayList(pills)` | Resolve a modifier list into what should be shown |
+| `api.damagePills.pillType(pills)` | Read the damage type a modifier list overrides to |
+| `api.damagePills.typeLabel(type)` | Localized label for a damage type |
+
+A provider is called with the chat message and returns `{ opId, pill }` entries. An `opId` of `'*'` fans one modifier across every damage row in the message. See [Visible Modifiers](Visible-Modifiers).
+
+---
+
 ## Conditions (Advanced)
 
 | Function | Description |
 |---|---|
 | `api.setRollDialogLock(app, locked, reasons)` | Lock or unlock a roll dialog |
+| `api.bypassNextFmGate()` | Let the next forced movement skip its gating checks |
+| `api.isFMActive()` | Whether a forced movement is currently running |
+| `api.deathTrackerExcludedTypes` | Actor types the death tracker leaves alone |
+| `api.socket` | The module socket, once it is registered |
 
 ---
 

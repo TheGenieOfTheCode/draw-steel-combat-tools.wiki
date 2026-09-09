@@ -58,9 +58,9 @@ See [Triggered Actions](../triggered-actions/Triggered-Actions) for feature deta
 
 ## Ability Automation
 
-Controls Judgement, Mark, Aid Attack, I'm No Threat, Hesitation Is Weakness, Crossfade, and Purifying Fire. Also controls the roll dialog pill UI, target picker, and ability range enforcement.
+Controls Judgement, Mark, Aid Attack, I'm No Threat, Hesitation Is Weakness, Crossfade, and Purifying Fire. Also controls the Alternative Ability Roll UI, target picker, and ability range enforcement.
 
-Key options: individual toggles for each automation, bane lock duration, auto-confirm target selection, roll dialog pills, and range enforcement with Director bypass.
+Key options: individual toggles for each automation, bane lock duration, auto-confirm target selection, visible modifiers, and range enforcement with Director bypass.
 
 See [Ability Automation](../ability-automation/Judgement) for feature details.
 

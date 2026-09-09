@@ -1,0 +1,145 @@
+# Visible Modifiers
+
+Visible Modifiers is the system that shows every edge, bane, bonus, penalty, and multiplier by name, both in the roll dialog and in chat, so you can see exactly what went into a number and change your mind afterwards.
+
+> **Visual coming soon**
+
+An individual entry is called a **modifier**. It carries a name, an amount, and often a source token, and most of them can be clicked to switch off.
+
+> **Draw Steel: Target Damage is required for most of this.**
+>
+> Visible Modifiers is built on top of [Draw Steel: Target Damage](Target-Damage-Integration), and that is where the system actually lives. Without it, the roll dialog still lists modifiers by name, but nothing survives the roll: there are no modifiers under a result in chat, nothing to toggle after the fact, and no modifier editors. If you want the system described on this page, make sure you are using [Draw Steel: Target Damage](Target-Damage-Integration).
+
+## Where Modifiers Appear
+
+| Place | What you see | Requires |
+|---|---|---|
+| Roll dialog | Every edge and bane that applies to this roll, listed by name | Alternative Ability Roll UI |
+| Under a power roll in chat | Each target's modifiers, with the tier updating as you toggle them | Power Roll Modifiers in Chat, plus Draw Steel: Target Damage |
+| Under a damage button in chat | Halves, doubles, bonuses, surges, and damage type changes | Modifier Damage Editor, plus Draw Steel: Target Damage |
+
+## In the Roll Dialog
+
+The **Alternative Ability Roll UI** replaces the standard ability roll window. Instead of the simple edge and bane dropdowns, you get the individual reasons, so a roll at two banes tells you which two.
+
+Modifiers are worked out per target, so a single roll against three enemies can show a different set for each one. DSCT finds these on its own:
+
+| Modifier | Effect | Source |
+|---|---|---|
+| Weakened | Bane | The roller's condition |
+| Restrained | Bane | The roller's condition |
+| Prone | Bane | The roller's condition |
+| Grabbed | Bane | The grabbing token |
+| Frightened | Bane | The token you are frightened of |
+| Taunted | 2 banes | The taunting token |
+| Adjacent Enemy | Bane on a ranged ability | The adjacent token |
+| Size (Grabber larger) | Bane on the Escape Grab maneuver, when whatever has hold of you is a larger size than you are | The grabbing token |
+| Target Restrained | Edge | The target |
+| Target Surprised | Edge | The target |
+| Target Frightened | Edge | The target |
+| Flanking | Edge | The flanking ally |
+| High Ground | Edge | Elevation difference |
+| Judgement | Bane | The Censor who judged |
+
+Active Effects that write to `power.roll.edges` or `power.roll.banes` also appear, named after the effect, which is how [Aid Attack](Aid-Attack) and [Mark](Mark) show up.
+
+Some of these are situational rules that the system does not apply automatically. They are presented rather than forced, so you can switch one off before rolling if it should not apply.
+
+## In Chat
+
+With [Draw Steel: Target Damage](Target-Damage-Integration) active, the modifiers travel with the roll into the chat message and appear under each target's result.
+
+Click a modifier to switch it off. The tier is recalculated immediately and retroactively, so a bane you should not have taken can be removed after the fact without rerolling. Click it again to switch it back on. Modifiers that were already disabled in the roll dialog stay visible in chat as crossed out, so nothing silently disappears.
+
+Damage modifiers get the same treatment under each damage button, colored by what they do, with a live total. Surges show as the amount they add.
+
+### Which Modifiers Travel
+
+An ability that rolls damage and also has a [flat damage effect](Flat-Effects) produces two damage rows against the same target. Those are two separate instances of damage, and most modifiers stay in the one you added them to.
+
+| Modifier | Scope |
+|---|---|
+| Bonus, penalty, damage type | The row you added it to, and nothing else |
+| Surge | Rolled damage only, where the rules allow it to be spent |
+| Half, Double | Every damage row of the ability against that target |
+
+Halves and doubles travel because they usually come from something affecting the target rather than the attack, such as a resistance or a trigger halving what the target takes. Halving damage should halve all of it, so toggling one off in either row switches it off everywhere.
+
+Rolled damage still shares modifiers between its own tiers, so a bonus survives a retroactive tier change.
+
+## The Editors
+
+The system's own edit roll and edit damage windows are replaced by compact editors in the same style.
+
+- **Modifier Roll Editor** handles the power roll. Anything you add there becomes a removable modifier under the roll.
+- **Modifier Damage Editor** handles damage, including surge spending and damage type changes.
+
+Both open from the cog on a row. The **Add Modifier** dialog inside them offers halve, double, bonus, penalty, surge, and damage type. Surge appears only where surges can legally be spent.
+
+If you mostly want to add one thing and get out, turn on **Cog Opens Add Modifier Directly**. The cog then jumps straight to the Add Modifier dialog, and holding **Shift** while clicking it still opens the full editor.
+
+Editors and chat toggles are available to any player while a Director is online, not just the Director.
+
+## Sources and Lines
+
+A modifier that came from a specific token remembers which one. Hovering the modifier highlights that token on the canvas and draws a line to it, so a table full of minions does not become a guessing game about who is flanking whom.
+
+| Line | Meaning |
+|---|---|
+| Dashed line in your player color | The usual case, drawn between the modifier's source and the token it affects |
+| Thick black and gold line | The Primary Attacker modifier on a squad attack |
+
+Modifiers that describe something about the attacker, such as Flanking, Grabbed, Taunted, and Adjacent Enemy, draw from the ability's owner rather than from the target. When a modifier has two sources, such as a flanking pair inside a squad, the line is drawn between the two of them.
+
+## Damage Multipliers
+
+Half and double damage are modifiers like any other, which means the order they were added in normally matters. Two settings change that:
+
+- **Damage Multiplier Override** makes halves and doubles always apply last, after every bonus, penalty, and surge, regardless of when they were added.
+- **No Multiplier Stacking** makes a second Half (or a second Double) do nothing. It stays visible but renders dimmed, so you can see that it was there and that it did not count.
+
+When multipliers are in play, the damage button's label picks up a short suffix noting them.
+
+## Squad Attacks
+
+When a minion squad attacks, the contribution of each minion shows up as damage modifiers: a **Primary Attacker** modifier naming the minion who acted, and a **Free Strike** modifier for each additional minion joining in. See [Squad Labels](Squad-Labels).
+
+## For Module Developers
+
+Other modules can contribute their own modifiers.
+
+| Function | Description |
+|---|---|
+| `api.rollDialog.addPill(app, options)` | Add a modifier to the current roll dialog |
+| `api.damagePills.registerProvider(fn)` | Register a function that returns extra damage modifiers for a message |
+
+A provider is called with the chat message and returns a list of `{ opId, pill }` entries. Using `'*'` as the `opId` fans that modifier across every damage row in the message, which is the right shape for something that applies to the whole ability rather than to one target.
+
+See [Module API](Module-API) for the full surface.
+
+## Settings
+
+| Setting | What It Does |
+|---|---|
+| Alternative Ability Roll UI | Replaces the ability roll window with the named modifier version |
+| Power Roll Modifiers in Chat | Shows each target's power roll modifiers under their result |
+| Modifier Roll Editor | Replaces the edit roll window with the compact editor |
+| Modifier Damage Editor | Replaces the edit damage window with the compact editor |
+| Cog Opens Add Modifier Directly | Skips the editor window and opens Add Modifier straight away |
+| Damage Multiplier Override | Half and double always apply after bonuses, penalties, and surges |
+| No Multiplier Stacking | Duplicate halves or doubles have no effect and render dimmed |
+
+## Notes
+
+- Visible Modifiers requires the Ability Automation master toggle to be enabled.
+- Flat damage rows get their own modifiers, kept separate from the rolled damage on the same ability. See [Flat Effects](Flat-Effects).
+
+## Related Pages
+
+- [Target Damage Integration](Target-Damage-Integration)
+- [Flat Effects](Flat-Effects)
+- [Aid Attack](Aid-Attack)
+- [Mark](Mark)
+- [Judgement](Judgement)
+- [Module API](Module-API)
+- [Settings Reference](Settings-Reference)

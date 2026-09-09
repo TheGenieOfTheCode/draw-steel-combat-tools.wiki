@@ -13,7 +13,7 @@ DSCT validates that the source actor has the Mark ability before applying. If th
 While a target is Marked:
 
 - Allies of the Tactician gain edge on attack rolls targeting the marked creature.
-- The edge is injected automatically into the roll dialog as a named pill.
+- The edge is injected automatically into the roll dialog as a named modifier.
 
 When a marked creature is defeated, a reminder chat message is posted noting that the Mark has been cleared.
 
@@ -40,4 +40,4 @@ Marked is removed when:
 ## Notes
 
 - Mark automation requires the Ability Automation master toggle to be enabled.
-- The edge injection into the roll dialog requires the Roll Dialog Pills setting to be enabled.
+- The edge injection into the roll dialog requires the Alternative Ability Roll UI setting to be enabled.

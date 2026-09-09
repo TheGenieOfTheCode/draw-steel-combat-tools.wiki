@@ -13,7 +13,7 @@ Apply the Judged condition via the [Damage & Conditions Panel](../conditions/Dam
 | Trigger | Wrath | What DSCT Does |
 |---|---|---|
 | Judged creature uses a main action | No | Posts a holy damage roll for 2x the Censor's Presence |
-| Judged creature makes a power roll | 1 | Injects a bane pill into the roll dialog |
+| Judged creature makes a power roll | 1 | Injects a named bane into the roll dialog |
 | Judged creature uses a single-target potency ability within 10 squares | 1 | Posts a reminder; Director reduces potency manually |
 | Censor deals melee damage to the Judged creature | 1 | Posts a reminder with an **Apply Taunted** button |
 | Judged creature reaches 0 Stamina | No | Removes Judged; posts a reminder to re-apply to a new target |
@@ -35,7 +35,7 @@ Apply the Judged condition via the [Damage & Conditions Panel](../conditions/Dam
 |---|---|
 | Enable Judgement | Toggle all Judgement automation on/off |
 | Judged Effect Icon | Icon used for the Judged active effect; change with the file picker |
-| Judgement Bane Lock Duration | Seconds the roll button is locked after the bane pill appears (0 to disable) |
+| Judgement Bane Lock Duration | Seconds the roll button is locked after the bane appears (0 to disable) |
 
 ## Notes
 

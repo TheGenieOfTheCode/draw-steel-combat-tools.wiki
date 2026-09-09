@@ -20,6 +20,11 @@
 
 ---
 
+**Teleport**
+- [Teleport](Teleport)
+
+---
+
 **Conditions**
 - [Damage & Conditions Panel](Damage-and-Conditions-Panel)
 - [Grab System](Grab-System)
@@ -41,6 +46,7 @@
 - [Squad Labels](Squad-Labels)
 - [Floating Squad HUD](Squad-HUD)
 - [Squad Simultaneous Turns](Squad-Simultaneous-Turns)
+- [Squad Targeting](Squad-Targeting)
 
 ---
 
@@ -49,7 +55,14 @@
 
 ---
 
+**Flat Effects**
+- [Flat Effects](Flat-Effects)
+
+---
+
 **Ability Automation**
+- [Visible Modifiers](Visible-Modifiers)
+- [Target Pickers](Target-Pickers)
 - [Judgement](Judgement)
 - [Mark](Mark)
 - [Aid Attack](Aid-Attack)
@@ -57,6 +70,11 @@
 - [Hesitation Is Weakness](Hesitation-Is-Weakness)
 - [Crossfade](Crossfade)
 - [Purifying Fire](Purifying-Fire)
+
+---
+
+**Compatibility**
+- [Target Damage Integration](Target-Damage-Integration)
 
 ---
 

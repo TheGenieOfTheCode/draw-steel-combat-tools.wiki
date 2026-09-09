@@ -1,0 +1,87 @@
+# Squad Targeting
+
+When one minion in a squad uses a signature ability, the whole squad attacks with it. Squad Targeting asks who is hitting whom, draws the answer on the canvas, and folds the extra free strike damage into the right targets.
+
+> **Visual coming soon**
+
+> **Draw Steel: Target Damage is required.** Squad Targeting is built on the per-target rows that module provides, and does nothing without it. See [Target Damage Integration](Target-Damage-Integration).
+
+## When It Runs
+
+The picker appears when all of these are true:
+
+- The acting token is a minion in a squad
+- The ability is a **signature** ability
+- **Group Actions** is enabled, along with the Ability Automation master toggle
+- Draw Steel: Target Damage is active
+
+The squad is read from the combat group, and each minion is checked against the ability's range on its own, so only the minions that can actually reach something take part.
+
+## The Group Action Picker
+
+The picker uses the shared [overlay](Target-Pickers), with a bar across the top naming the ability's distance, how many minions are taking part, and how much damage each extra minion adds to a target.
+
+Every eligible minion wears a target icon. Click one to make it active, then click the enemy you want it to attack. A checkered line runs from the minion to its assigned target, so the whole plan is readable at a glance.
+
+| Input | What it does |
+|---|---|
+| Click a minion icon | Make that minion active, ready to be given a target |
+| Click a target | Assign the active minion to it |
+| Right click | Deselect the active minion |
+| Double click empty canvas | Fill in suggestions, without confirming |
+| Enter | Confirm and roll |
+| Escape | Cancel |
+
+The status line tracks how many of the squad you have assigned. Two buttons sit in the bar alongside Confirm and Cancel:
+
+- **Suggestions** assigns every minion automatically. Nothing is locked in, so you can still rearrange freely before confirming.
+- **Unselect All** clears every assignment and starts over.
+
+Squad members are never valid targets for their own squad's attack.
+
+## Suggestions
+
+Suggestions only ever assigns enemies. If nothing hostile is in range it assigns nobody, even when allies are standing right there, rather than pointing the squad at your own side.
+
+It resolves in two passes. **Coverage** comes first: one minion is spread onto each reachable enemy, so nothing is left unattacked. Any minions left over are then piled onto targets according to **Auto-Assign Stamina Priority**:
+
+| Setting | Where the extra minions go |
+|---|---|
+| Focus Healthy | Onto enemies with more stamina remaining |
+| Finish Wounded | Onto enemies with less stamina remaining, to finish them off |
+| Spread Evenly | Distributed as evenly as the numbers allow |
+
+## Extra Free Strikes
+
+The minion who used the ability makes the attack. Every other minion assigned to the same target adds free strike damage to that target.
+
+With **Squad Action Bonus Free Strikes** enabled, that extra damage is added straight into the target's damage total, and appears in chat as [modifiers](Visible-Modifiers): a **Primary Attacker** modifier naming the minion who acted, and a **Free Strike** modifier for each additional minion. The damage button also carries a tooltip saying how much came from extra free strikes.
+
+Hovering the Primary Attacker modifier draws a thick black and gold line to the minion it names.
+
+## Adjacent Enemy on Ranged Attacks
+
+A squad attacking at range is really several minions in several places, so a single bane covering the whole squad is wrong. For ranged squad abilities, DSCT removes the system's blanket **Adjacent Enemy** bane and works it out per target instead.
+
+For each target, the bane applies based on the **primary minion** attacking it, meaning the one among the assigned minions with the best net edges after edges and banes cancel out. If that minion has an enemy next to it, the bane lands on that target's roll only.
+
+## Settings
+
+| Setting | What It Does |
+|---|---|
+| Group Actions | Turns the whole system on. Found under Ability Automation |
+| Squad Action Bonus Free Strikes | Adds extra free strike damage into the target's damage total |
+| Auto-Assign Stamina Priority | Which enemies Suggestions piles overflow minions onto |
+| Squad Targeting Icon | The icon shown on each minion during selection |
+
+The last three live under Compatibility Settings, in the Draw Steel: Target Damage section.
+
+## Related Pages
+
+- [Squad Labels](Squad-Labels)
+- [Squad Simultaneous Turns](Squad-Simultaneous-Turns)
+- [Floating Squad HUD](Squad-HUD)
+- [Target Damage Integration](Target-Damage-Integration)
+- [Visible Modifiers](Visible-Modifiers)
+- [Target Pickers](Target-Pickers)
+- [Settings Reference](Settings-Reference)

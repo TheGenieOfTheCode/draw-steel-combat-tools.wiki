@@ -7,7 +7,7 @@ Replaces individual minion token health bars with a single shared health bar tha
 When the Floating Squad HUD is enabled, each active minion squad in combat gains a floating panel positioned between its members. The panel shows:
 
 - The squad's group name, colored to match its squad label
-- A segmented health bar — one segment per minion — that fills and drains as the squad takes damage
+- A segmented health bar, one segment per minion, that fills and drains as the squad takes damage
 - The current and maximum stamina pool (e.g. `8 / 12`)
 
 Individual minion token health bars are hidden while the HUD is active. The HUD is always visible to Directors regardless of player visibility settings.
@@ -20,13 +20,13 @@ Hovering over any minion token or over the HUD panel itself fades in colored lin
 
 Lines are also shown while any squad member is selected or targeted, so it's always clear which tokens belong to which squad during combat.
 
-Lines are only drawn to tokens that are visible to the current user — hidden, invisible, or out-of-sight tokens are excluded.
+Lines are only drawn to tokens that are visible to the current user. Hidden, invisible, and out-of-sight tokens are excluded.
 
 ## Dragging and Locking
 
 The HUD panel can be dragged to any position on the canvas. Once moved, a padlock icon appears in the corner. The panel stays locked until the lock icon is clicked, at which point it glides smoothly back to its default position between the squad members.
 
-Locked positions persist across page reloads — the panel will return to exactly where the Director left it even after a refresh.
+Locked positions persist across page reloads, so the panel returns to exactly where the Director left it even after a refresh.
 
 ## HP Editor
 
@@ -49,7 +49,7 @@ Players always see the full HUD for squads they own or that are **Friendly** dis
 | Setting | What Players See |
 |---|---|
 | Full | Bar and HP numbers |
-| Bar only | Bar only — HP numbers hidden |
+| Bar only | Bar only, HP numbers hidden |
 | Hidden | HUD hidden entirely; individual token bars restored |
 
 ## Settings
