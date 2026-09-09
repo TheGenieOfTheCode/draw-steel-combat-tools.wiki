@@ -26,20 +26,20 @@ Modifiers are worked out per target, so a single roll against three enemies can 
 
 | Modifier | Effect | Source |
 |---|---|---|
-| Weakened | Bane | The roller's condition |
-| Restrained | Bane | The roller's condition |
-| Prone | Bane | The roller's condition |
-| Grabbed | Bane | The grabbing token |
-| Frightened | Bane | The token you are frightened of |
-| Taunted | 2 banes | The taunting token |
-| Adjacent Enemy | Bane on a ranged ability | The adjacent token |
+| Weakened | Bane on power rolls | The roller's condition |
+| Restrained | Bane on power rolls | The roller's condition |
+| Prone | Bane on power rolls | The roller's condition |
+| Grabbed | Bane on attacks not targeting the source | The grabbing token |
+| Frightened | Bane on power rolls targeting the source | The token you are frightened of |
+| Taunted | 2 banes on power rolls that don't include the source | The taunting token |
+| Adjacent Enemy | Bane on all ranged strikes | The adjacent token |
 | Size (Grabber larger) | Bane on the Escape Grab maneuver, when whatever has hold of you is a larger size than you are | The grabbing token |
-| Target Restrained | Edge | The target |
-| Target Surprised | Edge | The target |
-| Target Frightened | Edge | The target |
-| Flanking | Edge | The flanking ally |
-| High Ground | Edge | Elevation difference |
-| Judgement | Bane | The Censor who judged |
+| Target Restrained | Edge on power rolls against the source | The target |
+| Target Surprised | Edge on power rolls against the source | The target |
+| Target Frightened | Edge on power rolls against the source | The target |
+| Flanking | Edge on power rolls against the flanked target | The flanking ally |
+| High Ground | Edge on power rolls against the target | Elevation difference |
+| Judgement | Bane on power rolls imposed by the source | The Censor who judged |
 
 Active Effects that write to `power.roll.edges` or `power.roll.banes` also appear, named after the effect, which is how [Aid Attack](Aid-Attack) and [Mark](Mark) show up.
 
