@@ -8,6 +8,14 @@ When the Director clicks to activate any member of a squad, DSCT automatically a
 
 When the squad's turn ends, end-of-turn effects and expiration checks run for every member, not just the one who was formally "active."
 
+## Turn Markers
+
+Foundry only gives a turn marker to the one combatant whose turn it formally is, so DSCT draws them for the rest of the group itself. With **Subtle Turn Markers** on they get the coloured glow instead, and that is drawn on the token; with it off they get the same spinning ring Foundry uses, drawn underneath the token so it sits below everything else on the scene.
+
+Those module-drawn rings follow their token around, including onto the translucent preview you drag before dropping, which is why a squad member being moved looks the same as the formally active one.
+
+One consequence worth knowing: the rings belong to DSCT rather than to Foundry, so they depend on **libWrapper**. Without it the group's other members simply have no marker, and only the formally active one is highlighted.
+
 > **Visual coming soon**
 
 ## Sibling Groups

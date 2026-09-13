@@ -61,6 +61,7 @@
 ---
 
 **Ability Automation**
+- [Choose](Choose)
 - [Visible Modifiers](Visible-Modifiers)
 - [Target Pickers](Target-Pickers)
 - [Judgement](Judgement)

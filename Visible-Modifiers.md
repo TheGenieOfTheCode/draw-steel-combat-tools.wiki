@@ -76,6 +76,8 @@ The system's own edit roll and edit damage windows are replaced by compact edito
 
 Both open from the cog on a row. The **Add Modifier** dialog inside them offers halve, double, bonus, penalty, surge, and damage type. Surge appears only where surges can legally be spent.
 
+Picking Surge shows an **Amount**, in the same place bonus and penalty show their value. It only offers as many as the creature can still spend, counting both the three surge limit and any surges already added to that damage. Choosing more than one adds that many separate surge pills rather than one larger pill, exactly as if you had added a surge that many times, so you can toggle a single one back off without losing the rest.
+
 If you mostly want to add one thing and get out, turn on **Cog Opens Add Modifier Directly**. The cog then jumps straight to the Add Modifier dialog, and holding **Shift** while clicking it still opens the full editor.
 
 Editors and chat toggles are available to any player while a Director is online, not just the Director.

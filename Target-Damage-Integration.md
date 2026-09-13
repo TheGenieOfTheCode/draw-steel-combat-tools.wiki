@@ -12,6 +12,8 @@ Without DSTD, DSCT adds its buttons to the bottom of the ability message, and th
 
 DSCT also steps back where DSTD is the better authority. Damage application, undo, and the per-target bookkeeping are DSTD's job, and DSCT hooks into the result rather than competing with it.
 
+Who may undo is therefore DSTD's **Apply Damage/Status Condition Permission**, not a DSCT setting. The one exception is undoing damage that killed something: reviving needs Director authority, so DSCT holds those rows back unless **Players Can Undo Deaths via Target Damage** is on. Damage that killed nothing is never held back.
+
 ## Per-Target Rows
 
 Each target box gets whichever of these apply to that target:

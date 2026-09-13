@@ -64,6 +64,19 @@ Macros are installed into a **Draw Steel: Combat Tools** folder in your macro di
 | **Distribute Abilities** | Adds DSCT abilities to all actors in the world so automations can detect them |
 | **Apply Fall** | Triggers a fall for the selected token |
 | **Skill Tally** | Posts a GM-whisper showing which skills the party has and which are uncovered |
+| **Show Line of Sight** | Draws every sight line between the selected token and your targets, marking where each one is blocked |
+
+---
+
+## Show Line of Sight
+
+Select the token doing the looking, target one or more tokens, then run the macro.
+
+Every line the module tests is drawn: green reached its point, red hit something that blocks sight, marked with an X where it was stopped and fading out beyond it. Each target is labelled with how many lines got through, and sight counts as clear if any single one did, so a mostly red target with one green line is still visible.
+
+Run it again, or move or retarget anything, to clear the overlay.
+
+Which lines are drawn depends on the **True Line of Effect** setting, since the macro shows exactly what the module checks. See [Target Pickers](Target-Pickers#how-line-of-sight-is-judged).
 
 ---
 

@@ -47,6 +47,40 @@ It works out which tokens are legal for you, taking into account:
 
 The picker does not appear at all if you have already targeted something manually. If you targeted fewer tokens than the ability allows and more valid ones exist, you get a quiet reminder rather than an interruption.
 
+### How line of sight is judged
+
+DSCT draws its own sight lines, but each one is checked by Foundry's own collision test, the same one that decides what your token can see. So anything that blocks vision blocks targeting: walls, one-way walls from the correct side, and whatever else the scene contributes. Open doors, broken walls, and walls set to let sight through do not block.
+
+The important part is that it does not draw **one** line. Checking centre to centre would call a dragon hidden because the middle of it happened to sit behind a pillar. Instead DSCT covers the whole creature. For every square it occupies, five points are aimed at: the middle of the square and its four corners, pulled slightly inwards so a creature standing flush against a wall is not blocked by the wall it is leaning on.
+
+All of those lines start at the centre of the creature doing the looking. A Medium creature is checked with 5 lines. A Large one, filling four squares, gets 20.
+
+### True Line of Effect
+
+There is a setting, off by default, that swaps the rule above for the one the book actually describes.
+
+Draw Steel does not talk about line of sight for targeting, it talks about **line of effect**. To target a creature or object with an ability, including making a strike, you need line of effect to it, and if a solid object such as a wall or a pillar completely blocks it from you, you do not have it. The test the book gives is a corner to corner one:
+
+> If you're not sure whether you have line of effect to a target, imagine drawing a straight line from any corner of the space you occupy on an encounter map to any corner of a space the target occupies. If one or more corners of your space connect to any corner of the target's space with no obstruction in between, you have line of effect to the target.
+
+The book also leaves flimsy obstructions, a glass window or a linen curtain, to the Director's discretion, and they may simply break when something is used through them. DSCT cannot make that judgement for you: it follows whatever the walls on the scene say, so a curtain you want ignored should be a wall that does not block sight.
+
+With the setting on, the module changes the rule in two ways at once.
+
+First, the lines are matched up corner to corner: your top left looks at their top left, your top right at their top right, your centre at their centre. Nothing fires from a single point in the middle of you, so leaning out from behind cover works, because the edge of you with a clear view is the edge doing the looking. If you take up more than one square, you look from the corners of your whole space rather than of one square inside it.
+
+Second, the same rule is pushed into Foundry's own vision, so it is not just targeting that changes. Creatures are seen at their corners as well as their centre, they see from their corners, and the fog is built by sweeping from all five points and merging the results.
+
+It is closer to how Draw Steel describes line of effect, and it is heavier: five sight sweeps per creature with vision, every time vision is rebuilt. It also has one visual quirk. A vision shape cannot contain holes, so a pocket that none of your corners can see, such as the far side of a narrow pillar standing between them, is revealed rather than cut out.
+
+**If even one of those lines gets through, you can see it.** That is deliberately generous: catching a sliver of an ogre round a corner is enough to target it. Sight is only broken when every single line is stopped.
+
+Because the check is Foundry's own, what the picker allows and what your token can see never drift apart. If you can see a creature, you can target it.
+
+If the ability carries a [Choose](Choose) effect, the range and target checked here are the ones belonging to the mode you picked, not the ability's own.
+
+To watch this happen, run the **DSCT: Show Line of Sight** macro with a token selected and something targeted. It draws every line the module tests, marks an X wherever a line hits a wall and fades it out beyond that point, and reports how many got through.
+
 ### Strikes
 
 Abilities with the strike keyword never offer you as a target, and allies are kept out of the automatic selection. You can still pick an ally deliberately, in which case they are highlighted in orange rather than blue, and confirming warns you before it goes through.

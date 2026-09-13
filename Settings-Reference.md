@@ -4,6 +4,10 @@ Every DSCT setting, in the order it appears in its own menu. Find them under **S
 
 Each group starts with a master toggle. Turning that off disables everything under it without discarding your other choices.
 
+Some settings carry a small badge naming a module they depend on. **Green** means that module is active, **yellow** that it is installed but not enabled in this world, and **red** that it is not installed. Hover the badge to see what is actually lost: some settings do nothing at all without their module, while others still work with a part missing. The Compatibility group has no badges, because it only lists a setting when its module is already running.
+
+Most of these badges name **libWrapper**. A great deal of DSCT works by patching Foundry and the system, which is done through libWrapper, and those patches are simply skipped when it is absent. Nothing errors, the features just never happen, so it is worth installing before anything else. A world that meets DSCT for the first time without it gets a one-off note in chat saying so.
+
 ---
 
 ## Main Settings List
@@ -308,6 +312,7 @@ These two sit directly in the module settings list rather than in a submenu.
 |---|---|---|
 | Cancel Pickers on Right Click | Off | Right-clicking on the canvas cancels any active DSCT selection UI. |
 | Distance Lines to Targets | On | While controlling a single token, targeting other tokens draws a dashed line in your player color to each target with the distance in squares. Per client. |
+| True Line of Effect | Off | Judges targeting by the book's corner to corner line of effect rather than from the looking creature's centre, and applies the same rule to Foundry's own vision and fog. See [Target Pickers](Target-Pickers#how-line-of-sight-is-judged). |
 
 ### Forced Movement
 
