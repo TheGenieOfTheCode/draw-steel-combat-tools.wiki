@@ -8,7 +8,7 @@ Some abilities are really several abilities wearing one name. Practical Magic is
 
 Add a **Choose** special effect to the ability, then add a choice for each mode.
 
-Every choice has a **Name**, which is what the button says when the ability asks, and then the same four fields the ability's own Details tab has:
+Every choice has a **Name**, which is what the button says when the ability gives you the choice, and then the same four fields the ability's own Details tab has:
 
 | Field | What it does |
 | --- | --- |
@@ -30,13 +30,13 @@ The rule is worth stating plainly:
 
 So assignment is opt in. Adding a Choose effect to an existing ability changes nothing until you start naming effects in it.
 
-If two effects on the same ability share a name, the sheet says so and marks the option, because an assignment genuinely cannot tell them apart. Rename one of them.
+If two effects on the same ability share a name, the sheet shows them as [x2] and marks the option, because an assignment genuinely cannot tell them apart. Rename one of them.
 
 ## What happens when the ability is used
 
 You are asked before the usual ability window opens, so everything downstream already knows which mode you picked. If the ability carries more than one Choose effect, you are asked once for each.
 
-Dismissing the question cancels the use entirely: no card, no rolls, nothing spent.
+Dismissing the choice cancels the ability dialogue without anything spent.
 
 From there the pick is applied in four places:
 
@@ -49,7 +49,7 @@ Because the pick is recorded on the message itself, reloading or reopening the c
 
 ## Worth knowing
 
-**The four fields are the whole override surface.** There is no way for a choice to change the ability's characteristic, its resource cost, or anything else on the Details tab. If a mode needs something the four fields cannot say, author it as an effect and assign it to that choice. Practical Magic's Knockback mode, which uses Reason instead of Might, is built as a forced movement effect assigned to that one choice rather than as a characteristic override.
+**The four fields are the whole override surface.** There is no way for a choice to change the ability's characteristic, its resource cost, or anything else on the Details tab. If a mode needs something else, try setting it in the effect. For example, I made my Practical Magic's Knockback mode use Reason by setting the Reason as the characteristic for the ability.
 
 **Targeting follows the choice.** Range checks and target pickers see the choice's Distance and Target, not the ability's, so a mode that reaches 10 squares is checked at 10 squares even when the ability itself says Self.
 
