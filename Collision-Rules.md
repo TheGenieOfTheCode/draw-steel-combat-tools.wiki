@@ -46,7 +46,7 @@ Each token has a Stability value from the Draw Steel system. Before any forced m
 
 When a forced movement path would collide a moving token with an **allied** token:
 
-- **Case 1 (source is the ally):** If the initiating token and the colliding ally are on the same side, the move is blocked entirely before running. A warning appears so the GM can decide whether to proceed.
+- **Case 1 (source is the ally):** If the initiating token and the colliding ally are on the same side, the move is blocked entirely before running. A warning appears so the Director can decide whether to proceed.
 - **Case 2 (bystander ally):** If an unrelated ally is in the path, a per-collision confirmation dialog appears before impact.
 
 The **Friendly Fire Confirmation** setting controls whether these dialogs appear (on by default).

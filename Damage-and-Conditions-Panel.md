@@ -12,12 +12,12 @@ Click the **Damage & Conditions** button in the Combat Toolbox, or run the D&C m
 
 At the top sit the **source token** and the **target tokens**, with an arrow between them showing the direction the effect travels.
 
-The source is whichever token you have selected. If you have none or several selected, **Pick Source** lets you choose one on the canvas and pins it. **Pick Targets** does the same for the receiving end, or you can simply target tokens normally.
+The source is whichever token you have selected. If you have none or several selected, **Pick Source** lets you choose one on the canvas and pins it. **Pick Targets** does the same for the receiving end, or you can target tokens normally.
 
 Below that:
 
 - **Distance** sets how far the effect is allowed to reach. If a target is further away than this, you are asked to confirm before it goes through, naming the target and the actual distance. Leave it blank for a default of 10.
-- **Damage** takes an amount and a type, with **Ignore Immunity** for damage that bypasses resistances, and a **Strike** or **Area** mode toggle. Area damage caps what a squad minion can take at its own maximum stamina, so an area attack cannot overkill a squad.
+- **Damage** takes an amount and a type, with **Ignore Immunity** for damage that bypasses resistances, and a **Strike** or **Area** mode toggle. Area damage caps what a squad minion can take at its own maximum stamina, so an area ability cannot overkill a squad.
 - **Condition** is a single dropdown paired with a duration.
 
 The Apply button describes what it is about to do, so you can read the whole action back before committing to it.

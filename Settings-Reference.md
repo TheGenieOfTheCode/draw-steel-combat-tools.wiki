@@ -4,18 +4,22 @@ Every DSCT setting, in the order it appears in its own menu. Find them under **S
 
 Each group starts with a master toggle. Turning that off disables everything under it without discarding your other choices.
 
-Some settings carry a small badge naming a module they depend on. **Green** means that module is active, **yellow** that it is installed but not enabled in this world, and **red** that it is not installed. Hover the badge to see what is actually lost: some settings do nothing at all without their module, while others still work with a part missing. The Compatibility group has no badges, because it only lists a setting when its module is already running.
+A setting that only takes effect after a reload carries a blue **Reload** badge. There are five: the Stealth System master toggle, Conditions, Ability Automation, and the Death Marker with its icon. Everything else applies as soon as you save, and saving a menu only asks you to reload when one of those five actually changed.
 
-Most of these badges name **libWrapper**. A great deal of DSCT works by patching Foundry and the system, which is done through libWrapper, and those patches are simply skipped when it is absent. Nothing errors, the features just never happen, so it is worth installing before anything else. A world that meets DSCT for the first time without it gets a one-off note in chat saying so.
+DSCT requires **libWrapper**, **socketlib**, **Color Picker** and **Draw Steel: Target Damage**, and Foundry installs them with it. A great deal of the module works by patching Foundry and the system through libWrapper, and a great deal more is presented inside the Target Damage panel, so nothing here is written as though either might be missing.
 
 ---
 
 ## Main Settings List
 
-These two sit directly in the module settings list rather than in a submenu.
+These sit directly in the module settings list rather than in a submenu.
 
 | Setting | Default | What It Does |
 |---|---|---|
+| Sample Macro Import Prompt | Ask | When to offer importing the sample macros on load. |
+| Enhanced Abilities Prompt | Ask | When to offer adding the enhanced content to every actor in the world. |
+| Keep Enhanced Abilities Current | Off | On every load, and for every actor created, adds the enhanced entries an actor is missing and brings older copies up to date. Answering the prompt sets this. |
+| Overwrite On Import | Ask the first time | What to do when you import something the compendiums carry an enhanced version of. Asking lists what would be overwritten, with a link to each, before anything is written. |
 | Enable Teleport Tool | On | UI and API to enable teleporting a controlled token across the battlemap. |
 | Debug Mode | Off | For developers trying to figure out problems with the module, provides verbose debug messages into the console. |
 
@@ -27,7 +31,7 @@ These two sit directly in the module settings list rather than in a submenu.
 |---|---|---|
 | Forced Movement | On | Controls all Forced Movement functionality like the panel and chat messages, as well as all related automation. |
 | Animation Step Delay (ms) | 80 | Time in milliseconds between each square of animated forced movement. Set to 0 to disable animation. |
-| Fall Confirmation | On | Show a confirmation prompt in chat before resolving a token falls. |
+| Fall Confirmation | Off | Show a confirmation prompt in chat before resolving a token falls. |
 | Friendly Fire Confirmation | On | Show a confirmation prompt in chat when forced movement would cause an ally to take collision damage. |
 | Restrict Modify Button to Director | Off | Only the Director can see the pencil modify button on forced movement chat messages. Disable to let all players use it. |
 
@@ -37,7 +41,7 @@ These two sit directly in the module settings list rather than in a submenu.
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Conditions | On | Controls all Condition automation functionality. |
+| Conditions | On | Controls all Condition automation functionality. **Reload.** |
 | Applied Effect Retargeting | On | Makes it so applied effect buttons on ability messages apply to Targeted token instead of selected token, and allows players to apply effects to unowned tokens if Director is online. |
 | Applied Damage Retargeting | On | Makes it so damage buttons on ability messages apply to Targeted tokens instead of selected tokens, and allows players to apply damage to unowned tokens if Director is online. |
 | Neutralize Ability Enrichers | On | Replaces clickable [[/apply]] buttons in ability chat messages with plain text and injects DSCT-handled apply buttons instead. Disable if you prefer the DS system's default enricher behavior. |
@@ -80,7 +84,7 @@ These two sit directly in the module settings list rather than in a submenu.
 | Setting | Default | What It Does |
 |---|---|---|
 | Area Damage Automation | On | Labels damage buttons on area abilities and caps area damage dealt to squad minions at their max stamina. |
-| Squad Stamina Overclamp Guard | On | Prevents a squad's total stamina from exceeding alive-minion count times individual max stamina after an update. Disable if sequential undo/revival causes stamina to clamp incorrectly. |
+| Squad Stamina Overclamp Guard | Off | Prevents a squad's total stamina from exceeding alive-minion count times individual max stamina after an update. Disable if sequential undo/revival causes stamina to clamp incorrectly. |
 
 ---
 
@@ -140,9 +144,9 @@ These two sit directly in the module settings list rather than in a submenu.
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Squad HUD | Off | Replaces individual minion token health bars with a shared floating bar for each squad. The bar shows the squad name, a segmented fill per minion, and live HP numbers. Hovering any minion or the bar fades in lines linking the bar to each squad member. |
+| Squad HUD | On | Replaces individual minion token Stamina bars with a shared floating bar for each squad. The bar shows the squad name, a segmented fill per minion, and live Stamina numbers. Hovering any minion or the bar fades in lines linking the bar to each squad member. |
 | Squad HUD Size | 1 | Scales the size of the floating Squad HUD. Per-client: each player sets it independently. The HUD is sized proportionally to the scene grid, so this is a fine-tuning knob. |
-| Squad HUD Player Visibility | Full (bar and HP numbers) | Controls what players see of the Squad HUD. Directors always see the full HUD. Options: Full (bar and HP numbers), Bar only (no HP numbers), Hidden (individual token bars restored). |
+| Squad HUD Player Visibility | Full (bar and Stamina numbers) | Controls what players see of the Squad HUD. Directors always see the full HUD. Options: Full (bar and Stamina numbers), Bar only (no Stamina numbers), Hidden (individual token bars restored). |
 
 ---
 
@@ -216,22 +220,30 @@ These two sit directly in the module settings list rather than in a submenu.
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Ability Automation | On | Master toggle for all ability automation. |
+| Ability Automation | On | Master toggle for all ability automation. **Reload.** |
 
 ### Targeting
 
 | Setting | Default | What It Does |
 |---|---|---|
 | Ability Targeting | On | Intercepts ability macro rolls to show a target picker before the roll dialog. Disable if you prefer to set targets manually before rolling. |
-| Auto-Confirm Target Selection | On | When the required number of targets are selected in a target picker (ability targeting, Power Word: Kill, Raise Dead), automatically confirm without needing to press Enter. Also skips the picker entirely when the valid target count is at or below the ability's target maximum. |
-| Group Actions | On | Enables automated group actions for minion squads. When a squad member uses a signature attack, all squad members within range coordinate to target the same enemy. Requires Draw Steel: Target Damage. |
+| Auto-Confirm Target Selection | Off | When the required number of targets are selected in a target picker (ability targeting, Power Word: Kill, Raise Dead), automatically confirm without needing to press Enter. Also skips the picker entirely when the valid target count is at or below the ability's target maximum. |
+| Group Actions | On | Enables automated group actions for minion squads. When a squad member uses a signature ability, all squad members within range coordinate to target the same enemy. Requires Draw Steel: Target Damage. |
+
+### Ability Areas
+
+| Setting | Default | What It Does |
+|---|---|---|
+| Configure Ability Templates | On | Adds a Configure Template button to abilities with an area, storing that ability's colour, player visibility, highlighting and region behaviours. |
+| Clear Placed Areas | On | A placed area is removed once it stops mattering, rather than sitting on the map. Abilities marked Ongoing keep theirs until the expiry event they name. |
+| Seconds Before Clearing | 5 | How long a non-ongoing area lasts before it is cleared, or the end of the turn, whichever comes first. |
 
 ### Ability Range
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Enforce Ability Range | Off | Prevents Ability Roll UI from opening if target is out of range. |
-| Director Bypasses Range Enforcement | On | Director is exempt from range enforcement. |
+| Enforce Ability Range | On | Prevents Ability Roll UI from opening if target is out of range. |
+| Director Bypasses Range Enforcement | Off | Director is exempt from range enforcement. |
 
 ### Visible Modifiers
 
@@ -312,7 +324,7 @@ These two sit directly in the module settings list rather than in a submenu.
 |---|---|---|
 | Cancel Pickers on Right Click | Off | Right-clicking on the canvas cancels any active DSCT selection UI. |
 | Distance Lines to Targets | On | While controlling a single token, targeting other tokens draws a dashed line in your player color to each target with the distance in squares. Per client. |
-| True Line of Effect | Off | Judges targeting by the book's corner to corner line of effect rather than from the looking creature's centre, and applies the same rule to Foundry's own vision and fog. See [Target Pickers](Target-Pickers#how-line-of-sight-is-judged). |
+| True Line of Effect | Off | Judges targeting by the book's corner to corner line of effect (*Heroes* p. 76) rather than from the looking creature's centre, and applies the same rule to Foundry's own vision and fog. See [Target Pickers](Target-Pickers#how-line-of-sight-is-judged). |
 
 ### Forced Movement
 
@@ -328,12 +340,62 @@ These two sit directly in the module settings list rather than in a submenu.
 
 ---
 
+## Stealth
+
+The master toggle needs a reload, because the statuses it registers are set up while the module starts.
+
+| Setting | Default | What It Does |
+|---|---|---|
+| Draw Steel Stealth | On | The whole hiding, searching, cover and concealment system. **Reload.** |
+
+### General
+
+| Setting | Default | What It Does |
+|---|---|---|
+| Everyone Knows Where Everyone Is | On | Every combatant is drawn for everyone, with a plain stand in rather than the real token art, even with no line of effect. |
+
+### Visuals
+
+| Setting | Default | What It Does |
+|---|---|---|
+| Stealth Markers | On | Draws who is hidden from whom on the canvas. |
+| Blur Concealed Creatures | 3 | Blurs the artwork of a concealed creature. Scales with zoom. 0 turns it off. Per client. |
+
+### Hiding
+
+| Setting | Default | What It Does |
+|---|---|---|
+| Sneaking in Combat (House Rule) | Off | Lets a hidden creature move without being revealed, applying Sneaking instead. **Every square of the move** scans the whole route, **Start and end of the move** only looks at each end. |
+| Fully Hide Hidden Creatures | Off | A creature hidden from every token a player can see through is not shown to that player at all. |
+
+### Being Revealed
+
+| Setting | Default | What It Does |
+|---|---|---|
+| Reveal Automatically | On | Losing your hiding place reveals you without asking. Off asks first. |
+| Reveal Prompt Fades After | 10 | Seconds the prompt waits before deciding for you. |
+
+### Observation
+
+| Setting | Default | What It Does |
+|---|---|---|
+| Unobserved Ground Shown | 3 | How far around a hider the observation picker surveys, as context in the hover. |
+| Unobserved Squares to Suggest Hiding | 1 | How many squares of cover beside a hider it takes before a watcher is suggested to have lost them. |
+
+### Cover and Concealment
+
+| Setting | Default | What It Does |
+|---|---|---|
+| Cover Bane | On | A target with cover gives a bane, shown as a pill you can switch off. |
+| Low Cover | On | The Low Cover Wall tool, the wall tickbox and the cover setting on creature and object sheets. |
+
+---
+
 ## Compatibility
 
 | Setting | Default | What It Does |
 |---|---|---|
 | Debug Mode | Off | For developers trying to figure out problems with the module, provides verbose debug messages into the console. |
-| Draw Steel: Quick Strike | On | Routes collision and fall damage through Quick Strike's socket so it appears in its chat log with source info and its undo button. DSCT's undo still handles position and status restoration independently. |
 
 ### DS Terrain Designer
 
@@ -348,7 +410,7 @@ These two sit directly in the module settings list rather than in a submenu.
 |---|---|---|
 | Quick Forced Movement Button | On | When multiple targets are present, adds a condensed Forced Movement button to the collapsed target header alongside the damage button. The damage button is shortened to icon and number only to fit both. |
 | Players Can Undo Deaths via Target Damage | On | Allows players to utilize the undo button. |
-| Squad Action Bonus Free Strikes | Off | When a minion squad uses a signature attack and multiple minions target the same enemy, adds the extra free strike damage to that target's damage total in the Target Damage panel. |
+| Squad Action Bonus Free Strikes | Off | When a minion squad uses a signature ability and multiple minions target the same enemy, adds the extra free strike damage to that target's damage total in the Target Damage panel. |
 | Auto-Assign Stamina Priority | Focus Healthy (More Stamina) | When auto-assigning targets for a squad action, determines which enemies receive extra free strikes from overflow minions. Coverage (one minion per enemy) is always resolved first. Options: Focus Healthy (More Stamina), Finish Wounded (Less Stamina), Spread Evenly. |
 | Squad Targeting Icon | icons/svg/dice-target.svg | Icon displayed on each minion token during squad target selection. |
 
@@ -378,7 +440,7 @@ These two sit directly in the module settings list rather than in a submenu.
 | Show Grab Button | On | Show the Grab Panel toolbar button in the token controls. |
 | Show Teleport Button | On | Show the Teleport toolbar button in the token controls. |
 | Show Damage & Conditions Button | On | Show the Damage & Conditions toolbar button in the token controls. |
-| Show Wall Builder Button | On | Show the Wall Builder toolbar button in the Walls layer controls (GM only). |
+| Show Wall Builder Button | On | Show the Wall Builder toolbar button in the Walls layer controls (Director only). |
 
 ---
 
@@ -428,7 +490,7 @@ These appear only while **Debug Mode** is enabled, and are grouped here by the m
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Get Stick Bugged | Off | Teaches the squad health bars a new skill. |
+| Get Stick Bugged | Off | Teaches the squad Stamina bars a new skill. |
 | Chat Trigger: Get Stick Bugged | On | Does something when you get stick bugged in chat. |
 
 ---

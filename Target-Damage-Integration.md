@@ -29,13 +29,13 @@ Each target box gets whichever of these apply to that target:
 | Enricher effects | Any condition an enricher in the ability text applies, with its own undo |
 | Flat effects | One row per flat effect: damage, forced movement, applied effect, heal, cleanse |
 
-Rows report what they did rather than just going quiet. A grab button that has fired reads **Applied: Grabbed**, and applied effect rows name the effect they landed.
+Rows report what they did. A grab button that has fired reads **Applied: Grabbed**, and applied effect rows name the effect they landed.
 
 ## Apply All and Undo All
 
 When a message has more than one target, DSCT adds an **Apply All** row above the target list, with an undo button beside it.
 
-Apply All walks the targets one at a time with a short pause between them, rather than firing everything at once. That ordering matters: it keeps death tracking, squad stamina, and minion assignment from tripping over each other when one attack kills several things.
+Apply All walks the targets one at a time with a short pause between them, rather than firing everything at once. That ordering matters: it keeps death tracking, squad stamina, and minion assignment from tripping over each other when one strike kills several things.
 
 ## Forced Movement
 
@@ -61,11 +61,19 @@ Everything described on the [Visible Modifiers](Visible-Modifiers) page rides on
 
 Minion squads get particular attention, since a squad is many tokens behind one damage number.
 
-- **Group Actions** coordinates a squad: when one minion uses a signature attack, the others in range target the same enemy.
+- **Group Actions** coordinates a squad: when one minion uses a signature ability, the others in range target the same enemy.
 - **Squad Action Bonus Free Strikes** folds the extra free strike damage from those additional minions into that target's damage total, showing up as Primary Attacker and Free Strike modifiers.
 - **Auto-Assign Stamina Priority** decides which enemies receive extra free strikes from overflow minions. Coverage, meaning one minion per enemy, is always resolved first.
 - Hovering a squad's row highlights every minion contributing to it on the canvas.
 - **Squad Stamina Overclamp Guard** keeps a squad's total stamina from exceeding its alive minion count times individual max stamina after an update.
+
+### The one setting that cannot be shared
+
+Both modules can decide which minions a squad loses when its stamina drops, and running both processes every defeated minion twice, so only one of them may do it.
+
+DSCT settles it in its own favour. If the Death Tracker is on with the **Alternative Minion Defeat UI** enabled, Target Damage's **Minion Damage Automation** is switched off, with a warning saying so and an offer to reload. That happens on load, and again if either setting is turned on later.
+
+If you would rather have Target Damage's version, turn off the Alternative Minion Defeat UI first, then turn Minion Damage Automation back on. With the Alternative Minion Defeat UI off, nothing touches your Target Damage settings.
 
 ## Death and Undo
 

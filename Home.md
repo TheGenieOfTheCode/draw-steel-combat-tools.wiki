@@ -2,7 +2,7 @@
 
 *Bringing the rules of Draw Steel to Foundry, one ability at a time.*
 
-Draw Steel: Combat Tools (DSCT) is a Foundry VTT module that automates and streamlines a variety of mechanics for the Draw Steel system, including but not limited to: forced movement, conditions, death tracking, and a suite of ability-specific automations so that the table can focus on playing rather than bookkeeping.
+Draw Steel: Combat Tools (DSCT) is a Foundry VTT module that automates the fiddly parts of Draw Steel combat: forced movement, conditions, stealth, death tracking, and the bookkeeping behind a long list of individual abilities.
 
 ## Quick Start
 
@@ -24,7 +24,11 @@ One panel for damage and conditions, with the source tracked so you know where t
 
 **Abilities**
 Every edge and bane shown by name, before and after the roll, with the source token a hover away. Pick targets on the canvas without distractions. Give abilities effects that don't rely on power rolls.
-[Visible Modifiers](Visible-Modifiers) · [Target Pickers](Target-Pickers) · [Flat Effects](Flat-Effects) · [Aid Attack](Aid-Attack) · [Judgement](Judgement) · [Mark](Mark)
+[Enhanced Abilities](Enhanced-Abilities) · [Visible Modifiers](Visible-Modifiers) · [Target Pickers](Target-Pickers) · [Flat Effects](Flat-Effects) · [Aid Attack](Aid-Attack) · [Judgement](Judgement) · [Mark](Mark)
+
+**Stealth**
+Hiding, searching, cover and concealment, with the one question a computer should not answer left to the Director. Low walls and furniture give cover without blocking the shot, and areas of smoke conceal the ground inside them.
+[Stealth Overview](Stealth-Overview) · [Hiding and Searching](Hiding-and-Searching) · [The Observation Picker](Observation-Picker) · [Cover and Concealment](Cover-and-Concealment)
 
 **Squads and Death**
 Keep track of squads effortlessly, and don't worry about cleanup when creatures die!
@@ -35,9 +39,9 @@ Keep track of squads effortlessly, and don't worry about cleanup when creatures 
 
 ## Playing Well With Others
 
-DSCT is built to cooperate rather than compete. It detects the modules you have and adapts, and the Compatibility settings only show sections for what is actually active.
+DSCT detects the modules you have and adapts to them, and the Compatibility settings only show sections for what is actually active.
 
-The one worth calling out is **[Draw Steel: Target Damage](Target-Damage-Integration)**. With it, DSCT moves all of its buttons into that module's per-target rows, and several features exist only in that combination, including the chat half of [Visible Modifiers](Visible-Modifiers) and per-target [Flat Effects](Flat-Effects).
+**[Draw Steel: Target Damage](Target-Damage-Integration)** is a requirement rather than an option. DSCT puts all of its buttons into that module's per-target rows, and several features exist only there, including the chat half of [Visible Modifiers](Visible-Modifiers) and per-target [Flat Effects](Flat-Effects).
 
 DSCT also integrates with DS Terrain Designer, Tagger, Health Estimate, Draw Steel: Ability HUD, Draw Steel Plus, and others, with no configuration needed.
 

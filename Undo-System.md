@@ -13,7 +13,7 @@ After any forced movement executes, look for the chat message in the Chat Log. C
 - If a grab was terminated because of the move, it is restored.
 - If multiple tokens were moved in one execution, all of them are restored in reverse order.
 
-The button is visible only to the GM and the player who initiated the move.
+The button is visible only to the Director and the player who initiated the move.
 
 ## Hover Preview
 

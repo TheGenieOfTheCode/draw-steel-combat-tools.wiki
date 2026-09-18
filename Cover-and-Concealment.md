@@ -1,0 +1,69 @@
+# Cover and Concealment
+
+Cover is at least half the form, but not all of it, blocked by a solid obstruction. Concealment is the whole form covered by something that does not block line of effect, such as darkness or fog (*Heroes*, Cover, Concealment and Invisible Creatures p. 276).
+
+## How cover is measured
+
+Line of effect is the rule underneath all of this. To target a creature or object with an ability or other effect you must have line of effect to it, and any solid object that completely blocks it from you takes it away (*Heroes* p. 76).
+
+Everything in DSCT that asks about sight asks the same question: **how many corners of the target's square can you draw a line to?**
+
+| Corners visible | What it means |
+| --- | --- |
+| 0 | no line of effect |
+| 1 or 2 | **cover** |
+| 3 or 4 | seen plainly |
+
+Those three are exact complements, so every creature is in one of them. The hiding rules, the cover bane and the observation suggestion all read the same scale, which is why they agree with each other.
+
+With **True Line of Effect** on, the lines are drawn from each corner of your own square as well as your centre, which is what the book describes (*Heroes*, Cover, Concealment and Invisible Creatures p. 276). It is in Home Rules because it is slower and because plenty of tables do not want that much precision.
+
+## Low cover
+
+A crate does not block your shot, but it does block half of the person behind it.
+
+**Low Cover** is an obstacle that counts when counting corners and never when asking whether you can reach the target at all, so a creature behind one has line of effect drawn to it and half its form blocked.
+
+There are four ways to make one:
+
+| Source | Where |
+| --- | --- |
+| **Low Cover Wall** tool | in the wall controls, beside Solid Wall. Draws a wall that stops nothing and gives cover to whoever is behind it. |
+| A tickbox on any wall | in its **Draw Steel Configuration**, next to Blocks Line of Effect |
+| A cover setting on a sheet | none, low or full, on creatures and objects. Objects start on **low**. |
+| An effect flag | grants cover to anyone standing behind its bearer |
+
+The wall tickbox and **Blocks Line of Effect** rule each other out, since full cover already blocks the shot.
+
+Turn the whole system off with **Low Cover**, in the Cover and Concealment group.
+
+## Concealment belongs to the ground
+
+A region that grants concealment does not obscure what is behind it. It makes **its own squares** unclear. Standing in the middle of the smoke is as hard to make out as standing on the far side of it, so every square the region covers counts, not only the ones beyond it.
+
+The **Place Concealing Area** macro puts one down as fog, smoke or darkness, in the shape and colour you pick.
+
+## The banes
+
+Two banes come out of all this, both shown as pills in the roll window so you can see them and switch them off.
+
+| Pill | When |
+| --- | --- |
+| **Cover** | the target has cover from you. Controlled by **Cover Bane**. |
+| **Concealment** | the target is concealed and your ability has the Strike keyword |
+
+Some creatures change those. A creature that **ignores the concealment bane** never gets the pill at all. A creature whose **cover and concealment bane is doubled** turns either pill into two banes. Both are effect flags, so they are yours to hand out. See [Stealth Effect Flags](Stealth-Effect-Flags).
+
+## Seeing it on the map
+
+**Black and white** means you have no line of effect. You do not know where that creature is.
+
+**Blur** means concealment. You can see it, you just cannot make it out. Only the artwork blurs, so bars and nameplates stay readable, and an invisible creature carries the blur **on top of** the system's own treatment so both conditions read at once.
+
+The blur is per client, set with **Blur Concealed Creatures**, and scales with zoom so it looks the same however far in you are. Set it to 0 to turn it off.
+
+## Related Pages
+
+- [Stealth Overview](Stealth-Overview)
+- [The Observation Picker](Observation-Picker)
+- [Stealth Effect Flags](Stealth-Effect-Flags)

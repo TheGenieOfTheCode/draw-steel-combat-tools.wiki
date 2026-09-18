@@ -1,8 +1,12 @@
 # First Time Setup
 
+## Requirements
+
+DSCT requires four modules, and Foundry offers to install them alongside it: **libWrapper**, **socketlib**, **Color Picker** and **[Draw Steel: Target Damage](Target-Damage-Integration)**. They are requirements rather than suggestions because the module is built on them, and most of what it does either patches something through libWrapper or presents itself inside the Target Damage panel.
+
 ## Settings
 
-Once the module is enabled in your world, open **Settings > Module Settings > Draw Steel: Combat Tools**. Everything is organized into eight submenus, one per feature area. Most things are on by default, so the main task here is turning off anything you don't want and checking the options for what you do.
+Once the module is enabled in your world, open **Settings > Module Settings > Draw Steel: Combat Tools**. Everything is organized into submenus, one per feature area. Most things are on by default, so the main task here is turning off anything you don't want and checking the options for what you do.
 
 The **Module Button Visibility** submenu controls which toolbar buttons appear in the sidebar. If the default set is too cluttered, trim it down here. You can also enable the collapsible button group to tuck all four buttons under a single toggle.
 
@@ -14,8 +18,6 @@ On first load, DSCT will ask if you want to install its macro compendium. Say ye
 
 If you have a supported third-party module installed, a **Compatibility** submenu appears in the settings automatically. Check it to see what integration options are available. Supported modules include:
 
-- **Draw Steel: Target Damage**
-- **DS Quick Strike**
 - **DS Terrain Designer**
 - **Health Estimate**
 - **DS Token Override**

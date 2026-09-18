@@ -28,4 +28,4 @@ When the object is defeated in combat, DSCT automatically places a rubble tile a
 ## Notes
 
 - Object actors excluded from death animations and the Power Word: Kill picker.
-- If no rubble path is configured, the tile step is skipped and the token is simply defeated normally.
+- If no rubble path is configured, the tile step is skipped and the token is defeated normally.

@@ -33,7 +33,7 @@ For minion squads, DSCT calculates the minimum number of minions that must die t
 
 ## After Defeat
 
-Each killed token goes through the normal death process: defeated condition, skull tile, health bar hidden, and a chat message. A **"Power Word: Kill"** notification appears on screen. The kill is undoable via the chat message button.
+Each killed token goes through the normal death process: defeated condition, skull tile, Stamina bar hidden, and a chat message. A **"Power Word: Kill"** notification appears on screen. The kill is undoable via the chat message button.
 
 ## Settings
 

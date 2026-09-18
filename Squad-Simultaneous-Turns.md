@@ -14,8 +14,6 @@ Foundry only gives a turn marker to the one combatant whose turn it formally is,
 
 Those module-drawn rings follow their token around, including onto the translucent preview you drag before dropping, which is why a squad member being moved looks the same as the formally active one.
 
-One consequence worth knowing: the rings belong to DSCT rather than to Foundry, so they depend on **libWrapper**. Without it the group's other members simply have no marker, and only the formally active one is highlighted.
-
 > **Visual coming soon**
 
 ## Sibling Groups

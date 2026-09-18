@@ -13,7 +13,7 @@ Every DSCT picker shares one piece of chrome, so choosing a teleport square feel
 - **A bar appears at the top.** It names what you are doing, shows a running status such as how many targets you have chosen, and carries Confirm and Cancel buttons.
 - **The camera frames the choice.** The view pans to fit the available options, without zooming past its starting scale, and pans back when you are done.
 
-Because the normal interface is hidden, warnings during a pick appear in the bar itself, flashing orange and shaking rather than arriving as a notification you would never see.
+Because the normal interface is hidden, warnings during a pick appear in the bar itself, flashing orange and shaking.
 
 ## Controls
 
@@ -59,7 +59,11 @@ All of those lines start at the centre of the creature doing the looking. A Medi
 
 There is a setting, off by default, that swaps the rule above for the one the book actually describes.
 
-Draw Steel does not talk about line of sight for targeting, it talks about **line of effect**. To target a creature or object with an ability, including making a strike, you need line of effect to it, and if a solid object such as a wall or a pillar completely blocks it from you, you do not have it. The test the book gives is a corner to corner one:
+Draw Steel does not talk about line of sight for targeting, it talks about **line of effect** (*Heroes* p. 76):
+
+> To target a creature or object with an ability or other effect, a creature must have line of effect to that target. If any solid object, such as a wall or pillar, completely blocks the target from the creature, then the creature doesn’t have line of effect.
+
+The test the book gives for judging it is a corner to corner one:
 
 > If you're not sure whether you have line of effect to a target, imagine drawing a straight line from any corner of the space you occupy on an encounter map to any corner of a space the target occupies. If one or more corners of your space connect to any corner of the target's space with no obstruction in between, you have line of effect to the target.
 
@@ -73,13 +77,13 @@ Second, the same rule is pushed into Foundry's own vision, so it is not just tar
 
 It is closer to how Draw Steel describes line of effect, and it is heavier: five sight sweeps per creature with vision, every time vision is rebuilt. It also has one visual quirk. A vision shape cannot contain holes, so a pocket that none of your corners can see, such as the far side of a narrow pillar standing between them, is revealed rather than cut out.
 
-**If even one of those lines gets through, you can see it.** That is deliberately generous: catching a sliver of an ogre round a corner is enough to target it. Sight is only broken when every single line is stopped.
+**If even one of those lines gets through, you can see it.** That is generous on purpose: catching a sliver of an ogre round a corner is enough to target it. Sight is only broken when every single line is stopped.
 
 Because the check is Foundry's own, what the picker allows and what your token can see never drift apart. If you can see a creature, you can target it.
 
 If the ability carries a [Choose](Choose) effect, the range and target checked here are the ones belonging to the mode you picked, not the ability's own.
 
-To watch this happen, run the **DSCT: Show Line of Sight** macro with a token selected and something targeted. It draws every line the module tests, marks an X wherever a line hits a wall and fades it out beyond that point, and reports how many got through.
+To watch this happen, run the **DSCT: Show Line of Effect** macro with a token selected and something targeted. It draws every line the module tests, marks an X wherever a line hits a wall and fades it out beyond that point, and reports how many got through.
 
 ### Strikes
 

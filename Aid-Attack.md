@@ -1,6 +1,6 @@
 # Aid Attack
 
-Grants an ally edge on their next attack roll, then clears automatically when used.
+Grants an ally edge on their next power roll, then clears automatically when used.
 
 ## Using Aid Attack
 
@@ -10,7 +10,7 @@ Target the ally you want to assist before running the macro. The edge is applied
 
 ## Effect
 
-The targeted ally has edge on their next attack roll. When the roll is made, the effect is automatically removed. It is also removed at the end of combat.
+The targeted ally has edge on their next power roll. When the roll is made, the effect is automatically removed. It is also removed at the end of combat.
 
 The edge appears as a named modifier in the roll dialog (requires the Alternative Ability Roll UI to be enabled).
 

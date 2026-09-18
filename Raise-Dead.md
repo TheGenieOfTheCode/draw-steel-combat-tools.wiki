@@ -24,7 +24,7 @@ For each revived token:
 
 1. The defeated condition and overlay are removed.
 2. Stamina is restored to 1 (or to maximum for minions).
-3. The token's health bar display is restored to its pre-death setting.
+3. The token's Stamina bar display is restored to its pre-death setting.
 4. A new combatant entry is created in the active combat.
 5. Squad stamina is adjusted to account for the returning minion (if applicable).
 6. Death-related chat messages for the token are cleared from the log.

@@ -6,7 +6,7 @@ The Wall Builder creates destructible walls made of specific materials. Each mat
 
 ## Opening the Tool
 
-Click the **Wall Builder** button in the scene controls sidebar (GM only). The Wall Builder panel opens, showing the current mode and options.
+Click the **Wall Builder** button in the scene controls sidebar (Director only). The Wall Builder panel opens, showing the current mode and options.
 
 ## Modes
 
@@ -136,7 +136,7 @@ Use this for batch operations on connected wall structures (convert, fix, transm
 
 ## Notes
 
-- The Wall Builder button is GM-only by default and cannot be shown to players.
+- The Wall Builder button is Director only by default and cannot be shown to players.
 - Walls placed with the Wall Builder appear as tiles on the Tiles layer. They will be exported with the scene.
 - Height Bottom and Height Top are always available. DSCT stores them in the same flags the Wall Height module uses and reads them itself when working out collisions, so that module is not required, though it will honor the same values if you have it.
 - Tags on wall tiles are shared with Tagger, so tagging a wall broken from elsewhere is picked up the same way.

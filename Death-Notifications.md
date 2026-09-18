@@ -7,7 +7,7 @@ When an NPC or object token reaches 0 stamina, DSCT takes over from the system's
 1. The defeated condition and overlay are applied.
 2. The token stays on the battlefield as an object (it is removed from the combat tracker but remains visible).
 3. A skull tile appears beneath the token (if the Death Marker setting is enabled).
-4. The token's health bar is hidden.
+4. The token's Stamina bar is hidden.
 5. A chat message is posted with an **Undo** button.
 
 Multiple deaths within 200ms are batched into a single chat message with one shared Undo button.
@@ -21,7 +21,7 @@ Clicking **Undo** in the chat message reverses the defeat fully:
 - Stamina is restored.
 - The defeated condition and overlay are removed.
 - The token is re-added to the combat tracker.
-- The health bar is restored.
+- The Stamina bar is restored.
 - The skull tile is removed.
 
 Hovering over the Undo button highlights the token's pre-death position on the canvas as a reminder of where it was.

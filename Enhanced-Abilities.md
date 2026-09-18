@@ -1,0 +1,71 @@
+# Enhanced Abilities and Enhanced Features
+
+DSCT's automation only runs on an ability once somebody has put the effects on it. These two compendiums hold that work already done:
+
+- **DSCT: Enhanced Abilities**
+- **DSCT: Enhanced Features**
+
+They are split the way the system splits them, so an ability is in one and a feature or kit is in the other.
+
+## What is in them
+
+Both are sorted into folders. Hero content goes by **class**, then by **level**, or **Core** for what you get without choosing anything. Monster content goes by the same groups the Draw Steel monsters compendium uses, so Soulsight sits under Demons and Foresight under Time Raider.
+
+At present they hold the Hide and Search maneuvers, the showcase abilities for the power roll effect types, and every ability, feature and kit at the levels covered so far that bends the hiding rules.
+
+## How they reach your actors
+
+**Basic** entries, such as Hide and Search, are handed to **every actor**. The first time a world loads you are asked whether you want them, and you are asked again on updates. The prompt **remembers your answer**: a remembered yes keeps every actor current on each load, a remembered no adds nothing. The setting behind it is **Keep Enhanced Abilities Current**, so you can change your mind later without hunting for the prompt.
+
+Newly created actors get them too, and the sweep reaches unlinked tokens on every scene, not just world actors.
+
+**Everything else is never handed out.** Class abilities, monster features and kits stay in the compendium for you to drag onto whoever should have them. A Shadow does not want every Fury feature, and no player character wants Soulsight.
+
+## The swap
+
+Anything you **already own** is swapped for the enhanced version instead of being added alongside it.
+
+Import Soulsight from the Draw Steel compendium onto a demon and what lands on the sheet is the enhanced Soulsight, effects and all. The same happens on load for anything already sitting on a sheet, and for items in the Items sidebar.
+
+This is how class abilities, monster features and kits reach you, since they are never handed out. You import the ability you were going to take anyway and get the enhanced one.
+
+The swap only fires when an entry in the pack has the same identifier **and the same type** as what you imported, so a feature is never swapped for an ability. It follows the same **Keep Enhanced Abilities Current** setting as everything else, and it never touches a **locked** copy.
+
+### It asks the first time
+
+The first time a swap would happen, a dialog lists **every document about to be overwritten**, grouped by whose sheet it is on. Each one is a link, so you can go and look before deciding.
+
+Answer **Overwrite** or **Leave Them Alone**. The dialog remembers your answer unless you untick the box, so you answer once instead of on every import. **Overwrite On Import** in the settings holds that answer, and setting it back to **Ask the first time** makes it ask again.
+
+A swapped item is recorded as swapped rather than handed out, so the **Clean Up Enhanced Abilities** macro will not delete an ability you imported yourself onto an actor that does not meet its prerequisite.
+
+## Keeping them current
+
+An enhanced copy on an actor follows the compendium, so when a fix reaches the pack it reaches your existing characters on the next load.
+
+If you have edited a copy and want it left alone, **lock** it. Every ability, feature and kit sheet carries a badge beside its name saying what the module does with it, and clicking the badge toggles the lock.
+
+| Badge | Meaning |
+| --- | --- |
+| **Enhanced** | this is an enhanced copy and it follows the compendium |
+| **Available** | an enhanced version of this exists in the pack, and importing it again will swap it in |
+| **Automated** | not from the pack, but it carries Combat Tools effects, so the module does something with it |
+| **Ignored** | locked. It will not be updated. |
+
+A locked copy is never touched, on load or on import. An unlocked copy has its name, image, whole system block **and its effects** replaced when the pack version moves, so hand edits on an unlocked copy only survive until then.
+
+## What is not automated
+
+Every enhanced entry carries a **Director only note** linking to the wiki page that covers it. Where the book asks for something the module cannot see, the entry does the part it can and the wiki says what is left to you.
+
+[Stealth Effect Flags](Stealth-Effect-Flags) lists every stealth entry that way, entry by entry.
+
+## Cleaning up
+
+If enhanced abilities have ended up on actors that should not have them, the **Clean Up Enhanced Abilities** macro finds them. It previews what it would delete before touching anything, and it keeps copies on actors that qualify.
+
+## Related Pages
+
+- [Stealth Effect Flags](Stealth-Effect-Flags)
+- [Hiding and Searching](Hiding-and-Searching)
+- [Flat Effects](Flat-Effects)

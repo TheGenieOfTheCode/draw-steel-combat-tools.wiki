@@ -60,7 +60,7 @@ With Draw Steel: Target Damage active, flat effects become full per-target rows 
 
 A flat Damage row gets the [Visible Modifiers](Visible-Modifiers) treatment, with its own bonuses, penalties, and damage type changes. Those belong to the flat damage alone, so a bonus added to the ability rolled damage does not reach it, and one added here does not reach the roll.
 
-Two things behave differently. Halving and doubling apply to every damage row of the ability, since they normally describe something about the target rather than the attack. Surges are not offered at all, because the rules let you spend them on rolled damage and flat damage is not rolled.
+Halving and doubling apply to every damage row of the ability, since they normally describe something about the target rather than the strike. Surges are not offered at all, because the rules let you spend them on rolled damage and flat damage is not rolled.
 
 ## Settings
 

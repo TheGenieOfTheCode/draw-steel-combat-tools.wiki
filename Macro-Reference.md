@@ -57,22 +57,32 @@ Macros are installed into a **Draw Steel: Combat Tools** folder in your macro di
 | **Transform** | Opens the actor-grid transformation picker |
 | **Abyssal Evolution** | Triggers Abyssal Evolution for a demon creature |
 
+## Stealth
+
+| Macro | Description |
+|---|---|
+| **Hide** | The Hide maneuver without a card. Asks the Director who was observing, then hides you from the rest |
+| **Search** | The Search maneuver posted as its own chat message rather than as part of an ability card |
+| **Concealing Area** | Places a region that conceals anything standing in it |
+
+Both Hide and Search do the same thing the enhanced abilities do. Use the ability from your sheet when you want the card and the rules text, and the macro when you just want the result.
+
 ## Utilities
 
 | Macro | Description |
 |---|---|
 | **Distribute Abilities** | Adds DSCT abilities to all actors in the world so automations can detect them |
 | **Apply Fall** | Triggers a fall for the selected token |
-| **Skill Tally** | Posts a GM-whisper showing which skills the party has and which are uncovered |
-| **Show Line of Sight** | Draws every sight line between the selected token and your targets, marking where each one is blocked |
+| **Skill Tally** | Posts a whisper to the Director showing which skills the party has and which are uncovered |
+| **Show Line of Effect** | Draws every line the module tests between the selected token and your targets, marking where each one is blocked |
 
 ---
 
-## Show Line of Sight
+## Show Line of Effect
 
 Select the token doing the looking, target one or more tokens, then run the macro.
 
-Every line the module tests is drawn: green reached its point, red hit something that blocks sight, marked with an X where it was stopped and fading out beyond it. Each target is labelled with how many lines got through, and sight counts as clear if any single one did, so a mostly red target with one green line is still visible.
+Every line the module tests is drawn: green reached its point, red hit something that blocked it, marked with an X where it was stopped and fading out beyond it. Each target is labelled with how many lines got through, and line of effect counts as clear if any single one did, so a mostly red target with one green line is still reachable.
 
 Run it again, or move or retarget anything, to clear the overlay.
 

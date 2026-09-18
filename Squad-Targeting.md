@@ -1,6 +1,6 @@
 # Squad Targeting
 
-When one minion in a squad uses a signature ability, the whole squad attacks with it. Squad Targeting asks who is hitting whom, draws the answer on the canvas, and folds the extra free strike damage into the right targets.
+When one minion in a squad uses a signature ability, the whole squad strikes with it. Squad Targeting asks who is hitting whom, draws the answer on the canvas, and folds the extra free strike damage into the right targets.
 
 > **Visual coming soon**
 
@@ -21,7 +21,7 @@ The squad is read from the combat group, and each minion is checked against the 
 
 The picker uses the shared [overlay](Target-Pickers), with a bar across the top naming the ability's distance, how many minions are taking part, and how much damage each extra minion adds to a target.
 
-Every eligible minion wears a target icon. Click one to make it active, then click the enemy you want it to attack. A checkered line runs from the minion to its assigned target, so the whole plan is readable at a glance.
+Every eligible minion wears a target icon. Click one to make it active, then click the enemy you want it to strike. A checkered line runs from the minion to its assigned target, so the whole plan is readable at a glance.
 
 | Input | What it does |
 |---|---|
@@ -37,7 +37,7 @@ The status line tracks how many of the squad you have assigned. Two buttons sit 
 - **Suggestions** assigns every minion automatically. Nothing is locked in, so you can still rearrange freely before confirming.
 - **Unselect All** clears every assignment and starts over.
 
-Squad members are never valid targets for their own squad's attack.
+Squad members are never valid targets for their own squad's ability.
 
 ## Suggestions
 
@@ -53,13 +53,13 @@ It resolves in two passes. **Coverage** comes first: one minion is spread onto e
 
 ## Extra Free Strikes
 
-The minion who used the ability makes the attack. Every other minion assigned to the same target adds free strike damage to that target.
+The minion who used the ability makes the strike. Every other minion assigned to the same target adds free strike damage to that target.
 
 With **Squad Action Bonus Free Strikes** enabled, that extra damage is added straight into the target's damage total, and appears in chat as [modifiers](Visible-Modifiers): a **Primary Attacker** modifier naming the minion who acted, and a **Free Strike** modifier for each additional minion. The damage button also carries a tooltip saying how much came from extra free strikes.
 
 Hovering the Primary Attacker modifier draws a thick black and gold line to the minion it names.
 
-## Adjacent Enemy on Ranged Attacks
+## Adjacent Enemy on Ranged Strikes
 
 A squad attacking at range is really several minions in several places, so a single bane covering the whole squad is wrong. For ranged squad abilities, DSCT removes the system's blanket **Adjacent Enemy** bane and works it out per target instead.
 

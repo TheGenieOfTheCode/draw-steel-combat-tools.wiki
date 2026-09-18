@@ -29,7 +29,7 @@ Modifiers are worked out per target, so a single roll against three enemies can 
 | Weakened | Bane on power rolls | The roller's condition |
 | Restrained | Bane on power rolls | The roller's condition |
 | Prone | Bane on power rolls | The roller's condition |
-| Grabbed | Bane on attacks not targeting the source | The grabbing token |
+| Grabbed | Bane on power rolls not targeting the source | The grabbing token |
 | Frightened | Bane on power rolls targeting the source | The token you are frightened of |
 | Taunted | 2 banes on power rolls that don't include the source | The taunting token |
 | Adjacent Enemy | Bane on all ranged strikes | The adjacent token |
@@ -63,7 +63,7 @@ An ability that rolls damage and also has a [flat damage effect](Flat-Effects) p
 | Surge | Rolled damage only, where the rules allow it to be spent |
 | Half, Double | Every damage row of the ability against that target |
 
-Halves and doubles travel because they usually come from something affecting the target rather than the attack, such as a resistance or a trigger halving what the target takes. Halving damage should halve all of it, so toggling one off in either row switches it off everywhere.
+Halves and doubles travel because they usually come from something affecting the target rather than the strike, such as a resistance or a trigger halving what the target takes. Halving damage should halve all of it, so toggling one off in either row switches it off everywhere.
 
 Rolled damage still shares modifiers between its own tiers, so a bonus survives a retroactive tier change.
 
@@ -89,7 +89,7 @@ A modifier that came from a specific token remembers which one. Hovering the mod
 | Line | Meaning |
 |---|---|
 | Dashed line in your player color | The usual case, drawn between the modifier's source and the token it affects |
-| Thick black and gold line | The Primary Attacker modifier on a squad attack |
+| Thick black and gold line | The Primary Attacker modifier on a squad strike |
 
 Modifiers that describe something about the attacker, such as Flanking, Grabbed, Taunted, and Adjacent Enemy, draw from the ability's owner rather than from the target. When a modifier has two sources, such as a flanking pair inside a squad, the line is drawn between the two of them.
 
@@ -102,7 +102,7 @@ Half and double damage are modifiers like any other, which means the order they 
 
 When multipliers are in play, the damage button's label picks up a short suffix noting them.
 
-## Squad Attacks
+## Squad Strikes
 
 When a minion squad attacks, the contribution of each minion shows up as damage modifiers: a **Primary Attacker** modifier naming the minion who acted, and a **Free Strike** modifier for each additional minion joining in. See [Squad Labels](Squad-Labels).
 

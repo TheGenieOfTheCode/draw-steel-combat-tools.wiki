@@ -4,7 +4,7 @@ Automates triggers for the Censor's [Judgment](https://steelcompendium.io/compen
 
 ## Applying Judged
 
-Apply the Judged condition via the [Damage & Conditions Panel](../conditions/Damage-and-Conditions-Panel), or run the **Judgement** macro from the compendium. The Censor must be selected or set as the source token. DSCT checks that the source actor actually has the Judgement ability before applying.
+Apply the Judged condition via the [Damage & Conditions Panel](Damage-and-Conditions-Panel), or run the **Judgement** macro from the compendium. The Censor must be selected or set as the source token. DSCT checks that the source actor actually has the Judgement ability before applying.
 
 > **Visual coming soon**
 

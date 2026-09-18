@@ -1,10 +1,10 @@
 # Mark
 
-Automates the Tactician's Mark ability: grants edges on attacks against marked targets and posts reminders when marked creatures fall.
+Automates the Tactician's Mark ability: grants edges on strikes against marked targets and posts reminders when marked creatures fall.
 
 ## Applying Marked
 
-Apply the Marked condition via the [Damage & Conditions Panel](../conditions/Damage-and-Conditions-Panel), or use the **Mark** macro from the compendium. The source must be the Tactician.
+Apply the Marked condition via the [Damage & Conditions Panel](Damage-and-Conditions-Panel), or use the **Mark** macro from the compendium. The source must be the Tactician.
 
 DSCT validates that the source actor has the Mark ability before applying. If the source actor has the **Anticipation** ability, up to two targets may be marked simultaneously.
 
@@ -12,7 +12,7 @@ DSCT validates that the source actor has the Mark ability before applying. If th
 
 While a target is Marked:
 
-- Allies of the Tactician gain edge on attack rolls targeting the marked creature.
+- Allies of the Tactician gain edge on power rolls targeting the marked creature.
 - The edge is injected automatically into the roll dialog as a named modifier.
 
 When a marked creature is defeated, a reminder chat message is posted noting that the Mark has been cleared.

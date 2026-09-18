@@ -55,12 +55,27 @@
 
 ---
 
+**Stealth**
+- [Stealth Overview](Stealth-Overview)
+- [Hiding and Searching](Hiding-and-Searching)
+- [The Observation Picker](Observation-Picker)
+- [Cover and Concealment](Cover-and-Concealment)
+- [Stealth Effect Flags](Stealth-Effect-Flags)
+
+---
+
+**Areas and Regions**
+- [Ability Areas and Regions](Ability-Areas-and-Regions)
+
+---
+
 **Flat Effects**
 - [Flat Effects](Flat-Effects)
 
 ---
 
 **Ability Automation**
+- [Enhanced Abilities](Enhanced-Abilities)
 - [Choose](Choose)
 - [Visible Modifiers](Visible-Modifiers)
 - [Target Pickers](Target-Pickers)

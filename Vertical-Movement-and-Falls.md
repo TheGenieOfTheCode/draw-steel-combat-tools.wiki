@@ -26,7 +26,7 @@ Fall damage triggers when a token ends a move at a **lower elevation** than wher
 3. Damage is applied for the remaining squares, up to the configured cap.
 4. If **Fall Reduction** was set in the panel, those squares are subtracted before Agility.
 
-**Fall Confirmation:** If this setting is on (default), a dialog appears before applying fall damage so the GM can review the situation and cancel if needed (for example, the creature has a fly speed). Disable the setting in Module Settings to skip the confirmation.
+**Fall Confirmation:** If this setting is on, a dialog appears before applying fall damage so the Director can review the situation and cancel if needed (for example, the creature has a fly speed). Disable the setting in Module Settings to skip the confirmation.
 
 ## Fall Reduction
 
