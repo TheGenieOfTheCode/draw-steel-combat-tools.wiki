@@ -75,6 +75,7 @@ Both Hide and Search do the same thing the enhanced abilities do. Use the abilit
 | **Apply Fall** | Triggers a fall for the selected token |
 | **Skill Tally** | Posts a whisper to the Director showing which skills the party has and which are uncovered |
 | **Show Line of Effect** | Draws every line the module tests between the selected token and your targets, marking where each one is blocked |
+| **Peek** | Leans the selected token part way into an adjacent space so it can see past a corner, without giving up the square it stands in |
 
 ---
 
@@ -87,6 +88,24 @@ Every line the module tests is drawn: green reached its point, red hit something
 Run it again, or move or retarget anything, to clear the overlay.
 
 Which lines are drawn depends on the **True Line of Effect** setting, since the macro shows exactly what the module checks. See [Target Pickers](Target-Pickers#how-line-of-sight-is-judged).
+
+---
+
+## Peek
+
+Peek is a house rule, not something the book asks for. It exists because a creature pressed against a wall can often see round the corner in life, and cannot on a grid.
+
+Select one token and run it. Every adjacent space that token could legally step into is offered: nothing occupying it, no wall in the way, and no cutting a corner past one, using the same corner cutting rule as forced movement. Pick a space and the token leans a fraction of a square that way and gains a **Peeking** effect.
+
+The effect carries no rules of its own. It is a marker, and what leaning out of cover is worth is the Director's call. What it does change is geometry: the token is now slightly into the next square, so every line of effect question is asked from where it actually stands.
+
+Run the macro again to settle back into the square it is still mostly standing in. Three other things end a peek on their own:
+
+- moving the token to a different square, which leaves it where you put it
+- ending its turn while peeking
+- finishing the ability it was offered for, if the house rule offered it
+
+**Offer to Peek Around Corners** in Home Rules does that offering. With it on, a creature against a wall using a ranged ability or a strike is asked whether it wants to lean out first, but only when leaning out would reach something its own square cannot, and the prompt names what it would open up. **Peek Distance** and **Peek Duration** set how far and how slowly.
 
 ---
 

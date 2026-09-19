@@ -93,6 +93,10 @@ Abilities with the strike keyword never offer you as a target, and allies are ke
 
 Abilities that target objects need to see defeated tokens, so the picker reveals them for the duration of the choice and hides them again afterwards.
 
+## When There Is Only One Answer
+
+If exactly one target is legal when the picker opens, it starts already chosen. The confirm button lights up, so Enter takes it, and clicking the target again deselects it as usual. That way turning **Auto-Confirm Target Selection** off does not mean clicking the obvious answer every time.
+
 ## Skipping the Picker
 
 **Auto-Confirm Target Selection** does two things. Once you have selected as many targets as the ability allows, it confirms for you without waiting for Enter. It also skips the picker entirely when the choice is not really a choice.
@@ -129,6 +133,7 @@ Template and area placement deliberately use Foundry's own tools rather than thi
 | Setting | What It Does |
 |---|---|
 | Ability Targeting | Shows the target picker before the roll dialog. Turn it off to set targets manually |
+| Always Re-Pick Targets | Clears an existing selection when an ability resolves, so the picker always opens |
 | Auto-Confirm Target Selection | Confirms once enough targets are chosen, and skips the picker when there is no real choice |
 | Enforce Ability Range | Stops the roll dialog opening when a target is out of range |
 | Director Bypasses Range Enforcement | Exempts the Director from that check |

@@ -34,6 +34,7 @@ These sit directly in the module settings list rather than in a submenu.
 | Fall Confirmation | Off | Show a confirmation prompt in chat before resolving a token falls. |
 | Friendly Fire Confirmation | On | Show a confirmation prompt in chat when forced movement would cause an ally to take collision damage. |
 | Restrict Modify Button to Director | Off | Only the Director can see the pencil modify button on forced movement chat messages. Disable to let all players use it. |
+| Quick Forced Movement Button | On | When multiple targets are present, adds a condensed Forced Movement button to the collapsed target header alongside the damage button. The damage button is shortened to icon and number only to fit both. |
 
 ---
 
@@ -106,6 +107,7 @@ These sit directly in the module settings list rather than in a submenu.
 | Clear Defeated Tokens at Combat End | Off | All defeated tokens are removed from the scene when combat ends. |
 | Clear Effects on Revive | Off | Reviving a creature automatically removes all active conditions and effects. |
 | Clean Up Orphaned Combat Tracker Entries | On | Automatically removes Combat Tracker entries whose token or actor no longer exists. Runs on load and whenever a token or actor is deleted. |
+| Players Can Undo Deaths via Target Damage | On | Allows players to utilize the undo button. |
 
 ---
 
@@ -147,6 +149,14 @@ These sit directly in the module settings list rather than in a submenu.
 | Squad HUD | On | Replaces individual minion token Stamina bars with a shared floating bar for each squad. The bar shows the squad name, a segmented fill per minion, and live Stamina numbers. Hovering any minion or the bar fades in lines linking the bar to each squad member. |
 | Squad HUD Size | 1 | Scales the size of the floating Squad HUD. Per-client: each player sets it independently. The HUD is sized proportionally to the scene grid, so this is a fine-tuning knob. |
 | Squad HUD Player Visibility | Full (bar and Stamina numbers) | Controls what players see of the Squad HUD. Directors always see the full HUD. Options: Full (bar and Stamina numbers), Bar only (no Stamina numbers), Hidden (individual token bars restored). |
+
+### Squad Targeting
+
+| Setting | Default | What It Does |
+|---|---|---|
+| Squad Action Bonus Free Strikes | On | When a minion squad uses a signature ability and multiple minions target the same enemy, adds the extra free strike damage to that target's damage total in the Target Damage panel. |
+| Auto-Assign Stamina Priority | Focus Healthy (More Stamina) | When auto-assigning targets for a squad action, determines which enemies receive extra free strikes from overflow minions. Coverage (one minion per enemy) is always resolved first. Options: Focus Healthy (More Stamina), Finish Wounded (Less Stamina), Spread Evenly. |
+| Squad Targeting Icon | icons/svg/dice-target.svg | Icon displayed on each minion token during squad target selection. |
 
 ---
 
@@ -227,6 +237,7 @@ These sit directly in the module settings list rather than in a submenu.
 | Setting | Default | What It Does |
 |---|---|---|
 | Ability Targeting | On | Intercepts ability macro rolls to show a target picker before the roll dialog. Disable if you prefer to set targets manually before rolling. |
+| Always Re-Pick Targets | Off | Clears whatever you had targeted when an ability resolves, so the target picker always opens instead of accepting the selection you already had. |
 | Auto-Confirm Target Selection | Off | When the required number of targets are selected in a target picker (ability targeting, Power Word: Kill, Raise Dead), automatically confirm without needing to press Enter. Also skips the picker entirely when the valid target count is at or below the ability's target maximum. |
 | Group Actions | On | Enables automated group actions for minion squads. When a squad member uses a signature ability, all squad members within range coordinate to target the same enemy. Requires Draw Steel: Target Damage. |
 
@@ -324,7 +335,26 @@ These sit directly in the module settings list rather than in a submenu.
 |---|---|---|
 | Cancel Pickers on Right Click | Off | Right-clicking on the canvas cancels any active DSCT selection UI. |
 | Distance Lines to Targets | On | While controlling a single token, targeting other tokens draws a dashed line in your player color to each target with the distance in squares. Per client. |
+
+### Vision
+
+| Setting | Default | What It Does |
+|---|---|---|
 | True Line of Effect | Off | Judges targeting by the book's corner to corner line of effect (*Heroes* p. 76) rather than from the looking creature's centre, and applies the same rule to Foundry's own vision and fog. See [Target Pickers](Target-Pickers#how-line-of-sight-is-judged). |
+| Corner Precision | Normal | Where those corner to corner lines start and end. See [Corner Precision](Cover-and-Concealment#corner-precision). |
+| Everyone Knows Where Everyone Is | On | Every combatant is drawn for everyone, even with no line of effect, as a plain stand in rather than the real token art. A creature you do have line of effect to is drawn normally. |
+| Grey Out What You Cannot See | On | While a token is selected, any creature it has no line of effect to is drawn in black and white. Per client. |
+
+### Peek
+
+Peek is a house rule. See [the Peek macro](Macro-Reference#peek) for what it does.
+
+| Setting | Default | What It Does |
+|---|---|---|
+| Offer to Peek Around Corners | Off | When a creature standing against a wall uses a ranged ability or a strike, and leaning out of its square would reach something it cannot reach now, it is offered the chance to peek first. |
+| Only Offer to Creatures That Can Move | On | A creature with a speed of 0 is never offered the chance, since leaning out is still moving. |
+| Peek Distance | 0.15 | How far out of its square a peeking token leans, as a fraction of one square. Capped below half, or settling back would drop it in the space it peeked towards. |
+| Peek Duration (ms) | 1200 | How long the lean and the settle back take. |
 
 ### Forced Movement
 
@@ -348,12 +378,6 @@ The master toggle needs a reload, because the statuses it registers are set up w
 |---|---|---|
 | Draw Steel Stealth | On | The whole hiding, searching, cover and concealment system. **Reload.** |
 
-### General
-
-| Setting | Default | What It Does |
-|---|---|---|
-| Everyone Knows Where Everyone Is | On | Every combatant is drawn for everyone, with a plain stand in rather than the real token art, even with no line of effect. |
-
 ### Visuals
 
 | Setting | Default | What It Does |
@@ -367,6 +391,7 @@ The master toggle needs a reload, because the statuses it registers are set up w
 |---|---|---|
 | Sneaking in Combat (House Rule) | Off | Lets a hidden creature move without being revealed, applying Sneaking instead. **Every square of the move** scans the whole route, **Start and end of the move** only looks at each end. |
 | Fully Hide Hidden Creatures | Off | A creature hidden from every token a player can see through is not shown to that player at all. |
+| Fully Hide Hidden Objects | On | A hidden terrain object is not drawn for players until somebody finds it with Search. The Director always sees it. |
 
 ### Being Revealed
 
@@ -391,6 +416,17 @@ The master toggle needs a reload, because the statuses it registers are set up w
 
 ---
 
+## Party Tools
+
+| Setting | Default | What It Does |
+|---|---|---|
+| Party Tools | On | Adds the Overview tab to the party sheet and the hints in the advancement picker. |
+| Offer to Set the Party Up | On | Whispers the Director a button that adds every character a player assigned in their User Config, creating the party first if there is none. |
+| Show Languages | On | The Languages block on the Overview tab. Off leaves skills and characteristics behind. |
+| Ignore Dead Languages | Off | Dead languages start marked ignored on the Overview. Only a default, a real mark overrides it. |
+| Players Can Pick Ignored Options | Off | Off means an ignored skill or language cannot be ticked during advancement. It still shows, struck through. |
+| Warn Players About Ignored Picks | On | Whispers a player when something their character has is marked ignored. An offline player gets it on next login. |
+
 ## Compatibility
 
 | Setting | Default | What It Does |
@@ -404,21 +440,11 @@ The master toggle needs a reload, because the statuses it registers are set up w
 | High Ground Edge | On | Shows a High Ground edge modifier in the roll dialog when the attacker is standing on terrain at a higher elevation than the target. |
 | Collide on 1-Square Elevation Steps | Off | Forced movement into a square 1 elevation higher triggers a collision instead of climbing it freely. Steps down are unaffected. |
 
-### Draw Steel: Target Damage
-
-| Setting | Default | What It Does |
-|---|---|---|
-| Quick Forced Movement Button | On | When multiple targets are present, adds a condensed Forced Movement button to the collapsed target header alongside the damage button. The damage button is shortened to icon and number only to fit both. |
-| Players Can Undo Deaths via Target Damage | On | Allows players to utilize the undo button. |
-| Squad Action Bonus Free Strikes | Off | When a minion squad uses a signature ability and multiple minions target the same enemy, adds the extra free strike damage to that target's damage total in the Target Damage panel. |
-| Auto-Assign Stamina Priority | Focus Healthy (More Stamina) | When auto-assigning targets for a squad action, determines which enemies receive extra free strikes from overflow minions. Coverage (one minion per enemy) is always resolved first. Options: Focus Healthy (More Stamina), Finish Wounded (Less Stamina), Spread Evenly. |
-| Squad Targeting Icon | icons/svg/dice-target.svg | Icon displayed on each minion token during squad target selection. |
-
 ### Health Estimate
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Minion Health Estimate Display | Hide Label | Controls how Health Estimate behaves on minion tokens that are part of an active combat squad. Outside of combat, or when a minion has no squad group, Health Estimate is unaffected. Options: Hide Label, Squad Count Label, Show Label. |
+| Minion Health Estimate Display | Squad Count Label | Controls how Health Estimate behaves on minion tokens that are part of an active combat squad. Outside of combat, or when a minion has no squad group, Health Estimate is unaffected. Options: Hide Label, Squad Count Label, Show Label. |
 
 ---
 

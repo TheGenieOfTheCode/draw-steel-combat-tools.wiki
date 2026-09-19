@@ -89,15 +89,15 @@ If DSTD's own area targeting is enabled, placing a template targets the tokens i
 
 ## Settings
 
-These live under **Compatibility Settings**, in the Draw Steel: Target Damage section, which only appears when the module is active.
+Target Damage is required, so these are not filed away under compatibility. They live in the menus they belong to.
 
-| Setting | What It Does |
-|---|---|
-| Quick Forced Movement Button | Condensed forced movement button in the collapsed target header |
-| Players Can Undo Deaths via Target Damage | Lets players use the undo button on a death |
-| Squad Action Bonus Free Strikes | Adds extra free strike damage to the target's total |
-| Auto-Assign Stamina Priority | How overflow minions choose which enemies to pile onto |
-| Squad Targeting Icon | Icon shown on each minion during squad target selection |
+| Setting | Menu | What It Does |
+|---|---|---|
+| Quick Forced Movement Button | Forced Movement | Condensed forced movement button in the collapsed target header |
+| Players Can Undo Deaths via Target Damage | Death Tracker | Lets players use the undo button on a death |
+| Squad Action Bonus Free Strikes | Squad Tools, Squad Targeting | Adds extra free strike damage to the target's total |
+| Auto-Assign Stamina Priority | Squad Tools, Squad Targeting | How overflow minions choose which enemies to pile onto |
+| Squad Targeting Icon | Squad Tools, Squad Targeting | Icon shown on each minion during squad target selection |
 
 Related settings live in their own menus: **Group Actions**, **Power Roll Modifiers in Chat**, **Modifier Roll Editor**, and **Modifier Damage Editor** under Ability Automation, and **Area Damage Automation** and **Squad Stamina Overclamp Guard** under Conditions.
 

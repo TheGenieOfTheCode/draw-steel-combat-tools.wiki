@@ -39,6 +39,26 @@ A hero token rerolls the test in place, on the card.
 
 With **Fully Hide** on, the hidden section of the Search card stays locked for players until somebody is found, so the card does not leak the answer.
 
+Every name on the card pings its token when you click it. Hold shift and the ping pulls everyone else to it as well.
+
+### Hidden terrain objects
+
+Some terrain objects are hidden, and the same Intuition test finds them (*Monsters* p. 331). Objects never roll against you. How far you reach depends on the test alone:
+
+| Test | You find hidden terrain objects |
+|---|---|
+| 11 or lower | adjacent to you |
+| 12 to 16 | within 5 squares of you |
+| 17 or higher | within 10 squares of you |
+
+Mark an object hidden by giving its token the **Hidden** condition. The module treats any actor of type object this way. You need line of effect to what you find, so an object behind total cover stays hidden however well you roll.
+
+Found objects go to the searcher, and **point out** shares them with allies exactly as it does creatures.
+
+**Fully Hide Hidden Objects** is the sibling of the creature setting and is **on** by default, which is the opposite of how creatures are treated. Where a hidden object sits is the whole point of searching for it, so until somebody finds one it is not drawn for players at all. The Director always sees every object.
+
+Nothing else reveals a hidden object. Moving it, ending the encounter and the ordinary reveal rules all leave it alone, so only a successful search or the Director removing the condition brings it out.
+
 ## Being revealed
 
 **Auto Reveal** decides whether losing your hiding place is automatic or asked about. When it asks, the prompt waits for the number of seconds you set before deciding for you, so play does not stall on somebody being away from the keyboard.

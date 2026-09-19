@@ -18,6 +18,22 @@ Those three are exact complements, so every creature is in one of them. The hidi
 
 With **True Line of Effect** on, the lines are drawn from each corner of your own square as well as your centre, which is what the book describes (*Heroes*, Cover, Concealment and Invisible Creatures p. 276). It is in Home Rules because it is slower and because plenty of tables do not want that much precision.
 
+## Corner precision
+
+A corner is a single point, and walls are drawn along the same grid lines those corners sit on. A line aimed at the exact corner of a square therefore ends on the wall itself, and whether it counts as blocked comes down to a fraction of a pixel. **Corner Precision** in Home Rules decides how DSCT settles that, and the choice applies everywhere: targeting, cover, stealth, and the vision and fog change alike.
+
+| Choice | Where the corners sit | What it means at the table |
+| --- | --- | --- |
+| **Restrictive** | slightly inside the square | A creature at the very edge of what a wall hides still counts as hidden. Cover is easier to get. |
+| **Normal** (default) | on the true corners | The corner to corner geometry the book describes (*Heroes*, Cover, Concealment and Invisible Creatures p. 276). |
+| **Generous** | slightly outside the square | A creature barely leaning past a wall counts as seen. Cover is harder to get. |
+
+The three only disagree when an obstruction ends within a hair of a corner. In the open, or behind a wall that plainly covers you, all three give the same answer.
+
+Whichever you pick, nobody sees through a wall they are standing flush against. A corner that would land on or past a wall falls back to the inside position, so a creature pressed up against one never gains a line through it.
+
+Corner Precision moves both ends of the line, the corners of your own square as well as the corners of the square you are looking at. With **True Line of Effect** off you look from your centre alone, so only the target's corners move and the setting does about half as much.
+
 ## Low cover
 
 A crate does not block your shot, but it does block half of the person behind it.

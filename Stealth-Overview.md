@@ -38,14 +38,13 @@ The Stealth menu is grouped under headers, with the two most reached for at the 
 
 | Group | Settings |
 | --- | --- |
-| **General** | Everyone Knows Where Everyone Is |
 | **Visuals** | Stealth Markers, Blur Concealed Creatures |
-| **Hiding** | Sneaking in Combat, Fully Hide |
+| **Hiding** | Sneaking in Combat, Fully Hide, Fully Hide Hidden Objects |
 | **Being Revealed** | auto reveal and how long its prompt waits |
 | **Observation** | how far the suggestion looks, and how much cover it takes to lose someone |
 | **Cover and Concealment** | Cover Bane, Low Cover |
 
-**Everyone Knows Where Everyone Is** draws every combatant in the encounter for everyone, even with no line of effect to them, as a plain stand in instead of the real token art. It suits tables that prefer positions to be common knowledge.
+**Everyone Knows Where Everyone Is** now lives in Home Rules, under Vision. It draws every combatant in the encounter for everyone, even with no line of effect to them, as a plain stand in instead of the real token art, and suits tables that prefer positions to be common knowledge. A creature you do have line of effect to is drawn normally rather than as a stand in.
 
 **Blur Concealed Creatures** is yours alone and sets the strength of the blur. Set it to 0 to turn it off. It scales with how far you are zoomed in, so it looks the same however close you are.
 

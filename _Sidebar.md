@@ -55,6 +55,11 @@
 
 ---
 
+**Party**
+- [Party Tools](Party-Tools)
+
+---
+
 **Stealth**
 - [Stealth Overview](Stealth-Overview)
 - [Hiding and Searching](Hiding-and-Searching)
