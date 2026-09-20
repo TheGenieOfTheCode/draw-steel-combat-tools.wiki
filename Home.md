@@ -4,6 +4,14 @@
 
 Draw Steel: Combat Tools (DSCT) is a Foundry VTT module that automates the fiddly parts of Draw Steel combat: forced movement, conditions, stealth, death tracking, and the bookkeeping behind a long list of individual abilities.
 
+---
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/genieofthecode)
+
+*If you like what I do, consider donating on Ko-fi. Thanks!*
+
+---
+
 ## Quick Start
 
 1. Install the module and enable it in your world.
