@@ -108,7 +108,7 @@ Death Tracker is now a module of its own. Its settings are on its own [Settings 
 |---|---|---|
 | Squad Labels | On | At the start of combat, offer to number each minion squad and show that number on every minion token, with its own icon for the captain. |
 | Show Labels on Tokens | On | Put the labels on the tokens for you. With this off, squads are still renamed at the start of combat and the Squad Labels macro adds the labels when you want them. |
-| Renumber After Losses | On | When a squad is gone, renumber the squads that are left so there are no gaps in the numbering, and free its captain of a squad they no longer have. |
+| Free the Captain’s Seat | On | When a squad’s captain dies, the seat opens so the squad can take a new captain. A captain whose whole squad is gone is free to lead another. |
 | I Am The Captain Now | On | Ask the Director to pick a captain for any minion squad without one, at the start of combat and at the start of each round. |
 | Skip the Captain Picker When Obvious | Off | When there are exactly as many candidates as there are squads needing a captain, hand them out without asking. |
 | Auto-Rename Preference | ask | Whether to ask before renaming squads at the start of combat, or always do the same thing. |

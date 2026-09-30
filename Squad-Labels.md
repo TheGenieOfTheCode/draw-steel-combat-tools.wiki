@@ -34,7 +34,7 @@ When an entire squad is wiped, a "squad eliminated" message is posted.
 | Setting | What It Does |
 |---|---|
 | Squad Labels | Toggle auto-labeling on/off |
-| Renumber After Losses | Close the gaps in squad numbering when a squad is wiped |
+| Free the Captain’s Seat | Open a dead captain’s seat for a new captain, and free a captain whose squad is gone |
 | I Am The Captain Now | Ask for a captain for any squad without one |
 
 ## Notes
