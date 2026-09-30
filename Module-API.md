@@ -37,11 +37,7 @@ The full DSCT API is available at `game.modules.get('draw-steel-combat-tools').a
 
 ## Death Tracker
 
-| Function | Description |
-|---|---|
-| `api.revive()` | Open the Raise Dead picker |
-| `api.reviveAll()` | Revive all defeated tokens immediately |
-| `api.powerWordKill()` | Open the Power Word: Kill selector |
+`api.revive()`, `api.raiseDead()`, `api.reviveAll()` and `api.powerWordKill()` still work here for older macros: they hand over to Death Tracker when it is enabled, and say it is needed when it is not. New code should call Death Tracker's own api, on its [Module API](https://github.com/TheGenieOfTheCode/draw-steel-death-tracker/wiki/Module-API) page.
 
 ---
 
@@ -139,7 +135,7 @@ A provider is called with the chat message and returns `{ opId, pill }` entries.
 | `api.setRollDialogLock(app, locked, reasons)` | Lock or unlock a roll dialog |
 | `api.bypassNextFmGate()` | Let the next forced movement skip its gating checks |
 | `api.isFMActive()` | Whether a forced movement is currently running |
-| `api.deathTrackerExcludedTypes` | Actor types the death tracker leaves alone |
+| `api.deathTrackerExcludedTypes` | Actor types Death Tracker leaves alone. The same set as Death Tracker's own when it is enabled |
 | `api.socket` | The module socket, once it is registered |
 
 ---

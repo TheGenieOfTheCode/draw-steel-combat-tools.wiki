@@ -2,7 +2,7 @@
 
 *Bringing the rules of Draw Steel to Foundry, one ability at a time.*
 
-Draw Steel: Combat Tools (DSCT) is a Foundry VTT module that automates the fiddly parts of Draw Steel combat: forced movement, conditions, stealth, death tracking, and the bookkeeping behind a long list of individual abilities.
+Draw Steel: Combat Tools (DSCT) is a Foundry VTT module that automates the fiddly parts of Draw Steel combat: forced movement, conditions, stealth, squads, and the bookkeeping behind a long list of individual abilities.
 
 ---
 
@@ -19,6 +19,16 @@ Draw Steel: Combat Tools (DSCT) is a Foundry VTT module that automates the fiddl
 3. Optionally, click **Install Macros** at the bottom of any settings submenu to add convenience macros to your macro bar.
 
 Most features are enabled by default. Features you do not use can be disabled individually to keep the UI clean.
+
+## The Combat Tools Family
+
+Combat Tools is one of a small family of modules. Each works on its own, and they fit together when you use them side by side.
+
+**[Draw Steel: Death Tracker](https://github.com/TheGenieOfTheCode/draw-steel-death-tracker/wiki)** keeps track of who falls. Deaths are announced in chat with an undo, a squad loses the right minions, and the fallen stay where they fell. It used to be part of Combat Tools, and Combat Tools recommends it.
+
+**[Draw Steel: Battle Log](https://github.com/TheGenieOfTheCode/draw-steel-battle-log/wiki)** draws each turn, round and fight into the chat log and folds away what's finished, and makes the chat cards match the dark theme. Combat Tools recommends it.
+
+**[Draw Steel: CTLib](https://github.com/TheGenieOfTheCode/draw-steel-ctlib/wiki)** is the shared code the family is built on. Foundry installs it with Combat Tools, and there is nothing to set up.
 
 ## What Is Inside
 
@@ -38,12 +48,12 @@ Every edge and bane shown by name, before and after the roll, with the source to
 Hiding, searching, cover and concealment, with the one question a computer should not answer left to the Director. Low walls and furniture give cover without blocking the shot, and areas of smoke conceal the ground inside them.
 [Stealth Overview](Stealth-Overview) · [Hiding and Searching](Hiding-and-Searching) · [The Observation Picker](Observation-Picker) · [Cover and Concealment](Cover-and-Concealment)
 
-**Squads and Death**
-Keep track of squads effortlessly, and don't worry about cleanup when creatures die!
-[Squad Labels](Squad-Labels) · [Squad Targeting](Squad-Targeting) · [Squad Simultaneous Turns](Squad-Simultaneous-Turns) · [Death Notifications](Death-Notifications) · [Raise Dead](Raise-Dead)
+**Squads**
+Keep track of squads effortlessly, from their labels and captains to their turns and targets.
+[Squad Labels](Squad-Labels) · [Squad Targeting](Squad-Targeting) · [Squad Simultaneous Turns](Squad-Simultaneous-Turns) · [Floating Squad HUD](Squad-HUD)
 
 **Reference**
-[Settings Reference](Settings-Reference) · [Module API](Module-API) · [Macro Reference](Macro-Reference) · [Enrichers](Enrichers) · [Combat Logs](Combat-Logs)
+[Settings Reference](Settings-Reference) · [Module API](Module-API) · [Macro Reference](Macro-Reference) · [Enrichers](Enrichers)
 
 ## Playing Well With Others
 

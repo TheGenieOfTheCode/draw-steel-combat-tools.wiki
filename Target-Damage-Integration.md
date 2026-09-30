@@ -12,7 +12,7 @@ Without DSTD, DSCT adds its buttons to the bottom of the ability message, and th
 
 DSCT also steps back where DSTD is the better authority. Damage application, undo, and the per-target bookkeeping are DSTD's job, and DSCT hooks into the result rather than competing with it.
 
-Who may undo is therefore DSTD's **Apply Damage/Status Condition Permission**, not a DSCT setting. The one exception is undoing damage that killed something: reviving needs Director authority, so DSCT holds those rows back unless **Players Can Undo Deaths via Target Damage** is on. Damage that killed nothing is never held back.
+Who may undo is therefore DSTD's **Apply Damage/Status Condition Permission**, not a DSCT setting. The one exception is undoing damage that killed something: reviving needs Director authority, so DSCT holds those rows back unless **Players Can Undo Deaths Their Owned Actors Caused** is on. Damage that killed nothing is never held back.
 
 ## Per-Target Rows
 
@@ -35,7 +35,7 @@ Rows report what they did. A grab button that has fired reads **Applied: Grabbed
 
 When a message has more than one target, DSCT adds an **Apply All** row above the target list, with an undo button beside it.
 
-Apply All walks the targets one at a time with a short pause between them, rather than firing everything at once. That ordering matters: it keeps death tracking, squad stamina, and minion assignment from tripping over each other when one strike kills several things.
+Apply All walks the targets one at a time, waiting for each row to land before starting the next, rather than firing everything at once. That ordering matters: it keeps death tracking, squad stamina, and minion assignment from tripping over each other when one strike kills several things. Applying or undoing the whole card says so in one notification rather than one per target.
 
 ## Forced Movement
 
@@ -62,24 +62,14 @@ Everything described on the [Visible Modifiers](Visible-Modifiers) page rides on
 Minion squads get particular attention, since a squad is many tokens behind one damage number.
 
 - **Group Actions** coordinates a squad: when one minion uses a signature ability, the others in range target the same enemy.
-- **Squad Action Bonus Free Strikes** folds the extra free strike damage from those additional minions into that target's damage total, showing up as Primary Attacker and Free Strike modifiers.
+- The extra free strike damage from those additional minions is folded into that target's damage total, showing up as Primary Attacker and Free Strike modifiers. Group Actions is the only switch for it.
 - **Auto-Assign Stamina Priority** decides which enemies receive extra free strikes from overflow minions. Coverage, meaning one minion per enemy, is always resolved first.
 - Hovering a squad's row highlights every minion contributing to it on the canvas.
-- **Squad Stamina Overclamp Guard** keeps a squad's total stamina from exceeding its alive minion count times individual max stamina after an update.
-
-### The one setting that cannot be shared
-
-Both modules can decide which minions a squad loses when its stamina drops, and running both processes every defeated minion twice, so only one of them may do it.
-
-DSCT settles it in its own favour. If the Death Tracker is on with the **Alternative Minion Defeat UI** enabled, Target Damage's **Minion Damage Automation** is switched off, with a warning saying so and an offer to reload. That happens on load, and again if either setting is turned on later.
-
-If you would rather have Target Damage's version, turn off the Alternative Minion Defeat UI first, then turn Minion Damage Automation back on. With the Alternative Minion Defeat UI off, nothing touches your Target Damage settings.
+- **Group Squads in Damage Panels** folds a squad's target rows into one collapsible section with its own Apply All and Undo, so a card that hits a whole squad reads as one line instead of eight. **Open Squad Sections by Default** decides whether they start open. Both are under Squad Tools, and everyone sets their own.
 
 ## Death and Undo
 
-When applied damage kills a target, the [Death Tracker](Death-Notifications) processes the death as usual. Undoing that damage from the target's box also revives the token, restoring it exactly as it was rather than leaving a defeated token with its stamina back.
-
-By default only the Director can undo a death this way. **Players Can Undo Deaths via Target Damage** hands the undo button to players as well.
+Deaths from the panel, undoing them, and which module decides the minions a squad loses are handled by [Draw Steel: Death Tracker](https://github.com/TheGenieOfTheCode/draw-steel-death-tracker/wiki) when it is enabled. See its [Target Damage Integration](https://github.com/TheGenieOfTheCode/draw-steel-death-tracker/wiki/Target-Damage-Integration) page.
 
 ## Area Abilities
 
@@ -94,12 +84,10 @@ Target Damage is required, so these are not filed away under compatibility. They
 | Setting | Menu | What It Does |
 |---|---|---|
 | Quick Forced Movement Button | Forced Movement | Condensed forced movement button in the collapsed target header |
-| Players Can Undo Deaths via Target Damage | Death Tracker | Lets players use the undo button on a death |
-| Squad Action Bonus Free Strikes | Squad Tools, Squad Targeting | Adds extra free strike damage to the target's total |
-| Auto-Assign Stamina Priority | Squad Tools, Squad Targeting | How overflow minions choose which enemies to pile onto |
-| Squad Targeting Icon | Squad Tools, Squad Targeting | Icon shown on each minion during squad target selection |
+| Auto-Assign Stamina Priority | Ability Automation, Group Actions | How overflow minions choose which enemies to pile onto |
+| Squad Targeting Icon | Ability Automation, Group Actions | Icon shown on each minion during squad target selection |
 
-Related settings live in their own menus: **Group Actions**, **Power Roll Modifiers in Chat**, **Modifier Roll Editor**, and **Modifier Damage Editor** under Ability Automation, and **Area Damage Automation** and **Squad Stamina Overclamp Guard** under Conditions.
+Related settings live in their own menus: **Group Actions**, **Power Roll Modifiers in Chat**, **Modifier Roll Editor**, and **Modifier Damage Editor** under Ability Automation, **Area Damage Automation** under Conditions, and **Group Squads in Damage Panels** under Squad Tools.
 
 ## Notes
 
@@ -114,5 +102,5 @@ Related settings live in their own menus: **Group Actions**, **Power Roll Modifi
 - [Forced Movement Overview](Overview)
 - [Grab System](Grab-System)
 - [Squad Labels](Squad-Labels)
-- [Death Notifications](Death-Notifications)
+- [Death Tracker's Target Damage Integration](https://github.com/TheGenieOfTheCode/draw-steel-death-tracker/wiki/Target-Damage-Integration)
 - [Settings Reference](Settings-Reference)

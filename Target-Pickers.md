@@ -31,9 +31,7 @@ When the picker has enough to work with, the bar takes on a green glow and the C
 
 The token you are hovering gets four pulsing triangles pointing at it from the sides. Tokens you have selected get static corner marks in the style Foundry uses for its own targets.
 
-Both are colored by the token's disposition, so friendly, neutral, and hostile read at a glance, and party tokens use the party color.
-
-The death pickers are the exception. They use no markers at all, because the X marks already carry the selection.
+Both are colored by the token's disposition, so friendly, neutral, and hostile read at a glance, and party tokens use the party color. A picker can mark in its own color instead: the hover arrows in squad targeting are light blue, and the colored squad picker marks each squad in its own color.
 
 ## Ability Targeting
 
@@ -121,12 +119,10 @@ The same chrome is used throughout the module:
 | Pick a Square | Landing spots for falls and other displacements |
 | Reposition | Choosing a square next to a grabber for the token they are holding |
 | Forced movement path | Choosing each step of a movement, with the lit region shrinking as distance is spent |
-| Death Picker | [Power Word: Kill](Power-Word-Kill) and manual minion death assignment |
-| Raise Dead | Choosing who comes back |
 | Squad assignment | Assigning minions to targets for a group action |
 | Wall builder | Choosing a square, with the panel kept visible |
 
-Template and area placement deliberately use Foundry's own tools rather than this system.
+Template and area placement deliberately use Foundry's own tools rather than this system. [Death Tracker](https://github.com/TheGenieOfTheCode/draw-steel-death-tracker/wiki) brings its own pickers, for choosing who dies and who comes back, in the same style.
 
 ## Settings
 
@@ -150,7 +146,7 @@ The overlay is exposed so other modules can use the same chrome:
 
 Useful options include `title`, `status`, `tokens`, and `holeRects`. Set `dim` to false for the bar without the darkened scene, `hideUi` to false to leave the interface in place, `uiToggle` to offer the eye button, and pass `onConfirm` and `onCancel` for the bar buttons. Give any element of your own the `dsct-picker-exempt` class to keep it visible while the rest of the interface is hidden.
 
-The overlay is a singleton, so only one picker can be running at a time.
+The overlay is a singleton, so only one picker can be running at a time. It comes from [CTLib](https://github.com/TheGenieOfTheCode/draw-steel-ctlib/wiki/Pickers), which documents it in full and offers it to modules that do not depend on Combat Tools.
 
 ## Notes
 
@@ -162,7 +158,5 @@ The overlay is a singleton, so only one picker can be running at a time.
 - [Visible Modifiers](Visible-Modifiers)
 - [Damage & Conditions Panel](Damage-and-Conditions-Panel)
 - [Teleport](Teleport)
-- [Power Word: Kill](Power-Word-Kill)
-- [Raise Dead](Raise-Dead)
 - [Module API](Module-API)
 - [Settings Reference](Settings-Reference)

@@ -8,7 +8,7 @@ Flat effects let an ability do something guaranteed, without a power roll decidi
 
 Flat effects are controlled by their own settings menu, found under **Flat Effects Settings** in the module settings.
 
-The master switch is **Enable Flat Effects**. When it is off, the flat effect types disappear from the effect creation dialog and no buttons appear in chat, but any effects you have already built stay safe on their abilities and can still be edited. Turning the switch back on brings them back exactly as they were.
+The master switch is **Flat Effects**. When it is off, the flat effect types disappear from the effect creation dialog and no buttons appear in chat, but any effects you have already built stay safe on their abilities and can still be edited. Turning the switch back on brings them back exactly as they were.
 
 ## Adding a Flat Effect to an Ability
 
@@ -46,6 +46,22 @@ Cleanse removes an effect from the target. Choose which effects qualify by **exp
 
 If a target has several matching effects, a picker asks which one to remove. Cleansing can be undone, which restores the removed effect exactly as it was.
 
+## Damage That Answers Other Damage
+
+Some triggered abilities deal damage worked out from the damage that set them off, such as the Talent's Feedback Loop, which deals psychic damage equal to half the triggering damage. Write that in a flat Damage value with **`@triggerDamage`**:
+
+```
+floor(@triggerDamage / 2)
+```
+
+Where the number comes from depends on how the ability is used.
+
+Used from [Draw Steel: Triggers](Compatibility), the module already knows what the damage was, so it supplies the figure and targets the creature that set the trigger off. Nothing is asked and nothing is typed.
+
+Used by hand, a dialog asks for the damage before the ability posts, in the same way the system asks for a scaling value. The answer is stored on the chat message, so it survives a reload and everyone at the table sees the same number.
+
+An ability with no `@triggerDamage` in any of its values is never asked about.
+
 ## Spending a Resource
 
 Every flat effect type has an optional **Spend Resource** toggle and a cost. When the effect is used, the cost is deducted from the owner's heroic resource, or from malice for a monster ability.
@@ -66,7 +82,7 @@ Halving and doubling apply to every damage row of the ability, since they normal
 
 | Setting | What It Does |
 |---|---|
-| Enable Flat Effects | Master switch for the whole system |
+| Flat Effects | Master switch for the whole system |
 | Spend Resource On By Default | Whether new effects start with Spend Resource enabled |
 | Default Spend Cost | The cost new effects start with |
 | Default Damage Formula | Starting formula for new Damage effects |

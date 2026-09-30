@@ -32,11 +32,7 @@ Macros are installed into a **Draw Steel: Combat Tools** folder in your macro di
 
 ## Death Tracker
 
-| Macro | Description |
-|---|---|
-| **Power Word: Kill** | Opens the PWK selection UI |
-| **Raise Dead** | Opens the Raise Dead picker |
-| **Revive All** | Revives every defeated token at once without opening a picker |
+Power Word: Kill, Raise Dead and Revive All now come with Death Tracker, in its own compendium. See its [Macro Reference](https://github.com/TheGenieOfTheCode/draw-steel-death-tracker/wiki/Macro-Reference). Copies installed from Combat Tools before keep working while both modules are enabled.
 
 ## Squad Labels
 

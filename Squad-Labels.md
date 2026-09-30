@@ -33,9 +33,9 @@ When an entire squad is wiped, a "squad eliminated" message is posted.
 
 | Setting | What It Does |
 |---|---|
-| Enable Squad Labels | Toggle auto-labeling on/off |
-| Auto-Relabel on Change | Update labels when squad membership changes |
-| I Am the Captain Now | Auto-assign captain on captain death |
+| Squad Labels | Toggle auto-labeling on/off |
+| Renumber After Losses | Close the gaps in squad numbering when a squad is wiped |
+| I Am The Captain Now | Ask for a captain for any squad without one |
 
 ## Notes
 

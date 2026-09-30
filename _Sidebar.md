@@ -10,6 +10,13 @@
 
 ---
 
+**The Combat Tools Family**
+- [Draw Steel: Death Tracker](https://github.com/TheGenieOfTheCode/draw-steel-death-tracker/wiki)
+- [Draw Steel: Battle Log](https://github.com/TheGenieOfTheCode/draw-steel-battle-log/wiki)
+- [Draw Steel: CTLib](https://github.com/TheGenieOfTheCode/draw-steel-ctlib/wiki)
+
+---
+
 **Forced Movement**
 - [Overview & Panel](Overview)
 - [Push, Pull, and Slide](Push-Pull-Slide)
@@ -31,14 +38,6 @@
 - [Frightened](Frightened)
 - [Taunted](Taunted)
 - [Bleeding](Bleeding)
-
----
-
-**Death Tracker**
-- [Death Notifications](Death-Notifications)
-- [Raise Dead](Raise-Dead)
-- [Power Word: Kill](Power-Word-Kill)
-- [Object Destruction](Object-Destruction)
 
 ---
 
@@ -104,4 +103,3 @@
 - [Macro Reference](Macro-Reference)
 - [Module API](Module-API)
 - [Enrichers](Enrichers)
-- [Combat Logs](Combat-Logs)

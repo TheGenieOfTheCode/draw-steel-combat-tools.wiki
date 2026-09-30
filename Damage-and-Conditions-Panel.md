@@ -89,8 +89,8 @@ Damage and conditions are independent. You can apply one, the other, or both in 
 |---|---|
 | Enable Conditions System | Master toggle for the panel and all condition automation |
 | Show D&C Button | Shows or hides the toolbar button |
-| Applied Damage Retargeting | Damage buttons on ability messages apply to targeted tokens instead of selected ones |
-| Applied Effect Retargeting | The same for applied effect buttons |
+| Damage Buttons Follow Your Target | Damage buttons on ability messages apply to targeted tokens instead of selected ones |
+| Effect Buttons Follow Your Target | The same for applied effect buttons |
 | Area Damage Automation | Labels area damage buttons and caps area damage to squad minions |
 
 ## Related Pages

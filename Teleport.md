@@ -90,7 +90,7 @@ For an ability that should teleport with a set distance and no setup, use the [f
 
 | Setting | What It Does |
 |---|---|
-| Enable Teleport Tool | Shows the toolbar button, and the automatic Teleport button on ability messages |
+| Teleport Tool | Shows the toolbar button, and the automatic Teleport button on ability messages |
 | Show Teleport Button | Show or hide the toolbar button on its own |
 
 Teleport also follows the shared movement settings: **Fall Confirmation**, **Fall Damage Cap**, and **Undo Expiration Check**.

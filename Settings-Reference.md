@@ -4,9 +4,9 @@ Every DSCT setting, in the order it appears in its own menu. Find them under **S
 
 Each group starts with a master toggle. Turning that off disables everything under it without discarding your other choices.
 
-A setting that only takes effect after a reload carries a blue **Reload** badge. There are five: the Stealth System master toggle, Conditions, Ability Automation, and the Death Marker with its icon. Everything else applies as soon as you save, and saving a menu only asks you to reload when one of those five actually changed.
+A setting that only takes effect after a reload carries a blue **Reload** badge. There are three: the Stealth System master toggle, Conditions, and Ability Automation. Everything else applies as soon as you save, and saving a menu only asks you to reload when one of those three actually changed.
 
-DSCT requires **libWrapper**, **socketlib**, **Color Picker** and **Draw Steel: Target Damage**, and Foundry installs them with it. A great deal of the module works by patching Foundry and the system through libWrapper, and a great deal more is presented inside the Target Damage panel, so nothing here is written as though either might be missing.
+DSCT requires **libWrapper**, **socketlib**, **Color Picker**, **Draw Steel: Target Damage** and **Draw Steel: CTLib**, and Foundry installs them with it. A great deal of the module works by patching Foundry and the system through libWrapper, and a great deal more is presented inside the Target Damage panel, so nothing here is written as though either might be missing.
 
 ---
 
@@ -16,12 +16,14 @@ These sit directly in the module settings list rather than in a submenu.
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Sample Macro Import Prompt | Ask | When to offer importing the sample macros on load. |
+| Sample Macro Import Prompt | Ask | When to offer the Director the sample macros on load. |
 | Enhanced Abilities Prompt | Ask | When to offer adding the enhanced content to every actor in the world. |
+| Complete Encounter Window | Show it | The system asks about victories and resets whenever a combat ends. Accept answers it with its defaults without showing it; Skip closes it and applies nothing. |
 | Keep Enhanced Abilities Current | Off | On every load, and for every actor created, adds the enhanced entries an actor is missing and brings older copies up to date. Answering the prompt sets this. |
 | Overwrite On Import | Ask the first time | What to do when you import something the compendiums carry an enhanced version of. Asking lists what would be overwritten, with a link to each, before anything is written. |
-| Enable Teleport Tool | On | UI and API to enable teleporting a controlled token across the battlemap. |
-| Debug Mode | Off | For developers trying to figure out problems with the module, provides verbose debug messages into the console. |
+| Teleport Tool | On | Teleporting a controlled token across the map: the toolbar button, and a Teleport button on any ability that teleports. |
+| Check Online for Module News | On | Ask the Combat Tools page for its list of recommended modules each time the world opens, so new ones and new versions can be mentioned without waiting for an update here. Switch it off to use the list this copy came with and never reach out. |
+| Debug Mode | Off | Print detailed messages to the browser console, for chasing down a problem with the module. |
 
 ---
 
@@ -29,12 +31,12 @@ These sit directly in the module settings list rather than in a submenu.
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Forced Movement | On | Controls all Forced Movement functionality like the panel and chat messages, as well as all related automation. |
-| Animation Step Delay (ms) | 80 | Time in milliseconds between each square of animated forced movement. Set to 0 to disable animation. |
-| Fall Confirmation | Off | Show a confirmation prompt in chat before resolving a token falls. |
-| Friendly Fire Confirmation | On | Show a confirmation prompt in chat when forced movement would cause an ally to take collision damage. |
-| Restrict Modify Button to Director | Off | Only the Director can see the pencil modify button on forced movement chat messages. Disable to let all players use it. |
-| Quick Forced Movement Button | On | When multiple targets are present, adds a condensed Forced Movement button to the collapsed target header alongside the damage button. The damage button is shortened to icon and number only to fit both. |
+| Forced Movement | On | Resolve forced movement for you: the panel for setting up a push, slide or pull, and the chat messages that report what happened. |
+| Animation Step Delay (ms) | 80 | How long a forced move pauses on each square it crosses. Set it to 0 for no animation. |
+| Fall Confirmation | Off | Ask in chat before resolving a fall, rather than dropping the creature straight away. |
+| Friendly Fire Confirmation | On | Ask in chat when a forced move would send an ally into something and hurt them. |
+| Restrict Modify Button to Director | Off | Only the Director sees the pencil for changing a forced move after the fact. Turn it off to let players use it too. |
+| Quick Forced Movement Button | On | With more than one target, add a small forced movement button to the collapsed target header, beside the damage button. The damage button shrinks to an icon and a number to make room. |
 
 ---
 
@@ -42,72 +44,55 @@ These sit directly in the module settings list rather than in a submenu.
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Conditions | On | Controls all Condition automation functionality. **Reload.** |
-| Applied Effect Retargeting | On | Makes it so applied effect buttons on ability messages apply to Targeted token instead of selected token, and allows players to apply effects to unowned tokens if Director is online. |
-| Applied Damage Retargeting | On | Makes it so damage buttons on ability messages apply to Targeted tokens instead of selected tokens, and allows players to apply damage to unowned tokens if Director is online. |
-| Neutralize Ability Enrichers | On | Replaces clickable [[/apply]] buttons in ability chat messages with plain text and injects DSCT-handled apply buttons instead. Disable if you prefer the DS system's default enricher behavior. |
+| Conditions | On | Handle frightened, taunted, bleeding, grabs and area damage for you. Turn this off and none of the settings below do anything. **Reload.** |
+| Effect Buttons Follow Your Target | On | Effect buttons in chat apply to the creature you have targeted rather than the one you have selected, and players can use them on creatures they do not own while the Director is online. |
+| Damage Buttons Follow Your Target | On | Damage buttons in chat apply to the creatures you have targeted rather than the ones you have selected, and players can use them on creatures they do not own while the Director is online. |
+| Replace Apply Links in Ability Text | On | Turn the apply links written into an ability’s description into plain text, and offer this module’s own buttons instead. |
 
 ### Frightened
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Frightened | On | Automates all aspects of the frightened condition as per the Draw Steel rules. |
-| Frightened Effect Icon | icons/svg/terror.svg | Icon used for the Frightened active effect applied by DSCT. |
-| Allow Illegal Movement | Off | Allow actors to move even under conditions that would forbid it, but provide a reminder of the condition that should prevent movement. |
+| Frightened | On | A frightened creature takes a bane against whatever frightens it, gives that creature an edge in return, and cannot willingly move closer to it. |
+| Frightened Effect Icon | icons/svg/terror.svg | The image used for frightened. |
+| Allow Illegal Movement | Off | Let a creature move anyway when a condition should stop it, warning you instead of blocking the move. |
 
 ### Taunted
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Taunted | On | Automates all aspects of the taunted condition as per the Draw Steel rules. |
-| Taunted Effect Icon | systems/draw-steel/assets/icons/flag-banner-fold-fill.svg | Icon used for the Taunted active effect applied by DSCT. |
+| Taunted | On | A taunted creature takes a double bane on any ability that does not target whoever taunted it, as long as it can still see them. |
+| Taunted Effect Icon | systems/draw-steel/assets/icons/flag-banner-fold-fill.svg | The image used for taunted. |
 
 ### Bleeding
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Bleeding | On | Automates all aspects of the bleeding condition as per the Draw Steel rules. |
-| Bleeding Effect Icon | icons/svg/blood.svg | Icon used for the Bleeding active effect applied by DSCT. |
-| Bleeding Automation Mode | Auto-Apply (with undo) | Controls whether Bleeding automatically applies damage and offers an undo, or just reminds to roll damage. Options: Auto-Apply (with undo), Manual (post roll to apply). |
+| Bleeding | On | A bleeding creature takes damage whenever it uses a main action or a triggered action, or makes a Might or Agility roll. |
+| Bleeding Effect Icon | icons/svg/blood.svg | The image used for bleeding. |
+| Bleeding Automation Mode | Auto-Apply (with undo) | Whether that damage is applied for you, with an undo, or just rolled for you to apply yourself. |
 
 ### Grab
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Grab | On | Automates all aspects of the grab condition as per the Draw Steel rules, active grabs can be ended via the Grab panel. |
-| Grabbed Effect Icon | icons/skills/melee/unarmed-punch-fist-yellow-red.webp | Icon used for the Grabbed active effect applied by DSCT. |
-| Grabber Effect Icon | icons/magic/control/debuff-chains-shackle-movement-red.webp | Icon used for the Grabber active effect applied to the grabbing token. |
-| Director Bypasses Size Check | On | The Director can execute Knockback and Grab regardless of target size. |
-| Restrict Automatic Grab Buttons to Director | Off | Only the Director can see and click the Apply Grab and End Grab buttons in the Grab Panel, which bypass the need for a check. |
+| Grab | On | A grabbed creature takes a bane on abilities that do not target whoever holds it, and is dragged along when they move. Grabs can be ended from the Grab panel. |
+| Grabbed Effect Icon | icons/skills/melee/unarmed-punch-fist-yellow-red.webp | The image used for the creature being held. |
+| Grabber Effect Icon | icons/magic/control/debuff-chains-shackle-movement-red.webp | The image used for the one holding them. |
+| Director Bypasses Size Check | On | The Director can grab or knock back a creature of any size, ignoring the size limit. |
+| Restrict Automatic Grab Buttons to Director | Off | Only the Director sees the buttons that apply or end a grab outright, with nobody rolling for it. |
 
 ### Area Damage
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Area Damage Automation | On | Labels damage buttons on area abilities and caps area damage dealt to squad minions at their max stamina. |
-| Squad Stamina Overclamp Guard | Off | Prevents a squad's total stamina from exceeding alive-minion count times individual max stamina after an update. Disable if sequential undo/revival causes stamina to clamp incorrectly. |
+| Area Damage Automation | On | Name the damage buttons on area abilities, and stop a minion in a squad losing more Stamina to one area than it has. |
 
 ---
 
 ## Death Tracker
 
-| Setting | Default | What It Does |
-|---|---|---|
-| Death Tracker | On | Automatically hide defeated enemies from combat, preceded by an optional death animation, log their defeat in chat. Defeated creatures stay in place, tinted red, and can still be force moved. |
-| Alternative Minion Defeat UI | On | Replace the Draw Steel system's minion defeat selection dialog with the Death Tracker's automated defeat processing. |
-| Auto-Assign Damaged Minion on Death | On | Controls automated minion death selection. On: the Death Tracker tracks which minion was hit and automatically chooses who dies when a squad takes partial damage. Off: only full squad wipes are resolved automatically; partial kills require the Director to assign deaths manually. |
-| Pick Ambiguous Deaths | On | Director only. Shows a canvas picker when it is unclear which minions should die (more or fewer must die than took damage, or no damage was tracked at all). When off, the system picks automatically. |
-| Dim Highlight All Candidates | On | In the death picker, show a faint targeting reticle (50% opacity) and ghost X mark (10% opacity) on all valid candidates. Hovering a token brings its reticle to full brightness. Turn off if you prefer a cleaner canvas. |
-| Director Controls All Death Picks | Off | Forces the death picker to always open for the Director, regardless of which player triggered the damage. Hides the per-player cede option. |
-| Let Director Pick Deaths | Off | When on, the Director receives your death picker instead of you. Useful if you prefer not to manage death picks during play. |
-| Death Animation Duration (ms) | 2000 | How long the red fade-out animation lasts before the token settles into its defeated state. Set to 0 to skip. |
-| Skip Animation on Mass Kill | On | When 8 or more tokens are killed simultaneously, skip the red fade animation to reduce lag. Tokens still snap to their final defeated state instantly. |
-| Show Death Marker | Off | Place a Death Marker tile under defeated NPC tokens. The tile follows if the token is moved and disappears when revived. |
-| Death Marker Icon | icons/commodities/bones/skull-hollow-worn-blue.webp | Icon for the Death Marker tile. |
-| Clear Defeated Tokens at Combat End | Off | All defeated tokens are removed from the scene when combat ends. |
-| Clear Effects on Revive | Off | Reviving a creature automatically removes all active conditions and effects. |
-| Clean Up Orphaned Combat Tracker Entries | On | Automatically removes Combat Tracker entries whose token or actor no longer exists. Runs on load and whenever a token or actor is deleted. |
-| Players Can Undo Deaths via Target Damage | On | Allows players to utilize the undo button. |
+Death Tracker is now a module of its own. Its settings are on its own [Settings Reference](https://github.com/TheGenieOfTheCode/draw-steel-death-tracker/wiki/Settings-Reference).
 
 ---
 
@@ -115,48 +100,47 @@ These sit directly in the module settings list rather than in a submenu.
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Enable Squad Tools | On | Master toggle for all squad tools features. Disabling this turns off squad labels, simultaneous turns, and the squad HUD. |
+| Squad Tools | On | Squad labels, turns taken together, the squad bar and squad targeting. Turn this off and none of the settings below do anything. |
 
 ### Squad Labels
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Enable Squad Labels | On | Prompts to apply purely visual squad label effects to squads when combat starts. Optionally renames squads to match numbers with labels. |
-| Auto-Apply Label Effects | On | When enabled, label effects (the group number and role icons visible on tokens) are applied automatically. When disabled, groups are still renamed at combat start but label effects must be applied manually via the Squad Labels macro. |
-| Auto-Relabel on Group Changes | On | When a squad is fully wiped or all its minions die, automatically rename remaining groups to fill numbering gaps and reapply labels. |
-| I Am The Captain Now | On | Prompt the Director to assign a captain to minion squads that lack one at the start of combat or start of the round. |
-| Captain Shortcut Assignment | Off | When enabled and the number of available captain candidates exactly matches the number of squads needing a captain, automatically assign each candidate to a squad without opening the picker. |
-| Auto-Rename Preference | ask | Controls what happens at combat start when squad labels are applied. Choose a saved preference or reset to always ask. |
+| Squad Labels | On | At the start of combat, offer to number each minion squad and show that number on every minion token, with its own icon for the captain. |
+| Show Labels on Tokens | On | Put the labels on the tokens for you. With this off, squads are still renamed at the start of combat and the Squad Labels macro adds the labels when you want them. |
+| Renumber After Losses | On | When a squad is gone, renumber the squads that are left so there are no gaps in the numbering, and free its captain of a squad they no longer have. |
+| I Am The Captain Now | On | Ask the Director to pick a captain for any minion squad without one, at the start of combat and at the start of each round. |
+| Skip the Captain Picker When Obvious | Off | When there are exactly as many candidates as there are squads needing a captain, hand them out without asking. |
+| Auto-Rename Preference | ask | Whether to ask before renaming squads at the start of combat, or always do the same thing. |
 
 ### Simultaneous Turns
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Simultaneous Squad Turns | On | When a squad group takes its turn, all minions in the squad activate simultaneously. Each member's initiative is decremented, start-of-turn effects fire for all of them, and the combat marker appears under every squad token. |
-| Mentor Pair Turns | On | When a hero, their retainer, or their companion takes a turn, the whole pair activates together without needing a combatant group. The partner's initiative is decremented, start and end of turn effects fire for both, and the combat marker appears under both tokens. |
+| Squads Take Their Turn Together | On | A minion squad acts all at once: every minion takes the same turn, start of turn effects fire for all of them, and the turn marker sits under each one. |
+| Mentor Pairs Take Their Turn Together | On | A hero and their retainer or companion act on the same turn without being put in a group. Start and end of turn effects fire for both, and the turn marker sits under both. |
 
 ### Subtle Turn Markers
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Subtle Turn Markers | On | Replace turn markers on active combatant tokens with a soft pulsing glow. |
-| Colored Glow | On | Tint the glow with the group color. Player tokens use their player color; numbered squads use their group color. |
+| Subtle Turn Markers | On | Replace the turn marker under whoever is acting with a soft pulsing glow. |
+| Colored Glow | On | Tint the glow to match the token: a player’s own colour, or a numbered squad’s colour. |
 
 ### Squad HUD
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Squad HUD | On | Replaces individual minion token Stamina bars with a shared floating bar for each squad. The bar shows the squad name, a segmented fill per minion, and live Stamina numbers. Hovering any minion or the bar fades in lines linking the bar to each squad member. |
-| Squad HUD Size | 1 | Scales the size of the floating Squad HUD. Per-client: each player sets it independently. The HUD is sized proportionally to the scene grid, so this is a fine-tuning knob. |
-| Squad HUD Player Visibility | Full (bar and Stamina numbers) | Controls what players see of the Squad HUD. Directors always see the full HUD. Options: Full (bar and Stamina numbers), Bar only (no Stamina numbers), Hidden (individual token bars restored). |
+| Squad HUD | On | One floating bar for each minion squad, instead of a Stamina bar on every minion. It shows the squad name, a segment for each minion still standing, and the squad’s Stamina. Hovering a minion or the bar draws lines to the rest of the squad. |
+| Squad HUD Size | 1 | How big the floating squad bar is. Everyone sets their own. It already scales with the scene grid, so small changes go a long way. |
+| Squad HUD Player Visibility | Full (bar and Stamina numbers) | How much of the squad bar players see. The Director always sees all of it. |
 
-### Squad Targeting
+### Damage Panels
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Squad Action Bonus Free Strikes | On | When a minion squad uses a signature ability and multiple minions target the same enemy, adds the extra free strike damage to that target's damage total in the Target Damage panel. |
-| Auto-Assign Stamina Priority | Focus Healthy (More Stamina) | When auto-assigning targets for a squad action, determines which enemies receive extra free strikes from overflow minions. Coverage (one minion per enemy) is always resolved first. Options: Focus Healthy (More Stamina), Finish Wounded (Less Stamina), Spread Evenly. |
-| Squad Targeting Icon | icons/svg/dice-target.svg | Icon displayed on each minion token during squad target selection. |
+| Group Squads in Damage Panels | On | Folds a damage panel's target rows into a collapsible section per squad, so a card that hits a whole minion squad reads as one line instead of eight. Targets outside a squad are left where they are. Everyone sets their own. |
+| Open Squad Sections by Default | Off | Squad sections start open rather than collapsed. Whichever way a section is left is remembered on this device for that message. |
 
 ---
 
@@ -164,9 +148,9 @@ These sit directly in the module settings list rather than in a submenu.
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Triggered Action Tracker | On | Automatically place the Unspent Triggered Action effect on set combatants when combat starts, which then gets removed upon using a Triggered Action ability and is refreshed at round start. |
-| Triggered Action Tracker Targets | All Combatants | Who should receive the Triggered Action tracker at the start of combat? Options: All Combatants, Heroes Only, NPCs Only. |
-| Only Track Combatants With Triggered Abilities | On | Apply Unspent Triggered Action effect only to combatants that have at least one triggered ability on their sheet. |
+| Triggered Action Tracker | On | Mark combatants with an Unspent Triggered Action when combat starts, take the mark away when they use a triggered action, and give it back at the start of each round. |
+| Triggered Action Tracker Targets | All Combatants | Who is marked when combat starts. |
+| Only Track Combatants With Triggered Abilities | On | Only mark a creature that actually has a triggered ability on its sheet. |
 
 ---
 
@@ -174,55 +158,55 @@ These sit directly in the module settings list rather than in a submenu.
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Enable Flat Effects | On | Master switch for flat special effects. When off, no flat effect buttons or automation appear in chat and the flat types are hidden from the new effect picker. Existing flat effects on abilities are kept safe and untouched. |
+| Flat Effects | On | Effects on an ability that happen however the power roll turns out. Turn this off and none of the settings below do anything, and no flat effect buttons appear in chat. Anything already set up on an ability is left untouched. |
 
 ### Spend Resource Defaults
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Spend Resource On By Default | Off | New flat effects of any type start with the Spend Resource toggle enabled. |
-| Default Spend Cost | 1 | The resource cost new flat effects start with when Spend Resource is enabled. |
+| Spend Resource On By Default | Off | A new flat effect starts with Spend Resource already ticked. |
+| Default Spend Cost | 1 | What a new flat effect costs to use, when Spend Resource is ticked. |
 
 ### Damage Defaults
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Default Damage Formula | 2 + @chr | The damage formula new flat damage effects start with. |
-| Default Damage Type |  | The damage type new flat damage effects start with. Options: Untyped. |
+| Default Damage Formula | 2 + @chr | The damage a new flat damage effect starts with. |
+| Default Damage Type |  | The damage type a new flat damage effect starts with. |
 
 ### Forced Movement Defaults
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Default Movement Type | Push | The movement type new flat forced movement effects start with. Options: Push, Pull, Slide. |
-| Default Distance | 1 | The distance formula new flat forced movement effects start with. |
+| Default Movement Type | Push | Whether a new flat forced movement effect starts as a push, a pull or a slide. |
+| Default Distance | 1 | How many squares a new flat forced movement effect starts out moving a creature. |
 
 ### Applied Condition Defaults
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Default Potency Strength | average | The potency strength new flat applied condition effects start with. |
-| Default End Condition |  | The effect end new flat applied condition effects start with. |
+| Default Potency Strength | average | The potency a new flat condition effect starts at. |
+| Default End Condition |  | When a condition from a new flat effect ends: the end of a turn, a save, or the end of the encounter. |
 
 ### Resource Gain Defaults
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Default Resource Type | surge | The resource type key new flat resource gain effects start with, such as surge. |
-| Default Resource Amount | 1 | The amount new flat resource gain effects start with. |
+| Default Resource Type | surge | Which resource a new flat resource effect gives, a Surge for instance. |
+| Default Resource Amount | 1 | How much of it a new flat resource effect gives. |
 
 ### Heal Defaults
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Default Heal Amount Type | recoveryValue | Whether new flat heal effects start using the recovery value or a custom formula. |
-| Temporary Stamina By Default | Off | New flat heal effects start set to grant temporary Stamina instead of healing. |
+| Default Heal Amount Type | recoveryValue | Whether a new flat heal effect starts from the target’s recovery value or from a formula you write. |
+| Temporary Stamina By Default | Off | A new flat heal effect starts out granting temporary Stamina instead of healing. |
 
 ### Cleanse Defaults
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Repeatable Cleanse By Default | Off | New flat cleanse effects start with the Repeatable toggle enabled. |
+| Repeatable Cleanse By Default | Off | A new flat cleanse effect starts with Repeatable already ticked. |
 
 ---
 
@@ -230,95 +214,102 @@ These sit directly in the module settings list rather than in a submenu.
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Ability Automation | On | Master toggle for all ability automation. **Reload.** |
+| Ability Automation | On | Help with abilities: picking targets, checking distance, class features and their reminders. Turn this off and none of the settings below do anything. **Reload.** |
 
 ### Targeting
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Ability Targeting | On | Intercepts ability macro rolls to show a target picker before the roll dialog. Disable if you prefer to set targets manually before rolling. |
-| Always Re-Pick Targets | Off | Clears whatever you had targeted when an ability resolves, so the target picker always opens instead of accepting the selection you already had. |
-| Auto-Confirm Target Selection | Off | When the required number of targets are selected in a target picker (ability targeting, Power Word: Kill, Raise Dead), automatically confirm without needing to press Enter. Also skips the picker entirely when the valid target count is at or below the ability's target maximum. |
-| Group Actions | On | Enables automated group actions for minion squads. When a squad member uses a signature ability, all squad members within range coordinate to target the same enemy. Requires Draw Steel: Target Damage. |
+| Ability Targeting | On | Ask you to pick an ability’s targets on the map before the roll window opens. Turn it off if you would rather target by hand first. |
+| Always Re-Pick Targets | Off | Clear whatever you had targeted before an ability resolves, so you are always asked to pick again. |
+| Auto-Confirm Target Selection | Off | Confirm as soon as you have picked as many targets as the ability allows, with no need to press Enter. When there are no more valid targets than it allows, they are picked for you. |
+
+### Group Actions
+
+| Setting | Default | What It Does |
+|---|---|---|
+| Group Actions | On | When a minion uses a signature ability, choose a target for every minion in the squad that can reach one, and roll the squad’s ability against all of them at once. |
+| Auto-Assign Stamina Priority | Focus Healthy (More Stamina) | Which enemies take the extra free strikes when a squad has more minions than enemies. Every enemy is covered by one minion first. |
+| Squad Targeting Icon | icons/svg/dice-target.svg | Icon shown on each minion while the squad’s targets are being picked. |
 
 ### Ability Areas
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Configure Ability Templates | On | Adds a Configure Template button to abilities with an area, storing that ability's colour, player visibility, highlighting and region behaviours. |
-| Clear Placed Areas | On | A placed area is removed once it stops mattering, rather than sitting on the map. Abilities marked Ongoing keep theirs until the expiry event they name. |
-| Seconds Before Clearing | 5 | How long a non-ongoing area lasts before it is cleared, or the end of the turn, whichever comes first. |
+| Configure Ability Templates | On | Adds a Configure Template button to any ability with an area, where its colour, visibility, highlighting and region behaviours are set once and reused every time that ability places its area. Players can set up their own abilities without the Director. |
+| Clear Placed Areas | On | Clear an ability’s area off the map once it has stopped mattering. An area goes at the end of the turn, or after the time set below, whichever comes first. Abilities marked Ongoing keep theirs until the moment chosen for them. |
+| Seconds Before Clearing | 5 | How long a placed area stays before it is cleared, when the ability is not marked Ongoing. The end of the turn still clears it sooner. |
 
 ### Ability Range
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Enforce Ability Range | On | Prevents Ability Roll UI from opening if target is out of range. |
-| Director Bypasses Range Enforcement | Off | Director is exempt from range enforcement. |
+| Enforce Ability Range | On | Only let an ability, a grab or forced movement reach as far as its distance allows. With this off, a target out of range can still be chosen. |
+| Director Bypasses Range Enforcement | Off | The Director is never held to an ability’s distance, when targeting, grabbing or forcing movement. |
 
 ### Visible Modifiers
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Alternative Ability Roll UI | Off | Replaces the standard ability roll UI with an enhanced variant which displays modifiers by name, sometimes with their sources. Includes various unimplemented situational banes and edges that exist within the rules. |
-| Power Roll Modifiers in Chat | On | Shows each target's power roll modifiers by name under the roll result in ability messages. Rolls made through the Alternative Ability Roll UI keep their modifier names and sources, and retroactive roll edits appear as removable modifiers. |
-| Modifier Roll Editor | On | Replaces the edit roll window on ability messages with a compact modifier editor in the Alternative Ability Roll UI style. Modifiers added there become removable modifiers under the roll. |
-| Modifier Damage Editor | On | Replaces the edit damage window on ability messages with a modifier editor in the Alternative Ability Roll UI style, including surge spending, damage type changes, and named modifiers that appear under the damage button. |
-| Cog Opens Add Modifier Directly | On | Clicking the edit cog on damage and power roll rows jumps straight to the Add Modifier dialog instead of opening the modifier editor window first. Existing modifiers stay toggleable and removable in chat, and holding Shift while clicking the cog still opens the full editor. |
-| Damage Multiplier Override | On | Half and Double damage modifiers always apply after bonuses, penalties, and surges, regardless of the order they were added in. |
-| No Multiplier Stacking | Off | Duplicate Half (or Double) damage modifiers beyond the first have no effect and render dimmed. |
+| Alternative Ability Roll UI | Off | A different roll window that lists every bane and edge by name, and often where it came from. It also offers the situational banes and edges the rules describe but nothing tracks for you, ready to tick on. |
+| Power Roll Modifiers in Chat | On | Lists each target’s banes and edges by name under the roll result in chat. Rolls made in the Alternative Ability Roll UI keep their names and sources, and a later edit to a roll is listed too and can be taken off again. |
+| Modifier Roll Editor | On | Replaces the edit roll window on an ability in chat with a compact editor in the Alternative Ability Roll UI style. What you add there is listed under the roll and can be taken off again. |
+| Modifier Damage Editor | On | Replaces the edit damage window on an ability in chat with an editor in the Alternative Ability Roll UI style, covering spent Surges, a change of damage type, and named changes listed under the damage button. |
+| Cog Opens Add Modifier Directly | On | The cog on a damage or power roll row goes straight to adding one modifier, instead of opening the editor first. Hold Shift while clicking it for the full editor. |
+| Damage Multiplier Override | On | Half and Double damage always apply last, after bonuses, penalties and Surges, whatever order they were added in. |
+| No Multiplier Stacking | Off | A second Half, or a second Double, has no effect and shows dimmed. |
 
 ### Enrichers
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Neutralize Ability Enrichers | On | Replaces clickable [[/apply]] buttons in ability chat messages with plain text and injects DSCT-handled apply buttons instead. Disable if you prefer the DS system's default enricher behavior. |
+| Replace Apply Links in Ability Text | On | Turn the apply links written into an ability’s description into plain text, and offer this module’s own buttons instead. |
 
 ### Aid Attack
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Aid Attack | On | Adds an Aid Attack button to the Aid Attack chat card which applies and sets a hook to remove the effect. |
-| Aid Attack Effect Icon | icons/skills/social/diplomacy-handshake-blue.webp | Icon used for the Aid Attack active effect applied by DSCT. |
+| Aid Attack | On | Adds an Aid Attack button to the Aid Attack chat card. It marks the enemy you targeted so the next ally ability roll against them has an edge, and clears the mark once someone rolls against them or combat ends. |
+| Aid Attack Effect Icon | icons/skills/social/diplomacy-handshake-blue.webp | Icon shown on a creature that has been aided. |
 
 ### Class: Censor
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Judgement | On | Adds an action button to the Judgement chat card to mark the target, then tracks the judged creature and posts chat reminders for each trigger and a prompt to reapply Judgement as a free triggered action when the judged is defeated. |
-| Judged Effect Icon | icons/magic/death/skull-humanoid-white-red.webp | Icon used for the Judged active effect applied by DSCT. |
-| Lock Ability Roll UI on Judgement Bane Trigger | On | When a judged creature makes a power roll, the Ability Roll UI is disabled briefly so the Censor has time to impose the bane or decline. |
-| Bane Reminder Lock Duration (seconds) | 10 | How long in seconds the Ability Roll UI is locked when a Judgement bane reminder is posted. |
-| Purifying Fire | On | Adds an Apply Fire Damage button alongside holy damage buttons when the acting hero has the Purifying Fire ability, so they can deal fire damage instead and trigger the target's fire weakness. |
+| Judgement | On | Adds a button to the Judgement chat card to judge your target, then follows the judged creature: a reminder in chat each time Judgement can be used, and a prompt to judge someone new when the judged creature falls. |
+| Judged Effect Icon | icons/magic/death/skull-humanoid-white-red.webp | Icon shown on a judged creature. |
+| Hold the Roll for the Censor | On | When a judged creature makes a power roll, its roll buttons are held briefly so the Censor has time to impose the bane or decline. |
+| Seconds to Hold the Roll | 10 | How long the roll is held when a Judgement bane reminder is posted. |
+| Purifying Fire | On | Adds an Apply Fire Damage button beside holy damage when the acting hero has Purifying Fire, so the damage can be dealt as fire and set off a target’s weakness to it. |
 
 ### Class: Tactician
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Mark | On | Adds an Apply Mark button to the chat cards of all Mark-applying abilities, then posts a prompt to reapply Mark as a free triggered action when the marked target is defeated. Keeps track of marks which override when reapplied and those that don't. |
-| Marked Effect Icon | icons/skills/targeting/crosshair-pointed-orange.webp | Icon used for the Mark active effect applied by DSCT. |
+| Mark | On | Adds an Apply Mark button to every chat card that can mark, and prompts the Tactician to mark someone new within 10 squares when the marked creature falls. Knows which marks replace an earlier one and which do not. |
+| Marked Effect Icon | icons/skills/targeting/crosshair-pointed-orange.webp | Icon shown on a marked creature. |
 
 ### Class: Shadow
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Hesitation Is Weakness | On | Posts a chat notification with a Start Turn button when another hero ends their turn and the Hesitation Is Weakness ability can be triggered. |
-| I'm No Threat | On | Adds an I'm No Threat button to the I'm No Threat chat card. The buttons open a UI that allows picking a visual for the illusion, adds the active effect, and removes it when a power roll is made. |
-| I'm No Threat Effect Icon | icons/creatures/mammals/humanoid-fox-cat-archer.webp | Icon used for the I'm No Threat active effects applied by DSCT. |
-| Enable Crossfade Automation | On | Automates the Crossfade feature from SurfingBird's (bendking) Shadow Reshade supplement. Automatically adds an edge to the power roll when Crossfade applies, and posts a Disengage reminder to chat. |
+| Hesitation Is Weakness | On | Posts a chat notice with a Start Turn button when another hero’s turn ends and Hesitation Is Weakness can be used. Steps aside while Draw Steel: Triggers is handling turn changes. |
+| I'm No Threat | On | Adds a button to the I'm No Threat chat card for choosing what the illusion looks like. The token takes that look until the Shadow makes a strike. |
+| I'm No Threat Effect Icon | icons/creatures/mammals/humanoid-fox-cat-archer.webp | Icon shown on a creature hidden behind an I'm No Threat illusion. |
+| Crossfade | On | Adds the edge to a power roll when Crossfade applies, and posts a Disengage reminder in chat. Homebrew from SurfingBird’s (bendking) Shadow Reshade. |
 
 ### Class: Null
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Psionic Martial Arts Size Check | On | Actors with Psionic Martial Arts use Intuition instead of Might for grab size checks. Requires Grab Automation. |
-| No Speed Penalty While Grabbing | Off | Actors with Psionic Martial Arts do not have their speed halved while grabbing a creature of equal or larger size. Homebrew from Matte's Null Unbroken. |
+| Psionic Martial Arts Size Check | On | A hero with Psionic Martial Arts uses Intuition instead of Might to work out whether they can grab a creature bigger than they are. Needs Conditions turned on. |
+| No Speed Penalty While Grabbing | Off | A hero with Psionic Martial Arts keeps their full speed while grabbing a creature their own size or larger. Homebrew from Matte’s Null Unbroken. |
 
 ### Malice
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Enable Abyssal Evolution Button | On | Injects an Abyssal Evolution button into chat when the Abyssal Evolution ability is used. |
+| Abyssal Evolution | On | Adds a button to the Abyssal Evolution chat card for turning an abyssal minion into a horde creature of the same level. |
 
 ---
 
@@ -326,24 +317,24 @@ These sit directly in the module settings list rather than in a submenu.
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Home Rules | Off | Master toggle for all home rule options. |
-| Homebrew Options | Off | Enable support for third-party supplements and homebrew content. |
+| Home Rules | Off | Unlock the house rules below. Each one still has its own switch, and they keep whatever you set them to. |
+| Homebrew Options | Off | Show the settings for third party supplements and homebrew, such as the Null and Shadow options in Ability Automation. |
 
 ### Pickers
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Cancel Pickers on Right Click | Off | Right-clicking on the canvas cancels any active DSCT selection UI. |
-| Distance Lines to Targets | On | While controlling a single token, targeting other tokens draws a dashed line in your player color to each target with the distance in squares. Per client. |
+| Cancel Pickers on Right Click | Off | Right-click on the map to cancel whatever this module is asking you to pick. |
+| Distance Lines to Targets | On | While you have one token selected, a dashed line in your own colour runs to each creature you target, with the distance in squares. Everyone sets their own. |
 
 ### Vision
 
 | Setting | Default | What It Does |
 |---|---|---|
-| True Line of Effect | Off | Judges targeting by the book's corner to corner line of effect (*Heroes* p. 76) rather than from the looking creature's centre, and applies the same rule to Foundry's own vision and fog. See [Target Pickers](Target-Pickers#how-line-of-sight-is-judged). |
-| Corner Precision | Normal | Where those corner to corner lines start and end. See [Corner Precision](Cover-and-Concealment#corner-precision). |
-| Everyone Knows Where Everyone Is | On | Every combatant is drawn for everyone, even with no line of effect, as a plain stand in rather than the real token art. A creature you do have line of effect to is drawn normally. |
-| Grey Out What You Cannot See | On | While a token is selected, any creature it has no line of effect to is drawn in black and white. Per client. |
+| True Line of Effect | Off | Judge targeting by the book’s corner to corner line of effect, and apply the same rule to Foundry’s vision and fog. |
+| Corner Precision | Normal | Where the corner to corner lines start and end. Nobody sees through a wall they stand flush against, whichever you pick. |
+| Everyone Knows Where Everyone Is | On | Draw Steel says every combatant in an encounter knows where the others are, so each one shows through the fog of war as a greyed out stand in. The target pickers still leave out anyone you have no line of effect to. |
+| Grey Out What You Cannot See | On | While a token is selected, any creature it has no line of effect to is drawn in black and white, the way an unseen combatant is. A quick read of who is actually reachable. Everyone sets their own. |
 
 ### Peek
 
@@ -352,21 +343,21 @@ Peek is a house rule. See [the Peek macro](Macro-Reference#peek) for what it doe
 | Setting | Default | What It Does |
 |---|---|---|
 | Offer to Peek Around Corners | Off | When a creature standing against a wall uses a ranged ability or a strike, and leaning out of its square would reach something it cannot reach now, it is offered the chance to peek first. |
-| Only Offer to Creatures That Can Move | On | A creature with a speed of 0 is never offered the chance, since leaning out is still moving. |
-| Peek Distance | 0.15 | How far out of its square a peeking token leans, as a fraction of one square. Capped below half, or settling back would drop it in the space it peeked towards. |
-| Peek Duration (ms) | 1200 | How long the lean and the settle back take. |
+| Only Offer to Creatures That Can Move | On | A creature with a speed of 0 is never offered the chance to peek, since leaning out of your square is still moving. |
+| Peek Distance | 0.15 | How far out of its own square a peeking token leans, as a fraction of one square. Capped below half, because a token more than halfway across would settle into the space it peeked towards rather than back home. |
+| Peek Duration (ms) | 1200 | How long the lean and the settle back take. Slower is funnier. |
 
 ### Forced Movement
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Fall Damage Cap | 50 | Maximum damage an actor can take from a single fall. |
-| Corner Cut Movement | Collide on Corner Cuts | Collide on Corner Cuts (default): Diagonal movement clipping a wall to trigger collision damage. Block Corner Cutting: Diagonal movement through a wall corner is illegal for pathfinding, may be buggy. |
-| Wiggly Lines for Push/Pull | Off | Push and Pull are not restricted to a straight line during manual path selection, strictly against the rules but it's fun so it's here. |
+| Fall Damage Cap | 50 | The most damage one fall can deal, however far the drop. |
+| Corner Cut Movement | Collide on Corner Cuts | What happens when forced movement cuts the corner of a wall. Collide on Corner Cuts treats it as hitting the wall. Block Corner Cutting refuses the path instead, which is rougher going. |
+| Wiggly Lines for Push/Pull | Off | A push or a pull you draw by hand does not have to travel in a straight line. Strictly against the rules, but it is fun, so it is here. |
 | Allow Allies to Dodge | Off | Allow smaller allies to get out of the way of big enemies using a chat confirmation prompt. Requires Friendly Fire Confirmation. |
-| Corpses Block Movement | Off | Defeated tokens act as indestructible obstacles during forced movement. |
-| Negative Elevation Blocks FM | On | Tokens at negative elevation cannot be forced-moved, treating underground position as burrowing. Disable on maps where terrain goes below elevation 0. Tokens with the Burrow status are still blocked when this is off. |
-| Status Determines Movement Mode | Off | When enabled, the Burrow and Fly Foundry statuses alone determine movement mode regardless of elevation. Burrowing tokens cannot be forced-moved at any elevation; flying tokens always receive vertical forced movement. |
+| Corpses Block Movement | Off | Creatures that have fallen still block forced movement, and cannot be shifted out of the way. |
+| Below the Ground Counts as Burrowing | On | A creature at a negative elevation cannot be moved by force, since it counts as burrowing. Turn this off on maps whose ground goes below elevation 0. A creature with the Burrow status is still safe either way. |
+| Burrow and Fly Statuses Decide | Off | The Burrow and Fly statuses settle how a creature is moved, whatever its elevation: a burrowing creature cannot be moved by force at all, and a flying one is always moved up or down rather than across. |
 
 ---
 
@@ -376,43 +367,43 @@ The master toggle needs a reload, because the statuses it registers are set up w
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Draw Steel Stealth | On | The whole hiding, searching, cover and concealment system. **Reload.** |
+| Draw Steel Stealth | On | Adds the Hidden and Concealment the Draw Steel rules have but the Draw Steel system does not, and stops Foundry hiding invisible and burrowing creatures from everyone else entirely. **Reload.** |
 
 ### Visuals
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Stealth Markers | On | Draws who is hidden from whom on the canvas. |
-| Blur Concealed Creatures | 3 | Blurs the artwork of a concealed creature. Scales with zoom. 0 turns it off. Per client. |
+| Stealth Markers | On | Marks every creature a selected token is hidden from: white for cannot see you, yellow for lost sight of you this turn, red for would spot you. Click a red marker to make the reveal official. |
+| Blur Concealed Creatures | 3 | Blurs the artwork of a concealed creature, leaving its bars and name readable. Changes only your own screen, and 0 turns it off. |
 
 ### Hiding
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Sneaking in Combat (House Rule) | Off | Lets a hidden creature move without being revealed, applying Sneaking instead. **Every square of the move** scans the whole route, **Start and end of the move** only looks at each end. |
-| Fully Hide Hidden Creatures | Off | A creature hidden from every token a player can see through is not shown to that player at all. |
-| Fully Hide Hidden Objects | On | A hidden terrain object is not drawn for players until somebody finds it with Search. The Director always sees it. |
+| Sneaking in Combat (House Rule) | Off | By the book, any movement during combat ends hiding. Either option lets a hidden creature move at half speed and stay hidden, checking cover or concealment along the whole path or only at each end of it. |
+| Fully Hide Hidden Creatures | Off | A player stops seeing any creature that is hidden from every token they look through, the way invisible tokens vanish in plain Foundry. The Director always sees everything. |
+| Fully Hide Hidden Objects | On | A hidden terrain object is not drawn at all for players until somebody finds it with the Search maneuver. On by default, because where a hidden object sits is exactly what the search is for. The Director always sees everything. |
 
 ### Being Revealed
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Reveal Automatically | On | Losing your hiding place reveals you without asking. Off asks first. |
-| Reveal Prompt Fades After | 10 | Seconds the prompt waits before deciding for you. |
+| Reveal Automatically | On | Moving, using an ability or being force moved ends hiding by the book, and with this on it simply happens. Off asks instead, with a red spiked eye to click, right click to wave off, or let fade. |
+| Reveal Prompt Fades After | 10 | Seconds a red spiked eye stays before it fades away unanswered. Only matters with Reveal Automatically off. |
 
 ### Observation
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Unobserved Ground Shown | 3 | How far around a hider the observation picker surveys, as context in the hover. |
-| Unobserved Squares to Suggest Hiding | 1 | How many squares of cover beside a hider it takes before a watcher is suggested to have lost them. |
+| Unobserved Ground Shown | 3 | How far around a hiding creature the observation picker looks when showing ground an enemy cannot watch. Context only, and larger numbers cost more on a walled map. |
+| Unobserved Squares to Suggest Hiding | 1 | When more than this many squares next to a creature are out of an enemy's view, the picker suggests that enemy is not observing them. Set to 0 for any unwatched square to count. |
 
 ### Cover and Concealment
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Cover Bane | On | A target with cover gives a bane, shown as a pill you can switch off. |
-| Low Cover | On | The Low Cover Wall tool, the wall tickbox and the cover setting on creature and object sheets. |
+| Cover Bane | On | Shows a Cover bane in the roll dialog for damage dealing abilities when no corner of your space can see more than two corners of the target's. |
+| Low Cover | On | Lets low walls, furniture and objects give cover without blocking line of effect, the way a wall you can shoot over does. Adds a Low Cover Wall tool, a tickbox on every wall, and a cover setting on creature and object sheets. |
 
 ---
 
@@ -420,40 +411,31 @@ The master toggle needs a reload, because the statuses it registers are set up w
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Party Tools | On | Adds the Overview tab to the party sheet and the hints in the advancement picker. |
-| Offer to Set the Party Up | On | Whispers the Director a button that adds every character a player assigned in their User Config, creating the party first if there is none. |
-| Show Languages | On | The Languages block on the Overview tab. Off leaves skills and characteristics behind. |
-| Ignore Dead Languages | Off | Dead languages start marked ignored on the Overview. Only a default, a real mark overrides it. |
-| Players Can Pick Ignored Options | Off | Off means an ignored skill or language cannot be ticked during advancement. It still shows, struck through. |
-| Warn Players About Ignored Picks | On | Whispers a player when something their character has is marked ignored. An offline player gets it on next login. |
+| Party Tools | On | Adds an Overview tab to the party sheet tallying skills, languages and characteristics across members and their followers, and marks up skill and language picks during advancement. |
+| Offer to Set the Party Up | On | On load, if the party is missing anybody a player has assigned in their User Config, whisper the Director a button that adds them, creating the party first if there is none. It asks once, not again while it is still near the bottom of the log. |
+| Show Languages | On | The Languages block on the party Overview. Off leaves the skills and characteristics behind, for a table that does not track who speaks what. |
+| Ignore Dead Languages | Off | Dead languages start marked as ignored on the party Overview, since they're more niche. The Director can still right click to un-ignore them, or left click to make them preferred. |
+| Players Can Pick Ignored Options | Off | Off means a skill or language the Director marked ignored cannot be ticked during advancement. It still shows, struck through, so the player can see it was ruled out rather than wonder where it went. |
+| Warn Players About Ignored Picks | On | Whisper a player when something they already have is marked ignored, on load and whenever the Director changes the marks. An offline player gets it the next time they log in. |
 
 ## Compatibility
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Debug Mode | Off | For developers trying to figure out problems with the module, provides verbose debug messages into the console. |
+| Debug Mode | Off | Print detailed messages to the browser console, for chasing down a problem with the module. |
 
 ### DS Terrain Designer
 
 | Setting | Default | What It Does |
 |---|---|---|
-| High Ground Edge | On | Shows a High Ground edge modifier in the roll dialog when the attacker is standing on terrain at a higher elevation than the target. |
-| Collide on 1-Square Elevation Steps | Off | Forced movement into a square 1 elevation higher triggers a collision instead of climbing it freely. Steps down are unaffected. |
+| High Ground Edge | On | Offer the High Ground edge when the attacker is standing higher than the target. |
+| Collide on 1-Square Elevation Steps | Off | A creature pushed into ground one square higher collides with it instead of climbing up. Steps down are unaffected. |
 
 ### Health Estimate
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Minion Health Estimate Display | Squad Count Label | Controls how Health Estimate behaves on minion tokens that are part of an active combat squad. Outside of combat, or when a minion has no squad group, Health Estimate is unaffected. Options: Hide Label, Squad Count Label, Show Label. |
-
----
-
-## Combat Logs
-
-| Setting | Default | What It Does |
-|---|---|---|
-| Combat Turn Log | Off | Posts a chat message each time a combatant starts or ends their turn. |
-| Combat Round Log | Off | Posts a chat message at the start of each new combat round. |
+| Minion Health Estimate Display | Squad Count Label | What Health Estimate shows for minions in a squad during an encounter. Minions with no squad, or outside an encounter, are unaffected. |
 
 ---
 
@@ -461,12 +443,12 @@ The master toggle needs a reload, because the statuses it registers are set up w
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Group Buttons in Toolbox | Off | Group the token control buttons under a single collapsible Combat Toolbox toggle. |
-| Show Forced Movement Button | On | Show the Forced Movement toolbar button in the token controls. |
-| Show Grab Button | On | Show the Grab Panel toolbar button in the token controls. |
-| Show Teleport Button | On | Show the Teleport toolbar button in the token controls. |
-| Show Damage & Conditions Button | On | Show the Damage & Conditions toolbar button in the token controls. |
-| Show Wall Builder Button | On | Show the Wall Builder toolbar button in the Walls layer controls (Director only). |
+| Group Buttons in Toolbox | Off | Tuck this module’s buttons under a single Combat Toolbox button in the token controls, instead of listing them all. |
+| Show Forced Movement Button | On | Show the Forced Movement button in the token controls. Needs Forced Movement turned on. |
+| Show Grab Button | On | Show the Grab panel button in the token controls. Needs Conditions and Grab turned on. |
+| Show Teleport Button | On | Show the Teleport button in the token controls. Needs the Teleport Tool turned on. |
+| Show Damage & Conditions Button | On | Show the Damage & Conditions button in the token controls. Needs Conditions turned on. |
+| Show Wall Builder Button | On | Show the Wall Builder button in the Walls controls. Director only. |
 
 ---
 
@@ -503,14 +485,8 @@ These appear only while **Debug Mode** is enabled, and are grouped here by the m
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Undo Expiration Check | Off | When enabled, undo buttons check whether the token has moved from its last position before allowing undo. |
-| Experimental Obstacle Arrow | Off | A discarded arrow design that seeks to display which sections of the movement overlap obstacles. |
-
-### Death Tracker
-
-| Setting | Default | What It Does |
-|---|---|---|
-| Manual Mode | Off | Disables all automatic death processing (death animation, chat log, minion defeat handling). Orphaned combatant cleanup still runs. Use this if you want to trigger kills through macros or your own workflow. |
+| Undo Expiration Check | Off | An undo stops working once the creature has moved on from where the move left it. |
+| Experimental Obstacle Arrow | Off | A discarded arrow design that shaded the parts of a move crossing an obstacle. Kept for reference, and it needs debug mode as well. |
 
 ### Squad Tools
 

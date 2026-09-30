@@ -55,7 +55,7 @@ It resolves in two passes. **Coverage** comes first: one minion is spread onto e
 
 The minion who used the ability makes the strike. Every other minion assigned to the same target adds free strike damage to that target.
 
-With **Squad Action Bonus Free Strikes** enabled, that extra damage is added straight into the target's damage total, and appears in chat as [modifiers](Visible-Modifiers): a **Primary Attacker** modifier naming the minion who acted, and a **Free Strike** modifier for each additional minion. The damage button also carries a tooltip saying how much came from extra free strikes.
+That extra damage is added straight into the target's damage total, and appears in chat as [modifiers](Visible-Modifiers): a **Primary Attacker** modifier naming the minion who acted, and a **Free Strike** modifier for each additional minion. The damage button also carries a tooltip saying how much came from extra free strikes.
 
 Hovering the Primary Attacker modifier draws a thick black and gold line to the minion it names.
 
@@ -69,12 +69,11 @@ For each target, the bane applies based on the **primary minion** attacking it, 
 
 | Setting | What It Does |
 |---|---|
-| Group Actions | Turns the whole system on. Found under Ability Automation |
-| Squad Action Bonus Free Strikes | Adds extra free strike damage into the target's damage total |
+| Group Actions | Turns the whole system on |
 | Auto-Assign Stamina Priority | Which enemies Suggestions piles overflow minions onto |
 | Squad Targeting Icon | The icon shown on each minion during selection |
 
-The last three live under Compatibility Settings, in the Draw Steel: Target Damage section.
+All three live under Ability Automation, in the Group Actions section, and the last two do nothing while Group Actions is off.
 
 ## Related Pages
 

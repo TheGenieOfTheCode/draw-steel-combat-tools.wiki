@@ -30,11 +30,7 @@ See [Conditions](Damage-and-Conditions-Panel) for feature details.
 
 ## Death Tracker
 
-Controls death animations, the Raise Dead UI, Power Word: Kill, and object destruction.
-
-Key options: master toggle, death animation duration, skull tile icon, auto-confirm single revival, auto-assign most-damaged minions, defeated token visibility, fall confirmation prompt, and orphaned combatant cleanup.
-
-See [Death Tracker](Death-Notifications) for feature details.
+Death Tracker is now a module of its own, with its own settings. See its [Settings Reference](https://github.com/TheGenieOfTheCode/draw-steel-death-tracker/wiki/Settings-Reference).
 
 ---
 

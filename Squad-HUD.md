@@ -38,7 +38,7 @@ Enter an absolute value (`8`) or a signed delta (`+2`, `-3`) and press Enter. Th
 
 The Stamina bar animates smoothly when stamina changes, draining from right to left using the same easing curve as Foundry's native token bars. Small changes animate slower so they remain readable; large changes animate faster.
 
-If DS: Token Override is installed, tick mark segments match the per-minion divisions that module draws on native bars.
+If DS: Token Override is installed, the tick marks follow its Squad Threshold Marks setting, so turning them off there turns them off on the squad bar too.
 
 ## Player Visibility
 

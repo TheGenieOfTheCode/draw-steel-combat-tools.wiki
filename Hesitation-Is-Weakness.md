@@ -31,3 +31,4 @@ Pending offers expire at the end of the round without requiring any action.
 - Only one Tactician at a time can respond to a given offer. The first click wins.
 - Hesitation Is Weakness automation requires the Ability Automation master toggle to be enabled.
 - Chain-triggering (one HIW causing another) is prevented automatically.
+- When Draw Steel: Triggers is active this automation stands down. That module holds the activation on the Trigger Stack and lets the Tactician take the turn from there, so the chat button is not posted.

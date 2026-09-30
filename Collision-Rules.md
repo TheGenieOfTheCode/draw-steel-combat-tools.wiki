@@ -59,12 +59,12 @@ Some paths may require placing a token in a blocked space (for example, a large 
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Corner Cut Movement | Collide | Whether a diagonal clipping a wall corner collides, or is disallowed outright |
-| Wiggly Lines for Push/Pull | Off | Lets push and pull bend instead of holding a straight line. Deliberately against the rules |
-| Allow Illegal Movement | Off | Lets tokens move under conditions that should forbid it, with a reminder instead of a block |
-| Friendly Fire Confirmation | On | Warn before a move collides with an allied token |
-| Allow Allies to Dodge | Off | Smaller allies can step out of the way through a chat prompt. Requires Friendly Fire Confirmation |
-| Corpses Block Movement | Off | Defeated tokens act as indestructible obstacles |
-| Collide on 1-Square Elevation Steps | Off | A one square rise collides instead of being climbed |
-| Negative Elevation Blocks FM | On | Tokens below elevation 0 count as burrowing and cannot be force moved |
-| Status Determines Movement Mode | Off | The Burrow and Fly statuses alone decide movement mode, whatever the elevation |
+| Corner Cut Movement | Collide | What happens when forced movement cuts the corner of a wall. Collide on Corner Cuts treats it as hitting the wall. Block Corner Cutting refuses the path instead, which is rougher going. |
+| Wiggly Lines for Push/Pull | Off | A push or a pull you draw by hand does not have to travel in a straight line. Strictly against the rules, but it is fun, so it is here. |
+| Allow Illegal Movement | Off | Let a creature move anyway when a condition should stop it, warning you instead of blocking the move. |
+| Friendly Fire Confirmation | On | Ask in chat when a forced move would send an ally into something and hurt them. |
+| Allow Allies to Dodge | Off | Allow smaller allies to get out of the way of big enemies using a chat confirmation prompt. Requires Friendly Fire Confirmation. |
+| Corpses Block Movement | Off | Creatures that have fallen still block forced movement, and cannot be shifted out of the way. |
+| Collide on 1-Square Elevation Steps | Off | A creature pushed into ground one square higher collides with it instead of climbing up. Steps down are unaffected. |
+| Below the Ground Counts as Burrowing | On | A creature at a negative elevation cannot be moved by force, since it counts as burrowing. Turn this off on maps whose ground goes below elevation 0. A creature with the Burrow status is still safe either way. |
+| Burrow and Fly Statuses Decide | Off | The Burrow and Fly statuses settle how a creature is moved, whatever its elevation: a burrowing creature cannot be moved by force at all, and a flying one is always moved up or down rather than across. |

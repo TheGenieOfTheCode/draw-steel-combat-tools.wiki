@@ -28,10 +28,6 @@ If you want multiple separate groups to share an initiative slot, name them with
 
 When any member of a sibling group activates, all sibling groups activate alongside it.
 
-## Combat Log Integration
-
-When Squad Simultaneous Turns is enabled, turn start and end messages in chat show the squad's name as a hoverable link. Hovering highlights all squad tokens on the canvas. The tooltip shows the full composition: minion counts, captain name, and any non-captain members.
-
 ## Settings
 
 | Setting | What It Does |
