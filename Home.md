@@ -63,6 +63,8 @@ DSCT detects the modules you have and adapts to them, and the Compatibility sett
 
 DSCT also integrates with DS Terrain Designer, Tagger, Health Estimate, Draw Steel: Ability HUD, Draw Steel Plus, and others, with no configuration needed.
 
+With [Draw Steel - Resources UI](https://foundryvtt.com/packages/draw-steel-resources-ui), its undo button on a gain someone clicked by hand also takes the resource back and deletes the gain's chat card, so the undo leaves nothing behind.
+
 ## Getting Help
 
 Requests, bugs, and suggestions are welcome on the [issue tracker](https://github.com/TheGenieOfTheCode/draw-steel-combat-tools/issues).

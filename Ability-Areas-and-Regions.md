@@ -36,7 +36,9 @@ Some areas are meant to persist. Those abilities get an **Ongoing** toggle on th
 
 Every expiry event the game offers is in the list, not only the four Draw Steel ones.
 
-An ongoing area is tracked by an effect on whoever placed it. The effect shows no icon and exists purely for the bookkeeping. When it ends, the area goes with it.
+Auras are ongoing by default and last until the end of the encounter, since an aura is meant to follow its creature around for the whole fight. Turning the toggle off, or picking a different end, overrides that for the ability.
+
+An ongoing area is tracked by an effect on whoever placed it. The effect shows no icon and exists purely for the bookkeeping. When it ends, the area goes with it. [Draw Steel: Battle Log](https://github.com/TheGenieOfTheCode/draw-steel-battle-log)'s Effect Log leaves it out.
 
 **Deletion works both ways.** Delete the area by hand and the effect goes. Delete the effect and the area goes. You cannot end up with an area nobody owns or an effect pointing at nothing.
 
