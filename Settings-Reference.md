@@ -139,7 +139,7 @@ Death Tracker is now a module of its own. Its settings are on its own [Settings 
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Group Squads in Damage Panels | On | Folds a damage panel's target rows into a collapsible section per squad, so a card that hits a whole minion squad reads as one line instead of eight. Targets outside a squad are left where they are. Everyone sets their own. |
+| Group Squads in Damage Panels | On | Folds a damage panel's target rows into a collapsible section per squad, so a message that hits a whole minion squad reads as one line instead of eight. Targets outside a squad are left where they are. Everyone sets their own. |
 | Open Squad Sections by Default | Off | Squad sections start open rather than collapsed. Whichever way a section is left is remembered on this device for that message. |
 
 ---
@@ -269,14 +269,14 @@ Death Tracker is now a module of its own. Its settings are on its own [Settings 
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Aid Attack | On | Adds an Aid Attack button to the Aid Attack chat card. It marks the enemy you targeted so the next ally ability roll against them has an edge, and clears the mark once someone rolls against them or combat ends. |
+| Aid Attack | On | Adds an Aid Attack button to the Aid Attack chat message. It marks the enemy you targeted so the next ally ability roll against them has an edge, and clears the mark once someone rolls against them or combat ends. |
 | Aid Attack Effect Icon | icons/skills/social/diplomacy-handshake-blue.webp | Icon shown on a creature that has been aided. |
 
 ### Class: Censor
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Judgement | On | Adds a button to the Judgement chat card to judge your target, then follows the judged creature: a reminder in chat each time Judgement can be used, and a prompt to judge someone new when the judged creature falls. |
+| Judgement | On | Adds a button to the Judgement chat message to judge your target, then follows the judged creature: a reminder in chat each time Judgement can be used, and a prompt to judge someone new when the judged creature falls. |
 | Judged Effect Icon | icons/magic/death/skull-humanoid-white-red.webp | Icon shown on a judged creature. |
 | Hold the Roll for the Censor | On | When a judged creature makes a power roll, its roll buttons are held briefly so the Censor has time to impose the bane or decline. |
 | Seconds to Hold the Roll | 10 | How long the roll is held when a Judgement bane reminder is posted. |
@@ -286,7 +286,7 @@ Death Tracker is now a module of its own. Its settings are on its own [Settings 
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Mark | On | Adds an Apply Mark button to every chat card that can mark, and prompts the Tactician to mark someone new within 10 squares when the marked creature falls. Knows which marks replace an earlier one and which do not. |
+| Mark | On | Adds an Apply Mark button to every chat message that can mark, and prompts the Tactician to mark someone new within 10 squares when the marked creature falls. Knows which marks replace an earlier one and which do not. |
 | Marked Effect Icon | icons/skills/targeting/crosshair-pointed-orange.webp | Icon shown on a marked creature. |
 
 ### Class: Shadow
@@ -294,7 +294,7 @@ Death Tracker is now a module of its own. Its settings are on its own [Settings 
 | Setting | Default | What It Does |
 |---|---|---|
 | Hesitation Is Weakness | On | Posts a chat notice with a Start Turn button when another hero’s turn ends and Hesitation Is Weakness can be used. Steps aside while Draw Steel: Triggers is handling turn changes. |
-| I'm No Threat | On | Adds a button to the I'm No Threat chat card for choosing what the illusion looks like. The token takes that look until the Shadow makes a strike. |
+| I'm No Threat | On | Adds a button to the I'm No Threat chat message for choosing what the illusion looks like. The token takes that look until the Shadow makes a strike. |
 | I'm No Threat Effect Icon | icons/creatures/mammals/humanoid-fox-cat-archer.webp | Icon shown on a creature hidden behind an I'm No Threat illusion. |
 | Crossfade | On | Adds the edge to a power roll when Crossfade applies, and posts a Disengage reminder in chat. Homebrew from SurfingBird’s (bendking) Shadow Reshade. |
 
@@ -309,7 +309,7 @@ Death Tracker is now a module of its own. Its settings are on its own [Settings 
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Abyssal Evolution | On | Adds a button to the Abyssal Evolution chat card for turning an abyssal minion into a horde creature of the same level. |
+| Abyssal Evolution | On | Adds a button to the Abyssal Evolution chat message for turning an abyssal minion into a horde creature of the same level. |
 
 ---
 

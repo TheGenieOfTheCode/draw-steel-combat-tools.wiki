@@ -57,11 +57,11 @@ Power Word: Kill, Raise Dead and Revive All now come with Death Tracker, in its 
 
 | Macro | Description |
 |---|---|
-| **Hide** | The Hide maneuver without a card. Asks the Director who was observing, then hides you from the rest |
-| **Search** | The Search maneuver posted as its own chat message rather than as part of an ability card |
+| **Hide** | The Hide maneuver without a message. Asks the Director who was observing, then hides you from the rest |
+| **Search** | The Search maneuver posted as its own chat message rather than as part of an ability message |
 | **Concealing Area** | Places a region that conceals anything standing in it |
 
-Both Hide and Search do the same thing the enhanced abilities do. Use the ability from your sheet when you want the card and the rules text, and the macro when you just want the result.
+Both Hide and Search do the same thing the enhanced abilities do. Use the ability from your sheet when you want the message and the rules text, and the macro when you just want the result.
 
 ## Utilities
 

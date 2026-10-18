@@ -65,9 +65,9 @@ The short form appears on the Apply button and in the posted chat message, so a 
 
 ## Post to Chat
 
-The speech bubble next to Apply posts the damage and condition as a chat card instead of applying them, letting the affected players click the buttons themselves.
+The speech bubble next to Apply posts the damage and condition as a chat message instead of applying them, letting the affected players click the buttons themselves.
 
-The card carries a real damage roll and a clickable condition button in the same message. Area damage posted this way keeps its area behavior when applied from chat, including the squad minion cap.
+It carries a real damage roll and a clickable condition button in the same message. Area damage posted this way keeps its area behavior when applied from chat, including the squad minion cap.
 
 ## Active Grabs
 

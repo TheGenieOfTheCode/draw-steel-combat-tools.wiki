@@ -12,7 +12,7 @@ Every choice has a **Name**, which is what the button says when the ability give
 
 | Field | What it does |
 | --- | --- |
-| Story Text | Replaces the ability's flavour line on the chat card |
+| Story Text | Replaces the ability's flavour line on the chat message |
 | Keywords | Replaces the ability's keywords |
 | Distance | Replaces the ability's distance, with the same sub-fields that distance type normally offers |
 | Target | Replaces the ability's target |
@@ -40,12 +40,12 @@ Dismissing the choice cancels the ability dialogue without anything spent.
 
 From there the pick is applied in four places:
 
-- **The chat card** shows the choice's Story Text, Keywords, Distance and Target, and only the effects that apply.
-- **The rolls**. Damage belonging to a mode you did not pick is not rolled at all, so it never reaches the card or the Target Damage panel. A choice with no power roll effects of its own does not make a power roll.
+- **The chat message** shows the choice's Story Text, Keywords, Distance and Target, and only the effects that apply.
+- **The rolls**. Damage belonging to a mode you did not pick is not rolled at all, so it never reaches the message or the Target Damage panel. A choice with no power roll effects of its own does not make a power roll.
 - **The ability window** hides a spend attached to another mode, and hides the damage type question when nothing that is still in play offers a choice of types.
 - **The Target Damage panel** offers only the damage, forced movement and conditions that belong to the mode you picked.
 
-Because the pick is recorded on the message itself, reloading or reopening the card shows the same thing, and everyone else sees what you saw.
+Because the pick is recorded on the message itself, reloading or reopening the message shows the same thing, and everyone else sees what you saw.
 
 ## Worth knowing
 

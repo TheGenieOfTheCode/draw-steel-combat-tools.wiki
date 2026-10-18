@@ -26,7 +26,7 @@ Combat Tools is one of a small family of modules. Each works on its own, and the
 
 **[Draw Steel: Death Tracker](https://github.com/TheGenieOfTheCode/draw-steel-death-tracker/wiki)** keeps track of who falls. Deaths are announced in chat with an undo, a squad loses the right minions, and the fallen stay where they fell. It used to be part of Combat Tools, and Combat Tools recommends it.
 
-**[Draw Steel: Battle Log](https://github.com/TheGenieOfTheCode/draw-steel-battle-log/wiki)** draws each turn, round and fight into the chat log and folds away what's finished, and makes the chat cards match the dark theme. Combat Tools recommends it.
+**[Draw Steel: Battle Log](https://github.com/TheGenieOfTheCode/draw-steel-battle-log/wiki)** draws each turn, round and fight into the chat log and folds away what's finished, and makes the chat messages match the dark theme. Combat Tools recommends it.
 
 **[Draw Steel: CTLib](https://github.com/TheGenieOfTheCode/draw-steel-ctlib/wiki)** is the shared code the family is built on. Foundry installs it with Combat Tools, and there is nothing to set up.
 
@@ -63,7 +63,7 @@ DSCT detects the modules you have and adapts to them, and the Compatibility sett
 
 DSCT also integrates with DS Terrain Designer, Tagger, Health Estimate, Draw Steel: Ability HUD, Draw Steel Plus, and others, with no configuration needed.
 
-With [Draw Steel - Resources UI](https://foundryvtt.com/packages/draw-steel-resources-ui), its undo button on a gain someone clicked by hand also takes the resource back and deletes the gain's chat card, so the undo leaves nothing behind.
+With [Draw Steel - Resources UI](https://foundryvtt.com/packages/draw-steel-resources-ui), its undo button on a gain someone clicked by hand also takes the resource back and deletes the gain's chat message, so the undo leaves nothing behind.
 
 ## Getting Help
 

@@ -65,7 +65,7 @@ The last two sit on opposite sides of the roll: ignoring the bane belongs to the
 
 Each entry below is in the **Enhanced Abilities** or **Enhanced Features** compendium with its flags already on it, and links here from a note on the item that only its owner can see.
 
-An **ability** delivers its flag as a button on the card, and the flag lasts as long as the table says. A **feature or kit** carries a standing effect, unless the benefit belongs to something you switch on, in which case it does not transfer on its own and you enable it when you use it.
+An **ability** delivers its flag as a button on the message, and the flag lasts as long as the table says. A **feature or kit** carries a standing effect, unless the benefit belongs to something you switch on, in which case it does not transfer on its own and you enable it when you use it.
 
 ### Abilities
 
@@ -77,7 +77,7 @@ An **ability** delivers its flag as a button on the card, and the flag lasts as 
 | **Defensive Roll** (*Heroes* p. 163) | you can hide while observed, for the Hide after the shift | end of turn | |
 | **"Fire Up the Night"** (*Heroes* p. 209) | each target ignores the concealment bane | end of turn | the book keeps it running while the performance does, so reapply it each turn. Searching as a free maneuver is manual still. |
 | **Puppet Strings** (*Heroes* p. 169) | using an ability no longer reveals you | end of turn | |
-| **Revelator** (*Heroes* p. 84) | each target cannot hide | end of turn | revealing creatures that are already hidden is done from the Hide card |
+| **Revelator** (*Heroes* p. 84) | each target cannot hide | end of turn | revealing creatures that are already hidden is done from the Hide message |
 | **Sticky Bomb** (*Heroes* p. 165) | using an ability no longer reveals you, so planting the bomb leaves you hidden | end of turn | |
 
 ### Features and kits

@@ -1,6 +1,6 @@
 # Hiding and Searching
 
-Hide and Search are both maneuvers (*Heroes*, Hide and Sneak p. 258 to 259). They ship as **enhanced abilities**, so they appear on every actor and post a card you can act on. See [Enhanced Abilities](Enhanced-Abilities) for how they get there.
+Hide and Search are both maneuvers (*Heroes*, Hide and Sneak p. 258 to 259). They ship as **enhanced abilities**, so they appear on every actor and post a message you can act on. See [Enhanced Abilities](Enhanced-Abilities) for how they get there.
 
 ## Hiding
 
@@ -31,15 +31,15 @@ It has two modes. **Every square of the move** scans the whole route and reveals
 
 ## Searching
 
-**Search** rolls the Intuition test for you and puts a row on the card for each creature that might be found.
+**Search** rolls the Intuition test for you and puts a row on the message for each creature that might be found.
 
 The Director, or the owner, rolls each hidden creature from its own row. Beating it reveals that creature. The searcher can then **point it out to allies within 10 squares**, which reveals it to them as well without anyone rolling again.
 
-A hero token rerolls the test in place, on the card.
+A hero token rerolls the test in place, on the message.
 
-With **Fully Hide** on, the hidden section of the Search card stays locked for players until somebody is found, so the card does not leak the answer.
+With **Fully Hide** on, the hidden section of the Search message stays locked for players until somebody is found, so the message does not leak the answer.
 
-Every name on the card pings its token when you click it. Hold shift and the ping pulls everyone else to it as well.
+Every name on the message pings its token when you click it. Hold shift and the ping pulls everyone else to it as well.
 
 ### Hidden terrain objects
 

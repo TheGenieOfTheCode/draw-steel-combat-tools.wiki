@@ -51,7 +51,7 @@ Two pieces of memory feed the hover. Both are Director only, and both clear when
 
 **Last seen clearly** is recorded per observer and target. It walks the whole movement path **square by square** and records the last square along the run where the creature was still plainly visible, since checking only the destination would miss the point where they slipped out of view.
 
-**Last harmed** is read off ability cards, the same way the cover immunity finds its targets. Damage applied by hand leaves no trace, so a Director who nudges stamina directly will not see it here.
+**Last harmed** is read off ability messages, the same way the cover immunity finds its targets. Damage applied by hand leaves no trace, so a Director who nudges stamina directly will not see it here.
 
 ## Related Pages
 

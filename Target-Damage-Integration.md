@@ -35,7 +35,7 @@ Rows report what they did. A grab button that has fired reads **Applied: Grabbed
 
 When a message has more than one target, DSCT adds an **Apply All** row above the target list, with an undo button beside it.
 
-Apply All walks the targets one at a time, waiting for each row to land before starting the next, rather than firing everything at once. That ordering matters: it keeps death tracking, squad stamina, and minion assignment from tripping over each other when one strike kills several things. Applying or undoing the whole card says so in one notification rather than one per target.
+Apply All walks the targets one at a time, waiting for each row to land before starting the next, rather than firing everything at once. That ordering matters: it keeps death tracking, squad stamina, and minion assignment from tripping over each other when one strike kills several things. Applying or undoing the whole message says so in one notification rather than one per target.
 
 ## Forced Movement
 
@@ -65,7 +65,7 @@ Minion squads get particular attention, since a squad is many tokens behind one 
 - The extra free strike damage from those additional minions is folded into that target's damage total, showing up as Primary Attacker and Free Strike modifiers. Group Actions is the only switch for it.
 - **Auto-Assign Stamina Priority** decides which enemies receive extra free strikes from overflow minions. Coverage, meaning one minion per enemy, is always resolved first.
 - Hovering a squad's row highlights every minion contributing to it on the canvas.
-- **Group Squads in Damage Panels** folds a squad's target rows into one collapsible section with its own Apply All and Undo, so a card that hits a whole squad reads as one line instead of eight. **Open Squad Sections by Default** decides whether they start open. Both are under Squad Tools, and everyone sets their own.
+- **Group Squads in Damage Panels** folds a squad's target rows into one collapsible section with its own Apply All and Undo, so a message that hits a whole squad reads as one line instead of eight. **Open Squad Sections by Default** decides whether they start open. Both are under Squad Tools, and everyone sets their own.
 
 ## Death and Undo
 
