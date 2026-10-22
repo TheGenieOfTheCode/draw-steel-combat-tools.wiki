@@ -20,6 +20,14 @@ On a tier 2 result the target gets a free strike first, and the grab waits in th
 
 You can also apply a grab directly from the panel, which skips the check entirely. That button can be restricted to the Director.
 
+## The Grabbed Condition
+
+The grabbed creature gets the system's own Grabbed condition, with the grabber recorded as its source, so the system's bane and anything else that reads the condition sees the grab. The grabber gets a **Grabber** effect that describes what holding a creature means and halves its speed when the creature it holds is the same size or larger.
+
+Grabbed applied any other way becomes a full grab too: toggled on from the token HUD, applied by an ability's effect button or an apply [enricher](https://github.com/MetaMorphic-Digital/draw-steel/wiki/Enrichers), or carried by an item's effect. When the grabber is not already known, a picker asks you to click it, and cancelling the picker applies nothing.
+
+Turning Grabbed off from the token HUD ends the grab.
+
 ## Size Restrictions
 
 You can grab creatures of your size or smaller. If your Might is 2 or higher, you can instead grab creatures with a size up to your Might score.
@@ -73,8 +81,7 @@ Escape Grab takes a bane if the creature holding you is a larger size than you a
 |---|---|
 | Grab | Master toggle for grab automation |
 | Show Grab Button | Show or hide the toolbar button |
-| Grabbed Effect Icon | Icon for the Grabbed effect on the target |
-| Grabber Effect Icon | Icon for the Grabber effect on the grabbing token |
+| Status Icons | Change the icons for Grabbed and for the Grabber effect |
 | Director Bypasses Size Check | Exempts the Director from size restrictions on grab and knockback |
 | Restrict Automatic Grab Buttons to Director | Hides the check-skipping Apply Grab and End Grab buttons from players |
 | Allow Illegal Movement | Lets tokens move even when a condition should prevent it, with a reminder instead of a block |

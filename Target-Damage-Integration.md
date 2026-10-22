@@ -35,13 +35,25 @@ Rows report what they did. A grab button that has fired reads **Applied: Grabbed
 
 When a message has more than one target, DSCT adds an **Apply All** row above the target list, with an undo button beside it.
 
-Apply All walks the targets one at a time, waiting for each row to land before starting the next, rather than firing everything at once. That ordering matters: it keeps death tracking, squad stamina, and minion assignment from tripping over each other when one strike kills several things. Applying or undoing the whole message says so in one notification rather than one per target.
+Apply All applies every effect, not just damage, in the order the ability lists them: the damage on every target first, then the next effect on every target, and so on. Each row lands before the next one starts, rather than firing everything at once. That ordering matters: it keeps death tracking, squad stamina, and minion assignment from tripping over each other when one strike kills several things, and a push waits for the damage before it moves anyone. Applying or undoing the whole message says so in one notification rather than one per target.
+
+Some rows need a decision from you, so Apply All leaves them alone: grabs, teleports, Purifying Fire, forced movement that is not set to Auto, and any effect with a potency, since potencies aren't tested for you yet. Press those yourself.
+
+A player gets Undo All only when they could undo every damaged row on the message one by one, and they either own the ability or applied all of that damage themselves.
+
+### Applying automatically
+
+**Apply My Abilities Automatically** (Ability Automation, off by default, everyone sets their own) runs the same sweep the moment your own ability's result is in, for one target or many. For the Director, "your own" means every creature no online player owns, so the Director can run an absent player's hero without the sweep firing on the abilities of players who are there.
+
+The automatic sweep is more careful than the button. Besides the rows above, it skips anything that would open a picker or a window: a condition that needs a source and has none on the map, a vertical push or a slide, and forced movement with no source token. If a picker or a dialog opens anyway, it waits for you to finish before going on, and stops if you leave it open. Whatever you had targeted is put back when it finishes.
 
 ## Forced Movement
 
 Forced movement gets a full row per target with apply, undo, and modify. The modify button opens the [forced movement panel](Overview) preloaded with this ability's movement, so you can change the distance, switch push to slide, or add properties before applying it to that one target.
 
-Rows show stability in their label when it applies, and lock themselves while a movement is executing or has already been applied.
+Rows show stability in their label when it applies, and lock themselves while a movement is executing or has already been applied. A flat forced movement row with a display name of its own shows the distance after it, as in **Push 2**, and the boosted distance once a modifier changes it. A name that already has a number in it is left as written.
+
+**Auto Path My Forced Movement** (Forced Movement, off by default, everyone sets their own) starts the pushes and pulls from your own abilities on Auto, so they find their own path when applied, and the row says **Auto**. Slides still ask you where to go. For the Director, "your own" means every creature no online player owns.
 
 With several targets the boxes get crowded, so **Quick Forced Movement Button** adds a condensed forced movement button to the collapsed target header, next to the damage button. The damage button shortens to an icon and a number to make room, letting you resolve a multi-target push without expanding anything.
 
@@ -84,6 +96,8 @@ Target Damage is required, so these are not filed away under compatibility. They
 | Setting | Menu | What It Does |
 |---|---|---|
 | Quick Forced Movement Button | Forced Movement | Condensed forced movement button in the collapsed target header |
+| Auto Path My Forced Movement | Forced Movement | Your own pushes and pulls start on Auto |
+| Apply My Abilities Automatically | Ability Automation, Applying Damage | Runs Apply All on your own abilities as soon as the result is in |
 | Auto-Assign Stamina Priority | Ability Automation, Group Actions | How overflow minions choose which enemies to pile onto |
 | Squad Targeting Icon | Ability Automation, Group Actions | Icon shown on each minion during squad target selection |
 

@@ -22,7 +22,7 @@ These sit directly in the module settings list rather than in a submenu.
 | Keep Enhanced Abilities Current | Off | On every load, and for every actor created, adds the enhanced entries an actor is missing and brings older copies up to date. Answering the prompt sets this. |
 | Overwrite On Import | Ask the first time | What to do when you import something the compendiums carry an enhanced version of. Asking lists what would be overwritten, with a link to each, before anything is written. |
 | Teleport Tool | On | Teleporting a controlled token across the map: the toolbar button, and a Teleport button on any ability that teleports. |
-| Check Online for Module News | On | Ask the Combat Tools page for its list of recommended modules each time the world opens, so new ones and new versions can be mentioned without waiting for an update here. Switch it off to use the list this copy came with and never reach out. |
+| Check Online for Module News | On | Fetch the latest list of recommended modules from the Combat Tools page when the world opens. Off, only the list that came with this version is used. |
 | Debug Mode | Off | Print detailed messages to the browser console, for chasing down a problem with the module. |
 
 ---
@@ -37,6 +37,7 @@ These sit directly in the module settings list rather than in a submenu.
 | Friendly Fire Confirmation | On | Ask in chat when a forced move would send an ally into something and hurt them. |
 | Restrict Modify Button to Director | Off | Only the Director sees the pencil for changing a forced move after the fact. Turn it off to let players use it too. |
 | Quick Forced Movement Button | On | With more than one target, add a small forced movement button to the collapsed target header, beside the damage button. The damage button shrinks to an icon and a number to make room. |
+| Auto Path My Forced Movement | Off | Forced movement from your own abilities starts with Auto, so the push or pull finds its own path when you apply it. For the Director, that is every creature no online player owns. Everyone sets their own. |
 
 ---
 
@@ -44,41 +45,37 @@ These sit directly in the module settings list rather than in a submenu.
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Conditions | On | Handle frightened, taunted, bleeding, grabs and area damage for you. Turn this off and none of the settings below do anything. **Reload.** |
+| Conditions | On | Handle frightened, taunted, bleeding, grabs and area damage for you, and ask who caused a frightened, taunted or grabbed creature. Turn this off and none of the settings below do anything. **Reload.** |
+| Status Icons | (button) | Every status and its icon in one place. Click one to pick a new image. |
 | Effect Buttons Follow Your Target | On | Effect buttons in chat apply to the creature you have targeted rather than the one you have selected, and players can use them on creatures they do not own while the Director is online. |
 | Damage Buttons Follow Your Target | On | Damage buttons in chat apply to the creatures you have targeted rather than the ones you have selected, and players can use them on creatures they do not own while the Director is online. |
-| Replace Apply Links in Ability Text | On | Turn the apply links written into an ability’s description into plain text, and offer this module’s own buttons instead. |
+| Replace Apply Enrichers in Ability Text | On | Turn the apply [enrichers](https://github.com/MetaMorphic-Digital/draw-steel/wiki/Enrichers) written into an ability’s description into plain text, and offer this module’s own buttons instead. |
 
 ### Frightened
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Frightened | On | A frightened creature takes a bane against whatever frightens it, gives that creature an edge in return, and cannot willingly move closer to it. |
-| Frightened Effect Icon | icons/svg/terror.svg | The image used for frightened. |
+| Frightened | On | A frightened creature cannot willingly move closer to whatever frightens it. The system handles its bane and edge. |
 | Allow Illegal Movement | Off | Let a creature move anyway when a condition should stop it, warning you instead of blocking the move. |
 
 ### Taunted
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Taunted | On | A taunted creature takes a double bane on any ability that does not target whoever taunted it, as long as it can still see them. |
-| Taunted Effect Icon | systems/draw-steel/assets/icons/flag-banner-fold-fill.svg | The image used for taunted. |
+| Taunted | On | Adds an Apply Taunted button to Target Damage messages. The system handles the double bane. |
 
 ### Bleeding
 
 | Setting | Default | What It Does |
 |---|---|---|
 | Bleeding | On | A bleeding creature takes damage whenever it uses a main action or a triggered action, or makes a Might or Agility roll. |
-| Bleeding Effect Icon | icons/svg/blood.svg | The image used for bleeding. |
 | Bleeding Automation Mode | Auto-Apply (with undo) | Whether that damage is applied for you, with an undo, or just rolled for you to apply yourself. |
 
 ### Grab
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Grab | On | A grabbed creature takes a bane on abilities that do not target whoever holds it, and is dragged along when they move. Grabs can be ended from the Grab panel. |
-| Grabbed Effect Icon | icons/skills/melee/unarmed-punch-fist-yellow-red.webp | The image used for the creature being held. |
-| Grabber Effect Icon | icons/magic/control/debuff-chains-shackle-movement-red.webp | The image used for the one holding them. |
+| Grab | On | A grabbed creature is dragged along when its grabber moves, and the grab ends on forced movement, teleports and escapes. The system handles the bane. End grabs from the Grab panel. |
 | Director Bypasses Size Check | On | The Director can grab or knock back a creature of any size, ignoring the size limit. |
 | Restrict Automatic Grab Buttons to Director | Off | Only the Director sees the buttons that apply or end a grab outright, with nobody rolling for it. |
 
@@ -236,8 +233,8 @@ Death Tracker is now a module of its own. Its settings are on its own [Settings 
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Configure Ability Templates | On | Adds a Configure Template button to any ability with an area, where its colour, visibility, highlighting and region behaviours are set once and reused every time that ability places its area. Players can set up their own abilities without the Director. |
-| Clear Placed Areas | On | Clear an ability’s area off the map once it has stopped mattering. An area goes at the end of the turn, or after the time set below, whichever comes first. Abilities marked Ongoing keep theirs until the moment chosen for them. |
+| Configure Ability Templates | On | Adds a Configure Template button to abilities with an area, to set its colour, visibility and region behaviours once for every use. Players can set up their own. |
+| Clear Placed Areas | On | Clear an ability's area off the map at the end of the turn, or after the time below if that comes first. Ongoing abilities keep theirs until their chosen moment, auras until the encounter ends. |
 | Seconds Before Clearing | 5 | How long a placed area stays before it is cleared, when the ability is not marked Ongoing. The end of the turn still clears it sooner. |
 
 ### Ability Range
@@ -247,6 +244,18 @@ Death Tracker is now a module of its own. Its settings are on its own [Settings 
 | Enforce Ability Range | On | Only let an ability, a grab or forced movement reach as far as its distance allows. With this off, a target out of range can still be chosen. |
 | Director Bypasses Range Enforcement | Off | The Director is never held to an ability’s distance, when targeting, grabbing or forcing movement. |
 
+### Applying Damage
+
+| Setting | Default | What It Does |
+|---|---|---|
+| Apply My Abilities Automatically | Off | When you use one of your own abilities on targets, apply everything as soon as the result is in, one effect at a time. Grabs, teleports and pushes without Auto stay manual. For the Director, that is every creature no online player owns. Everyone sets their own. |
+
+### Roll Window
+
+| Setting | Default | What It Does |
+|---|---|---|
+| Roll Windows Stay Out of the Way | On | A roll window that opens over the creatures taking their turn (their whole group, when a group acts together) or the ability's targets moves to the clear spot nearest the middle of the screen, also keeping off the sidebar, chat and other windows where it can. It only moves once, when it opens. Everyone sets their own. |
+
 ### Visible Modifiers
 
 | Setting | Default | What It Does |
@@ -255,6 +264,7 @@ Death Tracker is now a module of its own. Its settings are on its own [Settings 
 | Power Roll Modifiers in Chat | On | Lists each target’s banes and edges by name under the roll result in chat. Rolls made in the Alternative Ability Roll UI keep their names and sources, and a later edit to a roll is listed too and can be taken off again. |
 | Modifier Roll Editor | On | Replaces the edit roll window on an ability in chat with a compact editor in the Alternative Ability Roll UI style. What you add there is listed under the roll and can be taken off again. |
 | Modifier Damage Editor | On | Replaces the edit damage window on an ability in chat with an editor in the Alternative Ability Roll UI style, covering spent Surges, a change of damage type, and named changes listed under the damage button. |
+| Compact Modifier Pills | Off | Modifier pills in chat messages shrink to their amount and show their full detail on hover. Everyone sets their own. |
 | Cog Opens Add Modifier Directly | On | The cog on a damage or power roll row goes straight to adding one modifier, instead of opening the editor first. Hold Shift while clicking it for the full editor. |
 | Damage Multiplier Override | On | Half and Double damage always apply last, after bonuses, penalties and Surges, whatever order they were added in. |
 | No Multiplier Stacking | Off | A second Half, or a second Double, has no effect and shows dimmed. |
@@ -263,7 +273,7 @@ Death Tracker is now a module of its own. Its settings are on its own [Settings 
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Replace Apply Links in Ability Text | On | Turn the apply links written into an ability’s description into plain text, and offer this module’s own buttons instead. |
+| Replace Apply Enrichers in Ability Text | On | Turn the apply [enrichers](https://github.com/MetaMorphic-Digital/draw-steel/wiki/Enrichers) written into an ability’s description into plain text, and offer this module’s own buttons instead. |
 
 ### Aid Attack
 
@@ -501,6 +511,7 @@ These appear only while **Debug Mode** is enabled, and are grouped here by the m
 
 - The Compatibility group only shows sections for modules you actually have active, so it looks different from world to world.
 - A few settings are per client rather than per world, meaning each player sets their own.
+- Players can open the Forced Movement, Ability Automation, Home Rules, Party Tools and Module Buttons menus. They only see the settings in them that are theirs to set; world settings stay with the Director.
 - Settings shown in code style have no display name yet.
 
 ## Related Pages

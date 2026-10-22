@@ -41,6 +41,8 @@ Modifiers are worked out per target, so a single roll against three enemies can 
 | High Ground | Edge on power rolls against the target | Elevation difference |
 | Judgement | Bane on power rolls imposed by the source | The Censor who judged |
 
+Grabbed, Frightened, Taunted and Target Frightened are added by the system itself, so DSCT only names them: they still show as their own modifier, and clicking one off removes the edge or bane the system added.
+
 Active Effects that write to `power.roll.edges` or `power.roll.banes` also appear, named after the effect, which is how [Aid Attack](Aid-Attack) and [Mark](Mark) show up.
 
 Some of these are situational rules that the system does not apply automatically. They are presented rather than forced, so you can switch one off before rolling if it should not apply.

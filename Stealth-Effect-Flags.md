@@ -87,6 +87,7 @@ An **ability** delivers its flag as a button on the message, and the flag lasts 
 | **Camouflage** (*Monsters* p. 39) | the animal can hide while observed | yes | hiding automatically at the end of a turn with no enemy line of effect |
 | **Corven** (*Heroes* p. 144) | your allies count as cover for hiding | no, switch it on in crow form | |
 | **Foresight** (*Monsters* p. 252) | strikes take no bane against a concealed target | yes | |
+| **Foresight** (*Heroes* p. 50, Time Raider) | your strikes take no bane against a concealed target | yes | knowing where concealed creatures within 20 are; the triggered bane is Draw Steel: Triggers |
 | **Lost in the Crowd** (*Monsters* p. 193) | hide while observed and without cover or concealment | yes | the book asks for an adjacent ally who is not hiding, which the module does not check |
 | **Masking Glamor** (*Monsters* p. 138) | any bane from this creature's cover or concealment is doubled | yes | |
 | **Raden** (*Heroes* p. 145) | allies count as cover, and occupied squares stop getting in your way | no, switch it on in rat form | |

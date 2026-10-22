@@ -9,7 +9,7 @@ They are split the way the system splits them, so an ability is in one and a fea
 
 ## What is in them
 
-Both are sorted into folders. Hero content goes by **class**, then by **level**, or **Core** for what you get without choosing anything. Monster content goes by the same groups the Draw Steel monsters compendium uses, so Soulsight sits under Demons and Foresight under Time Raider.
+Both are sorted into folders. Hero content goes by **class**, then by **level**, or **Core** for what you get without choosing anything, and ancestry traits sit under **Ancestries**. Monster content goes by the same groups the Draw Steel monsters compendium uses, so Soulsight sits under Demons and Foresight under Time Raider.
 
 At present they hold the Hide and Search maneuvers, the showcase abilities for the power roll effect types, every ability, feature and kit at the levels covered so far that bends the hiding rules, the Talent's Feedback Loop, which uses [`@triggerDamage`](Flat-Effects) to work its damage out from the damage that set it off, and the turn takers that Draw Steel: Triggers hands the turn through: Prescient Grace, Fulfill Your Destiny, Do Not Hesitate in the Wode and Wode Sickness. Those four carry the rows for what happens to whoever takes the turn (the heal, the cleanse, the edge, the bleeding and bane), and the turn itself moves only with that module installed.
 

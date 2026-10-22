@@ -82,6 +82,6 @@ Holding **Shift** when clicking the enricher teleports the currently targeted to
 
 The Draw Steel system uses `[[/apply]]` enrichers in ability descriptions to produce condition buttons. DSCT does not add these, but it can take them over.
 
-With **Replace Apply Links in Ability Text** enabled, the system buttons in ability chat messages are turned into plain text, and DSCT injects its own apply buttons in their place. Those buttons know which token they belong to, respect the DSCT condition automation, and gain an undo. Turn the setting off to leave the system enrichers alone.
+With **Replace Apply Enrichers in Ability Text** enabled, the system buttons in ability chat messages are turned into plain text, and DSCT injects its own apply buttons in their place. Those buttons know which token they belong to, respect the DSCT condition automation, and gain an undo. Turn the setting off to leave the system enrichers alone.
 
 The [Damage & Conditions panel](Damage-and-Conditions-Panel) also writes an `[[/apply]]` enricher into the message it posts to chat, so the condition can be applied by whoever it lands on.

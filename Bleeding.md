@@ -35,7 +35,7 @@ Bleeding is removed when:
 | Setting | What It Does |
 |---|---|
 | Enable Conditions System | Master toggle; disables Bleeding if off |
-| Bleeding Effect Icon | Icon used for the Bleeding active effect; change with the file picker |
+| Status Icons | Change the icon Bleeding uses |
 | Bleeding Mode | Auto (applies automatically) or Manual (requires a button click) |
 
 ## Notes

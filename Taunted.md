@@ -1,41 +1,41 @@
 # Taunted
 
-Enforces the Draw Steel Taunted condition: a taunted creature cannot willingly move away from the taunter while the taunter is within line of effect.
+Uses the system's own Taunted condition and makes sure it always knows who did the taunting.
 
 ## Applying Taunted
 
-1. Open the [Damage & Conditions Panel](Damage-and-Conditions-Panel).
-2. Set the **Source Token** to the taunting creature.
-3. Enable **Taunted** and select a duration.
-4. Click **Apply**.
+Every way of applying Taunted works: the token HUD, the actor sheet, an ability's effect button, an apply [enricher](https://github.com/MetaMorphic-Digital/draw-steel/wiki/Enrichers) in ability text, the Target Damage message, Censor's Judgement, and the [Damage & Conditions Panel](Damage-and-Conditions-Panel).
+
+Taunted always needs a source, the taunting creature:
+
+- When the source is already known, such as the creature whose ability applied it, it is filled in for you.
+- When exactly one token other than the taunted creature is selected, that token is the source.
+- Otherwise a picker asks you to click the source. Cancel it and nothing is applied.
+
+The effect is named after its source, for example **Taunted [Human Censor]**.
 
 > **Visual coming soon**
 
-## Movement Enforcement
+## Double Bane
 
-When a taunted token attempts to move:
-
-- DSCT checks whether the taunter is within line of effect using multi-point sampling (checking several points across both token footprints, not just center-to-center).
-- If line of effect is clear and the move would take the taunted creature further from the taunter, the move is blocked or flagged.
-- If a wall or obstacle blocks line of effect, the restriction is lifted and the move is allowed.
+The system gives a taunted creature a double bane on abilities that do not target the taunter, as long as it has line of effect to the taunter. In the roll dialog that appears by name and can be clicked off like any other modifier. See [Visible Modifiers](Visible-Modifiers).
 
 ## Removal
 
-Taunted is automatically removed when:
+Taunted ends when:
 
-- The duration expires (turn end, save, respite, or custom count).
-- The taunting creature is defeated.
-- The Director manually removes the effect.
+- Its duration runs out (end of turn, save ends, end of the encounter).
+- The taunter dies, when [Death Tracker](https://github.com/TheGenieOfTheCode/draw-steel-death-tracker/wiki) is active.
+- It is toggled off from the token HUD or deleted from the sheet.
 
 ## Settings
 
 | Setting | What It Does |
 |---|---|
-| Enable Conditions System | Master toggle; disables Taunted enforcement if off |
-| Taunted Effect Icon | Icon used for the Taunted active effect; change with the file picker |
-| Illegal Movement Mode | Block (hard stop) or Allow (soft warning message) |
+| Conditions | Master toggle for everything on this page |
+| Taunted | Adds an Apply Taunted button to Target Damage messages |
+| Status Icons | Change the icon Taunted uses |
 
 ## Notes
 
-- Taunted requires a source token. If the source is deleted or leaves the scene, the condition is removed.
-- Multiple Taunted conditions from different sources are each tracked independently.
+- Taunted effects made by an older version of Combat Tools are converted to the system's condition when the world loads, keeping their source and duration.

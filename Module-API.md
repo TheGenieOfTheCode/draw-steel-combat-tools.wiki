@@ -13,13 +13,26 @@ The full DSCT API is available at `game.modules.get('draw-steel-combat-tools').a
 
 ---
 
+## Conditions
+
+| Function | Description |
+|---|---|
+| `api.applyStatus(target, statusId, { source, end })` | Apply any status to a token or actor. `end` is a system end such as `'turn'`, `'save'` or `'encounter'`. For Frightened, Taunted and Grabbed, `source` is the token or actor causing it; leave it out and the source picker asks. Returns the effect, or null if the picker was cancelled |
+| `api.removeStatus(target, statusId)` | Remove a status from a token or actor |
+| `api.statusSources(actor, statusId)` | The actor UUIDs recorded as the source of a status |
+| `api.sourcedStatuses()` | The statuses that always need a source |
+
+Applying Grabbed with `applyStatus` makes a full grab, the same as the Grab panel. `api.applyFrightened` and `api.applyTaunted` still work for older macros, and call `applyStatus`.
+
+---
+
 ## Grab
 
 | Function | Description |
 |---|---|
-| `api.grab(options)` | Initiate a grab between two tokens |
+| `api.grab(grabber, target, { forceApply, ignoreSizeCheck, tier, maxGrabs })` | Grab with two tokens: roll the Grab ability, or apply it outright with `forceApply` |
 | `api.grabPanel()` | Open the Grab panel |
-| `api.endGrab(grabId, options)` | End an active grab |
+| `api.endGrab(grabbedTokenId, { silent, customMsg })` | End the grab on a grabbed token |
 
 ---
 
@@ -93,8 +106,6 @@ The full DSCT API is available at `game.modules.get('draw-steel-combat-tools').a
 | `api.fall(token, targetElev, options)` | Drop a token to an elevation, applying fall damage |
 | `api.parsePowerRollState(message)` | Parse power roll state from a chat message |
 | `api.applyRollMod(options)` | Apply a roll modifier |
-| `api.applyFrightened(options)` | Apply the Frightened condition |
-| `api.applyTaunted(options)` | Apply the Taunted condition |
 | `api.cleanupPixi()` | Clear all stale DSCT PIXI overlays |
 | `api.isFMActive()` | Returns true if an FM execution is in progress |
 
