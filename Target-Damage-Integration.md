@@ -31,13 +31,15 @@ Each target box gets whichever of these apply to that target:
 
 Rows report what they did. A grab button that has fired reads **Applied: Grabbed**, and applied effect rows name the effect they landed.
 
+Condition rows with a potency show whether this target is **Affected** or **Resisted**, in place of the characteristic Target Damage puts at the end of the button. See [Potency Checks](Potency-Checks). Every condition row also gets a cog for changing its potency, duration, saving throw or recurring damage on this target. See [Effect Modifiers](Effect-Modifiers).
+
 ## Apply All and Undo All
 
 When a message has more than one target, DSCT adds an **Apply All** row above the target list, with an undo button beside it.
 
 Apply All applies every effect, not just damage, in the order the ability lists them: the damage on every target first, then the next effect on every target, and so on. Each row lands before the next one starts, rather than firing everything at once. That ordering matters: it keeps death tracking, squad stamina, and minion assignment from tripping over each other when one strike kills several things, and a push waits for the damage before it moves anyone. Applying or undoing the whole message says so in one notification rather than one per target.
 
-Some rows need a decision from you, so Apply All leaves them alone: grabs, teleports, Purifying Fire, forced movement that is not set to Auto, and any effect with a potency, since potencies aren't tested for you yet. Press those yourself.
+Some rows need a decision from you, so Apply All leaves them alone: grabs, teleports, Purifying Fire, forced movement that is not set to Auto, and any effect with a potency. Press those yourself. With **Potency Checks** set to **Show and auto-apply**, effects with a potency are applied when the target is affected and skipped when it resisted. See [Potency Checks](Potency-Checks).
 
 A player gets Undo All only when they could undo every damaged row on the message one by one, and they either own the ability or applied all of that damage themselves.
 
@@ -98,6 +100,8 @@ Target Damage is required, so these are not filed away under compatibility. They
 | Quick Forced Movement Button | Forced Movement | Condensed forced movement button in the collapsed target header |
 | Auto Path My Forced Movement | Forced Movement | Your own pushes and pulls start on Auto |
 | Apply My Abilities Automatically | Ability Automation, Applying Damage | Runs Apply All on your own abilities as soon as the result is in |
+| Potency Checks | Ability Automation, Applying Damage | Marks condition rows Affected or Resisted, and can apply only what lands |
+| Shorter Apply Buttons | Ability Automation, Applying Damage | Row buttons drop the word Apply; on by default, everyone sets their own |
 | Auto-Assign Stamina Priority | Ability Automation, Group Actions | How overflow minions choose which enemies to pile onto |
 | Squad Targeting Icon | Ability Automation, Group Actions | Icon shown on each minion during squad target selection |
 
@@ -112,6 +116,8 @@ Related settings live in their own menus: **Group Actions**, **Power Roll Modifi
 ## Related Pages
 
 - [Visible Modifiers](Visible-Modifiers)
+- [Potency Checks](Potency-Checks)
+- [Effect Modifiers](Effect-Modifiers)
 - [Flat Effects](Flat-Effects)
 - [Forced Movement Overview](Overview)
 - [Grab System](Grab-System)

@@ -70,6 +70,7 @@ These sit directly in the module settings list rather than in a submenu.
 |---|---|---|
 | Bleeding | On | A bleeding creature takes damage whenever it uses a main action or a triggered action, or makes a Might or Agility roll. |
 | Bleeding Automation Mode | Auto-Apply (with undo) | Whether that damage is applied for you, with an undo, or just rolled for you to apply yourself. |
+| Recurring Damage | Auto-Apply (with undo) | Effects with recurring damage deal it at the start of the affected creature's turn: applied for you with an undo, posted for you to apply, or left alone. |
 
 ### Grab
 
@@ -249,6 +250,8 @@ Death Tracker is now a module of its own. Its settings are on its own [Settings 
 | Setting | Default | What It Does |
 |---|---|---|
 | Apply My Abilities Automatically | Off | When you use one of your own abilities on targets, apply everything as soon as the result is in, one effect at a time. Grabs, teleports and pushes without Auto stay manual. For the Director, that is every creature no online player owns. Everyone sets their own. |
+| Potency Checks | Show | Checks each condition with a potency against the target and marks it Affected or Resisted. With auto-apply, conditions the target is affected by are applied too and resisted ones are skipped. |
+| Shorter Apply Buttons | On | Buttons on Target Damage rows drop the word Apply, so Apply 5 Fire Damage reads 5 Fire Damage. Applied rows keep their wording. Everyone sets their own. |
 
 ### Roll Window
 

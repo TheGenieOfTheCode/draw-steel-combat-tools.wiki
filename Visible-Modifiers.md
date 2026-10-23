@@ -47,6 +47,14 @@ Active Effects that write to `power.roll.edges` or `power.roll.banes` also appea
 
 Some of these are situational rules that the system does not apply automatically. They are presented rather than forced, so you can switch one off before rolling if it should not apply.
 
+### Extra Dice
+
+The **+** button in the roll dialog also offers **+ Dice (Drop Lowest)** and **+ Dice (Drop Highest)**, for anything that has you roll three dice and keep two. With one of them on, the roll becomes 3d10 keeping the highest or lowest two, and a drop lowest and a drop highest cancel each other out.
+
+An Active Effect can give it to you with the change key `flags.draw-steel-combat-tools.extraDice`, mode Add: a positive value adds that many dice dropping the lowest, a negative one dropping the highest. Ability Modifier effects that set `power.roll.dice.number` and `power.roll.dice.mode`, the keys Draw Steel 1.2 uses, are read the same way. Either shows up as a modifier named after the effect, as the enhanced [Blessing of Fate and Destiny](Enhanced-Abilities) does.
+
+In chat every die is shown in the order it was rolled, with the dropped ones faded. Switching a dice modifier off removes the last die rolled and works the result out again.
+
 ## In Chat
 
 With [Draw Steel: Target Damage](Target-Damage-Integration) active, the modifiers travel with the roll into the chat message and appear under each target's result.
@@ -54,6 +62,12 @@ With [Draw Steel: Target Damage](Target-Damage-Integration) active, the modifier
 Click a modifier to switch it off. The tier is recalculated immediately and retroactively, so a bane you should not have taken can be removed after the fact without rerolling. Click it again to switch it back on. Modifiers that were already disabled in the roll dialog stay visible in chat as crossed out, so nothing silently disappears.
 
 Damage modifiers get the same treatment under each damage button, colored by what they do, with a live total. Surges show as the amount they add.
+
+### Base Roll
+
+A **Base Roll** modifier replaces the dice of a rolled result, for anything that has a creature use another roll in place of the one they made. It reads as **Base Roll 4 + 7**, the dice and the total in the message change to match, and every other modifier still applies on top of it, so edges, banes, bonuses and tier changes still count. Switch it off to go back to the dice that were rolled.
+
+Draw Steel: Triggers adds one when a triggered action supplies a replacement roll. Other modules can add one too, see below.
 
 ### Which Modifiers Travel
 
@@ -115,7 +129,10 @@ Other modules can contribute their own modifiers.
 | Function | Description |
 |---|---|
 | `api.rollDialog.addPill(app, options)` | Add a modifier to the current roll dialog |
+| `api.rollDialog.addResultPill(messageId, targetKey, pill)` | Add a modifier under one target's result on a message already in chat |
 | `api.damagePills.registerProvider(fn)` | Register a function that returns extra damage modifiers for a message |
+
+`addResultPill` takes Target Damage's key for the target, which is the token's UUID with every `.` turned into `__`. The pill is `{ kind, amount, reason, src }`, where `kind` is one of `edge`, `bane`, `bonus`, `tier`, `autoTier`, `tierFloor`, `tierCeiling`, or `base` for a Base Roll, whose `amount` is the new dice total and whose optional `dice` lists each die. The [Effect Modifiers](Effect-Modifiers) kinds such as `potency` work too, with an optional `effectId` to aim at one effect.
 
 A provider is called with the chat message and returns a list of `{ opId, pill }` entries. Using `'*'` as the `opId` fans that modifier across every damage row in the message, which is the right shape for something that applies to the whole ability rather than to one target.
 
@@ -141,6 +158,8 @@ See [Module API](Module-API) for the full surface.
 ## Related Pages
 
 - [Target Damage Integration](Target-Damage-Integration)
+- [Effect Modifiers](Effect-Modifiers)
+- [Potency Checks](Potency-Checks)
 - [Flat Effects](Flat-Effects)
 - [Aid Attack](Aid-Attack)
 - [Mark](Mark)

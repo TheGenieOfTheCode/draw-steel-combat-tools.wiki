@@ -29,6 +29,8 @@ The Damage, Forced Movement,  Applied Effect, and Gain Resource effects are the 
 | Cleanse | Removes effects that match certain parameters |
 | Teleport | Teleports, swaps places, or teleports adjacent (see [Teleport](Teleport)) |
 
+An Applied Effect's **Override End** sets how long the effect lasts on each target, and its chat button shows the effect's name. With a potency, its row gets the same Affected or Resisted stamp as the ability's own conditions, see [Potency Checks](Potency-Checks).
+
 Every type has two optional text fields. **Preview Text** replaces the automatic description in the summary line above the target rows, and **Button Label** replaces the automatic label on the chat button itself. Leave them blank to let the effect describe itself.
 
 ## Heal
@@ -56,7 +58,7 @@ floor(@triggerDamage / 2)
 
 Where the number comes from depends on how the ability is used.
 
-Used from [Draw Steel: Triggers](Compatibility), the module already knows what the damage was, so it supplies the figure and targets the creature that set the trigger off. Nothing is asked and nothing is typed.
+Used from [Draw Steel: Triggers](https://github.com/TheGenieOfTheCode/draw-steel-triggers/wiki), the module already knows what the damage was, so it supplies the figure and targets the creature that set the trigger off. Nothing is asked and nothing is typed.
 
 Used by hand, a dialog asks for the damage before the ability posts, in the same way the system asks for a scaling value. The answer is stored on the chat message, so it survives a reload and everyone at the table sees the same number.
 

@@ -128,6 +128,9 @@ The handle returned by `begin` carries `setStatus`, `flashWarning`, `setTokens`,
 | Function | Description |
 |---|---|
 | `api.rollDialog.addPill(app, options)` | Add a modifier to an open roll dialog |
+| `api.rollDialog.addResultPill(messageId, targetKey, pill)` | Add a modifier under one target's result on a message already in chat, including a Base Roll or a potency change |
+| `api.rollDialog.potencyVerdict({ actor, characteristic, value, shift, force, resistWith })` | Run the potency check for one target, returning the potency, the target's score and whether it is affected |
+| `api.rollDialog.potencyEffectsOf(messageId, targetKey)` | List the effects with a potency that a message applies to one target, as `{ effectId, label }` |
 | `api.damagePills.registerProvider(fn)` | Register a provider of extra damage modifiers |
 | `api.damagePills.open(config)` | Open the damage modifier editor directly |
 | `api.damagePills.fold(base, pills)` | Compute the final amount from a base and a modifier list |
@@ -135,7 +138,7 @@ The handle returned by `begin` carries `setStatus`, `flashWarning`, `setTokens`,
 | `api.damagePills.pillType(pills)` | Read the damage type a modifier list overrides to |
 | `api.damagePills.typeLabel(type)` | Localized label for a damage type |
 
-A provider is called with the chat message and returns `{ opId, pill }` entries. An `opId` of `'*'` fans one modifier across every damage row in the message. See [Visible Modifiers](Visible-Modifiers).
+A provider is called with the chat message and returns `{ opId, pill }` entries. An `opId` of `'*'` fans one modifier across every damage row in the message. See [Visible Modifiers](Visible-Modifiers), [Potency Checks](Potency-Checks) and [Effect Modifiers](Effect-Modifiers).
 
 ---
 

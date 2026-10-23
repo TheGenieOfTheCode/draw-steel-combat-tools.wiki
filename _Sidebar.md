@@ -38,6 +38,7 @@
 - [Frightened](Frightened)
 - [Taunted](Taunted)
 - [Bleeding](Bleeding)
+- [Recurring Damage](Recurring-Damage)
 
 ---
 
@@ -82,6 +83,8 @@
 - [Enhanced Abilities](Enhanced-Abilities)
 - [Choose](Choose)
 - [Visible Modifiers](Visible-Modifiers)
+- [Potency Checks](Potency-Checks)
+- [Effect Modifiers](Effect-Modifiers)
 - [Target Pickers](Target-Pickers)
 - [Judgement](Judgement)
 - [Mark](Mark)

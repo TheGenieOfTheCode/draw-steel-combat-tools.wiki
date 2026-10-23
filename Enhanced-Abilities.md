@@ -13,6 +13,8 @@ Both are sorted into folders. Hero content goes by **class**, then by **level**,
 
 At present they hold the Hide and Search maneuvers, the showcase abilities for the power roll effect types, every ability, feature and kit at the levels covered so far that bends the hiding rules, the Talent's Feedback Loop, which uses [`@triggerDamage`](Flat-Effects) to work its damage out from the damage that set it off, and the turn takers that Draw Steel: Triggers hands the turn through: Prescient Grace, Fulfill Your Destiny, Do Not Hesitate in the Wode and Wode Sickness. Those four carry the rows for what happens to whoever takes the turn (the heal, the cleanse, the edge, the bleeding and bane), and the turn itself moves only with that module installed.
 
+**Blessing of Fate and Destiny** asks which blessing you give, then puts a row on each target that applies it until the end of the encounter: three dice on their tests and on their abilities, keeping the highest two or the lowest two. The book lets a blessed creature choose which two dice to use, which the module reads as the highest two, and it cannot see you fall dying, so end the effect yourself if that happens first.
+
 ## How they reach your actors
 
 **Basic** entries, such as Hide and Search, are handed to **every actor**. The first time a world loads you are asked whether you want them, and you are asked again on updates. The prompt **remembers your answer**: a remembered yes keeps every actor current on each load, a remembered no adds nothing. The setting behind it is **Keep Enhanced Abilities Current**, so you can change your mind later without hunting for the prompt.
@@ -59,6 +61,23 @@ A locked copy is never touched, on load or on import. An unlocked copy has its n
 Every enhanced entry carries a **Director only note** linking to the wiki page that covers it. Where the book asks for something the module cannot see, the entry does the part it can and the wiki says what is left to you.
 
 [Stealth Effect Flags](Stealth-Effect-Flags) lists every stealth entry that way, entry by entry.
+
+## Enhanced entries from other modules
+
+Other modules can ship enhanced versions of their own content. When a module marks one of its compendiums as enhanced, Combat Tools treats it exactly like its own two: basic entries are handed out, imports are swapped, copies are kept current, sheets get the badge, and the clean up macro knows about them.
+
+For module developers, the mark goes on the compendium's entry in your `module.json`:
+
+```json
+"packs": [{
+  "name": "my-enhanced-abilities",
+  "label": "My Enhanced Abilities",
+  "type": "Item",
+  "flags": { "draw-steel-combat-tools": { "enhanced": true } }
+}]
+```
+
+The entries follow the same rules as ours: the same identifier and type as the item they replace, and the Combat Tools effects that do the automation.
 
 ## Cleaning up
 
