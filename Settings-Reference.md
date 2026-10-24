@@ -68,8 +68,8 @@ These sit directly in the module settings list rather than in a submenu.
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Bleeding | On | A bleeding creature takes damage whenever it uses a main action or a triggered action, or makes a Might or Agility roll. |
-| Bleeding Automation Mode | Auto-Apply (with undo) | Whether that damage is applied for you, with an undo, or just rolled for you to apply yourself. |
+| Bleeding | On | A bleeding creature loses 1d6 + their level Stamina whenever they use a main action, use a triggered action, or make a test or ability roll using Might or Agility. Once per action. |
+| Bleeding Automation Mode | Auto-Apply (with undo) | Whether that Stamina loss is applied for you, with an undo, or just rolled for you to apply yourself. |
 | Recurring Damage | Auto-Apply (with undo) | Effects with recurring damage deal it at the start of the affected creature's turn: applied for you with an undo, posted for you to apply, or left alone. |
 
 ### Grab
