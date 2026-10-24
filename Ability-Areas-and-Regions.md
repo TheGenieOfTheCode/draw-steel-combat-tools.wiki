@@ -23,6 +23,8 @@ By default a placed area is cleared **five seconds after it lands, or at the end
 
 The delay is yours to set, and turning the cleanup off restores the old behaviour exactly.
 
+An area placed with the [Area Picker](Target-Pickers#area-picker) waits for the ability's chat message to post before that clock starts, so it doesn't vanish while you roll.
+
 ### Areas that should stay
 
 Some areas are meant to persist. Those abilities get an **Ongoing** toggle on their details tab, with a dropdown for when the area ends:

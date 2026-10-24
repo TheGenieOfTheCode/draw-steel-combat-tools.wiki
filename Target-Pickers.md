@@ -24,6 +24,9 @@ Because the normal interface is hidden, warnings during a pick appear in the bar
 | Escape | Cancel |
 | Right click | Cancel, if Cancel Pickers on Right Click is enabled |
 | Eye button | Bring the rest of the interface back, on pickers that offer it |
+| ? badge | Hover it to see every control that picker has, plus the map controls you still have during a pick |
+
+Right-drag still moves the view in most pickers, and so do the arrow keys. Scroll zooms.
 
 When the picker has enough to work with, the bar takes on a green glow and the Confirm button pulses.
 
@@ -107,12 +110,56 @@ For a normal ability, that means the number of valid targets is at or below what
 
 Turn the setting off if you would rather confirm every pick by hand.
 
+Bursts are skipped too while it is on: everyone the burst reaches is targeted, and the burst area is still placed on the map. See [Area Picker](#area-picker) below.
+
+## Area Picker
+
+Abilities that hit each creature in a burst, cube or line open the area picker instead of the target picker. You place the area, see who it catches, then confirm.
+
+It is on by default. Turn off **Area Picker** to go back to placing areas yourself after the roll, with bursts targeting everyone they reach.
+
+- **Bursts** open already in place around you.
+- **Cubes and lines** follow your cursor. Click to place the area. Click the empty map or press **Move Area** to pick it up and place it again.
+
+While you are placing it, the scene is dark outside the ability's distance, with the area's own squares lit. The area only needs one of its squares within distance, so it can hang over the edge. Placing it out of reach is refused with a warning in the bar. Once it is placed, everything outside the area goes dark.
+
+Everyone the area would hit is marked as you move it, and the bar keeps count. Only what the ability targets counts: enemies for an enemy ability, allies for an ally ability, any creature for a creature ability. Nothing is actually targeted until you confirm, and clicking a creature during the pick never selects it.
+
+The area picker opens even if you already had something targeted, and clears those targets while you pick. Cancelling puts them back.
+
+### Suggest
+
+**Suggest**, or a double-click anywhere on the map, places the area where it covers the most of what the ability targets. If two spots tie, it picks the one with more of the area within distance, then the one closest to you. Suggestions always sit on the grid.
+
+### Cubes and lines
+
+Cubes always land on whole squares and never turn.
+
+Lines snap to the grid when they run along a row or column. Shift + scroll (or Ctrl + scroll) turns a line while you place it, as it does for any area in Foundry. The **Turn** button in the bar sets how far each turn goes, 5, 15, 30, 45 or 90 degrees. Click it for a bigger step and right-click it for a smaller one. Each pick starts at your **Line Turn Step** setting, 5 degrees unless you change it.
+
+A line at any other angle is built from single squares along its path, one per square of length, starting from the middle of a square's edge. Foundry's own diagonal line covers a staircase two squares wide, which catches more than the ability should. The area still measures like a line, with the length running corner to corner and the width on the edge it starts from.
+
+Right-drag still pans the view while you place an area, and middle-click does nothing. Panning when the cursor reaches the screen's edge is off while the picker is open, since the view already fits everything in reach.
+
+### Leaving creatures out
+
+The Director can click a creature inside a placed area to leave it out. It gets an orange mark and is not targeted. Click it again to put it back. Players can do the same when **Players Can Exclude Area Targets** is on.
+
+### Confirming
+
+**Confirm** or Enter targets everyone still in the area and opens the roll window. **Cancel** or Escape removes the area.
+
+The area stays on the map until the ability's chat message is posted, and only then starts its usual [lifetime](Ability-Areas-and-Regions#areas-clear-themselves). If you close the roll window without rolling, the area is removed.
+
+Walls and auras are still placed by hand, and triggered actions keep their usual targeting.
+
 ## Where Else Pickers Appear
 
 The same chrome is used throughout the module:
 
 | Picker | Used for |
 |---|---|
+| Area | Placing a burst, cube or line and seeing who it catches, described [above](#area-picker) |
 | Pick a Token | Choosing a source token in the [Damage & Conditions](Damage-and-Conditions-Panel) and [Teleport](Teleport) panels |
 | Pick Targets | Choosing any number of tokens, used by panels and squad flows |
 | Teleport | Choosing a destination square, with the hover square filling in the teleport's color |
@@ -122,15 +169,18 @@ The same chrome is used throughout the module:
 | Squad assignment | Assigning minions to targets for a group action |
 | Wall builder | Choosing a square, with the panel kept visible |
 
-Template and area placement deliberately use Foundry's own tools rather than this system. [Death Tracker](https://github.com/TheGenieOfTheCode/draw-steel-death-tracker/wiki) brings its own pickers, for choosing who dies and who comes back, in the same style.
+Walls and auras are still placed with Foundry's own tools. [Death Tracker](https://github.com/TheGenieOfTheCode/draw-steel-death-tracker/wiki) brings its own pickers, for choosing who dies and who comes back, in the same style.
 
 ## Settings
 
 | Setting | What It Does |
 |---|---|
 | Ability Targeting | Shows the target picker before the roll dialog. Turn it off to set targets manually |
-| Always Re-Pick Targets | Clears an existing selection when an ability resolves, so the picker always opens |
+| Always Re-Pick Targets | Clears an existing selection when an ability resolves, so the picker always opens. Update Targets on a chat message opens it too |
 | Auto-Confirm Target Selection | Confirms once enough targets are chosen, and skips the picker when there is no real choice |
+| Area Picker | Places burst, cube and line areas on the map before the roll window |
+| Line Turn Step | How far each scroll turns a line when the Area Picker opens. Everyone sets their own |
+| Players Can Exclude Area Targets | Lets players leave creatures out of an area they place. The Director always can |
 | Enforce Ability Range | Stops the roll dialog opening when a target is out of range |
 | Director Bypasses Range Enforcement | Exempts the Director from that check |
 | Cancel Pickers on Right Click | Right-clicking the canvas cancels any active picker |
@@ -144,7 +194,7 @@ The overlay is exposed so other modules can use the same chrome:
 | `api.pickerOverlay.begin(options)` | Start the overlay, returning a handle with `setStatus`, `flashWarning`, `setTokens`, `setHoleRects`, `setReady`, and `end` |
 | `api.pickerOverlay.end(focus)` | End the overlay, optionally panning to a world point instead of back to where you started |
 
-Useful options include `title`, `status`, `tokens`, and `holeRects`. Set `dim` to false for the bar without the darkened scene, `hideUi` to false to leave the interface in place, `uiToggle` to offer the eye button, and pass `onConfirm` and `onCancel` for the bar buttons. Give any element of your own the `dsct-picker-exempt` class to keep it visible while the rest of the interface is hidden.
+Useful options include `title`, `status`, `tokens`, and `holeRects`. Set `dim` to false for the bar without the darkened scene, `hideUi` to false to leave the interface in place, `uiToggle` to offer the eye button, pass `onConfirm` and `onCancel` for the bar buttons, and `controls` for the rows in the ? badge. Give any element of your own the `dsct-picker-exempt` class to keep it visible while the rest of the interface is hidden.
 
 The overlay is a singleton, so only one picker can be running at a time. It comes from [CTLib](https://github.com/TheGenieOfTheCode/draw-steel-ctlib/wiki/Pickers), which documents it in full and offers it to modules that do not depend on Combat Tools.
 

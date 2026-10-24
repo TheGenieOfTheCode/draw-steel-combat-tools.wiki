@@ -219,8 +219,11 @@ Death Tracker is now a module of its own. Its settings are on its own [Settings 
 | Setting | Default | What It Does |
 |---|---|---|
 | Ability Targeting | On | Ask you to pick an ability’s targets on the map before the roll window opens. Turn it off if you would rather target by hand first. |
-| Always Re-Pick Targets | Off | Clear whatever you had targeted before an ability resolves, so you are always asked to pick again. |
+| Always Re-Pick Targets | Off | Clear whatever you had targeted before an ability resolves, so you are always asked to pick again. Update Targets on a chat message asks again too. |
 | Auto-Confirm Target Selection | Off | Confirm as soon as you have picked as many targets as the ability allows, with no need to press Enter. When there are no more valid targets than it allows, they are picked for you. |
+| Area Picker | On | Before the roll window, place an ability's burst, cube or line on the map and see who it catches. Turn it off to place areas yourself after the roll. |
+| Line Turn Step | 5° | How far each scroll turns a line when the Area Picker opens. The Turn button changes it for that pick. Everyone sets their own. |
+| Players Can Exclude Area Targets | Off | Players can click a creature in an area they place to leave it out, even if the area would hit it. The Director always can. |
 
 ### Group Actions
 

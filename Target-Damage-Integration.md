@@ -14,6 +14,14 @@ DSCT also steps back where DSTD is the better authority. Damage application, und
 
 Who may undo is therefore DSTD's **Apply Damage/Status Condition Permission**, not a DSCT setting. The one exception is undoing damage that killed something: reviving needs Director authority, so DSCT holds those rows back unless **Players Can Undo Deaths Their Owned Actors Caused** is on. Damage that killed nothing is never held back.
 
+## Update Targets
+
+DSTD's **Update Targets** button swaps the panel's targets for whatever you have targeted. If you have nothing targeted, DSCT opens the ability's picker first, the [target picker](Target-Pickers) or the [Area Picker](Target-Pickers#area-picker) for an area ability, and the panel takes what you pick. Cancelling the pick leaves the panel as it was.
+
+With **Always Re-Pick Targets** on, the picker opens every time, even if you had something targeted. The panels DSCT builds for flat effect messages work the same way.
+
+Abilities without a picker, such as ones that only target their user, keep DSTD's usual behaviour. An area placed this way clears itself on the usual [schedule](Ability-Areas-and-Regions#areas-clear-themselves).
+
 ## Per-Target Rows
 
 Each target box gets whichever of these apply to that target:
