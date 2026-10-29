@@ -18,11 +18,11 @@ When a moving token's path crosses another token's square, the moving token stop
 Certain tiles on the canvas are flagged as obstacles. Tokens colliding with obstacle tiles behave similarly to wall collisions.
 
 **Elevation overlap**
-At the wrong elevation, tokens that would otherwise be in each other's path do not collide. Collision only triggers when tokens are at overlapping elevations.
+At the wrong elevation, tokens that would otherwise be in each other's path do not collide. Collision only triggers when tokens are at overlapping elevations. A wall with a height, from Wall Height or CTLib, only stops a token moving within that height, so a creature can be pushed over a low wall or off the top of a cliff.
 
 ## Elevation Steps
 
-A token being force moved normally climbs a one square rise without noticing it. With **Collide on 1-Square Elevation Steps** enabled, moving into a square one elevation higher counts as a collision instead, so shoving someone into a low ledge hurts them. Steps down are unaffected.
+A token being force moved normally climbs a one square rise without noticing it. A rise of 2 or more squares is a collision: the side of raised ground from DS Terrain Designer, or of a CTLib **Terrain** solid block. With **Collide on 1-Square Elevation Steps** enabled, moving into a square one elevation higher counts as a collision instead, so shoving someone into a low ledge hurts them. Steps down are unaffected.
 
 That setting lives in the Draw Steel Terrain Designer section of the compatibility settings, since that is usually where terrain of this shape comes from.
 

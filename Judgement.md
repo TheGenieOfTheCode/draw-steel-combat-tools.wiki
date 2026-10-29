@@ -31,11 +31,13 @@ Apply the Judged condition via the [Damage & Conditions Panel](Damage-and-Condit
 
 ## Settings
 
+These sit in the **Class Features** window, under Censor. Open it from the Class Features button at the bottom of Ability Automation.
+
 | Setting | What It Does |
 |---|---|
-| Enable Judgement | Toggle all Judgement automation on/off |
+| Judgement | Toggle all Judgement automation on/off |
 | Judged Effect Icon | Icon used for the Judged active effect; change with the file picker |
-| Judgement Bane Lock Duration | Seconds the roll button is locked after the bane appears (0 to disable) |
+| Seconds to Hold the Roll | Seconds the roll buttons wait after the bane appears, so the Censor can impose it or decline. 0 lets the roll go at once |
 
 ## Notes
 

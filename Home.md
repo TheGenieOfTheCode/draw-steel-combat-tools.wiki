@@ -16,7 +16,7 @@ Draw Steel: Combat Tools (DSCT) is a Foundry VTT module that automates the fiddl
 
 1. Install the module and enable it in your world.
 2. Open **Settings > Module Settings > Draw Steel: Combat Tools** to configure which features are active.
-3. Optionally, click **Install Macros** at the bottom of any settings submenu to add convenience macros to your macro bar.
+3. Optionally, click **Install Macros** in the Module group of that same settings tab to add convenience macros to your macro bar.
 
 Most features are enabled by default. Features you do not use can be disabled individually to keep the UI clean.
 

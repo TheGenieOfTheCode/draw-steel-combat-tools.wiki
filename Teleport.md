@@ -55,25 +55,31 @@ If the token teleports again, the older message expires, so you cannot undo your
 
 ## The Teleport Enricher
 
-You can put a teleport button directly into an ability description or journal entry:
+You can put a teleport link directly into an ability description or journal entry:
 
 ```
 [[/teleport 5]]
-[[/teleport @p+3 swap]]
+[[/teleswap @P+3]]
 [[/teleport 3 adjacent]]{Blink Behind}
 ```
 
-The first number is the distance, which can also be a formula reading the actor's characteristics. Adding `swap` (or `teleswap`) or `adjacent` sets the mode, and those modes use your targeted token as the other end. See [Enrichers](Enrichers) for the full argument list.
+The first number is the distance, which can also be a formula reading the actor's characteristics. Adding `swap` or `adjacent`, or writing `[[/teleswap]]`, sets the mode. See [Enrichers](Enrichers#teleport) for every option.
+
+In a journal, clicking it teleports your selected token, and swap and adjacent use your targeted token as the other end.
+
+In a chat message with [Advanced Enrichers](Advanced-Enrichers) on, the enricher shows faces for the creatures that teleport: the user when the sentence before it says "you", otherwise the chat message's targets. Swap and adjacent use the user, or the `source=` creature, as the other end, so `[[/teleport 5 swap]]` after "the target" swaps the target with the user. Its cog changes the distance and the mode for each target, and clicking a face again undoes that teleport.
 
 ## The Flat Teleport Effect
 
-Abilities can carry teleportation as a [flat effect](Flat-Effects), which puts a teleport button on the ability's chat message with no power roll involved. It offers the same three modes, and its distance can read the actor's characteristics as well as `@spend`, so an ability that scales with resources spent teleports further when you spend more.
+Abilities can carry teleportation as a [flat effect](Flat-Effects#teleport), which puts a teleport enricher in the ability's text with no power roll involved. Its distance can read the actor's characteristics as well as `@spend`, so an ability that scales with what you spend beyond its cost teleports further when you spend more.
+
+On top of the three modes, it can move a creature the user picks into the target's space, and it can teleport the target instead of the user. **Partner Keywords** and **Partner Can Be** limit which creatures can be the other end of a swap or an adjacent teleport, for abilities that only work with minions or with creatures of a certain kind.
 
 ## Teleport Buttons on Abilities
 
 When an ability message mentions teleporting anywhere in its text, DSCT adds a **Teleport** button to that message which opens the panel. It is a shortcut rather than an automation: the ability does not fill in a distance, so this is most useful for abilities whose teleport you would otherwise have to set up by hand.
 
-For an ability that should teleport with a set distance and no setup, use the [flat effect](Flat-Effects) or an enricher in its description instead.
+An ability with a flat Teleport effect does not get this button, since its enricher already does the job. For an ability that should teleport with a set distance and no setup, use the [flat effect](Flat-Effects#teleport) or an enricher in its description.
 
 ## Burst Teleport
 
@@ -105,9 +111,12 @@ Teleport also follows the shared movement settings: **Fall Confirmation**, **Fal
 
 `api.teleport()` accepts `distance`, `sourceId`, `targetId`, `mode` (`normal`, `swap`, or `adjacent`), `animate`, `colorHex`, and `duration`. In swap and adjacent modes it uses `targetId`, or your single targeted token if you leave it out.
 
+Another module can take over teleports with `api.registerTeleportHandler`, see [Module API](Module-API#movement-handlers).
+
 ## Related Pages
 
 - [Flat Effects](Flat-Effects)
+- [Advanced Enrichers](Advanced-Enrichers)
 - [Target Pickers](Target-Pickers)
 - [Vertical Movement & Falls](Vertical-Movement-and-Falls)
 - [Grab System](Grab-System)

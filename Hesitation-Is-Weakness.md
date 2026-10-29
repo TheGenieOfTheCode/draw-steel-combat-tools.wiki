@@ -1,34 +1,38 @@
 # Hesitation Is Weakness
 
-Lets the Tactician spend an action to take an enemy's skipped turn as a bonus activation.
+Offers a hero with **Hesitation Is Weakness** the chance to take their turn right after another hero's, for 1 of their Heroic Resource.
 
 ## How It Works
 
-When an NPC or enemy combatant skips (passes) their turn, DSCT posts a chat offer to all Tacticians in the combat. The offer contains a **Take Turn** button.
+When a hero ends their turn, Combat Tools looks for another hero in the combat who has Hesitation Is Weakness, has not taken their turn yet this round, and has at least 1 of their Heroic Resource (Insight for a Shadow).
 
-The Tactician clicks **Take Turn** (costs 1 Insight). DSCT then:
+If there is one, a chat message says they may take their turn now and what it costs. It has a **Start (name)'s Turn** button, shown to the Director and to the hero's owners.
 
-1. Activates the Tactician as the current combatant.
-2. Reduces the Tactician's initiative for the next round (per Draw Steel rules).
+Clicking it:
 
-Pending offers expire at the end of the round without requiring any action.
+1. Spends 1 of the hero's Heroic Resource.
+2. Makes the hero the active combatant, so their turn starts straight away.
+
+The message then shows **(Turn Started)**, and any other open offer for that hero closes too. Offers nobody used close at the start of the next round.
 
 > **Visual coming soon**
 
 ## Requirements
 
-- The Tactician actor must have the **Hesitation Is Weakness** ability on their sheet for the automation to activate.
-- The ability must be enabled in Ability Automation settings.
+- The hero must have the **Hesitation Is Weakness** feature on their sheet.
+- **Hesitation Is Weakness** must be on in the **Class Features** window, under Shadow. Open it from the Class Features button in Ability Automation.
+- **Ability Automation** must be on.
 
 ## Settings
 
 | Setting | What It Does |
 |---|---|
-| Enable Hesitation Is Weakness | Toggle the automation on/off |
+| Hesitation Is Weakness | Turns the offer on or off |
 
 ## Notes
 
-- Only one Tactician at a time can respond to a given offer. The first click wins.
-- Hesitation Is Weakness automation requires the Ability Automation master toggle to be enabled.
-- Chain-triggering (one HIW causing another) is prevented automatically.
-- When Draw Steel: Triggers is active this automation stands down. That module holds the activation on the Trigger Stack and lets the Tactician take the turn from there, so the chat button is not posted.
+- A hero ending their own turn never offers it to themselves.
+- A turn started through Hesitation Is Weakness does not offer it again when it ends, so it cannot chain.
+- If the hero has acted or spent their last Heroic Resource since the offer was posted, clicking the button shows a warning instead of starting the turn.
+- Players can click the button for their own hero; the Director's game applies it.
+- When Draw Steel: Triggers is active this automation stands down. Triggers offers Hesitation Is Weakness on its Trigger Stack instead, so this chat message is not posted.

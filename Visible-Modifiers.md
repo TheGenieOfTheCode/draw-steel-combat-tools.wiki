@@ -16,7 +16,7 @@ An individual entry is called a **modifier**. It carries a name, an amount, and 
 |---|---|---|
 | Roll dialog | Every edge and bane that applies to this roll, listed by name | Alternative Ability Roll UI |
 | Under a power roll in chat | Each target's modifiers, with the tier updating as you toggle them | Power Roll Modifiers in Chat, plus Draw Steel: Target Damage |
-| Under a damage button in chat | Halves, doubles, bonuses, surges, and damage type changes | Modifier Damage Editor, plus Draw Steel: Target Damage |
+| Under a damage button in chat | Halves, doubles, bonuses, surges, and damage type changes | Modifier Editors, plus Draw Steel: Target Damage |
 
 ## In the Roll Dialog
 
@@ -85,16 +85,16 @@ Rolled damage still shares modifiers between its own tiers, so a bonus survives 
 
 ## The Editors
 
-The system's own edit roll and edit damage windows are replaced by compact editors in the same style.
+With **Modifier Editors** on, the system's own edit roll and edit damage windows are replaced by compact editors in the same style. One setting covers both.
 
-- **Modifier Roll Editor** handles the power roll. Anything you add there becomes a removable modifier under the roll.
-- **Modifier Damage Editor** handles damage, including surge spending and damage type changes.
+- The roll editor handles the power roll. Anything you add there becomes a removable modifier under the roll.
+- The damage editor handles damage, including surge spending and damage type changes.
 
 Both open from the cog on a row. The **Add Modifier** dialog inside them offers halve, double, bonus, penalty, surge, and damage type. Surge appears only where surges can legally be spent.
 
 Picking Surge shows an **Amount**, in the same place bonus and penalty show their value. It only offers as many as the creature can still spend, counting both the three surge limit and any surges already added to that damage. Choosing more than one adds that many separate surge pills rather than one larger pill, exactly as if you had added a surge that many times, so you can toggle a single one back off without losing the rest.
 
-If you mostly want to add one thing and get out, turn on **Cog Opens Add Modifier Directly**. The cog then jumps straight to the Add Modifier dialog, and holding **Shift** while clicking it still opens the full editor.
+With **Cog Opens Add Modifier Directly** on, the default, the cog jumps straight to the Add Modifier dialog, and holding **Shift** while clicking it opens the full editor. Turn it off to open the editor first every time.
 
 Editors and chat toggles are available to any player while a Director is online, not just the Director.
 
@@ -117,6 +117,23 @@ Half and double damage are modifiers like any other, which means the order they 
 - **No Multiplier Stacking** makes a second Half (or a second Double) do nothing. It stays visible but renders dimmed, so you can see that it was there and that it did not count.
 
 When multipliers are in play, the damage button's label picks up a short suffix noting them.
+
+## Damage of Another Type
+
+Some surges and triggers add damage of a different type from the ability's own, such as a fire surge on a cold strike. **Extra Damage of Another Type**, in the Damage Rules section of Ability Automation, decides how it lands. The rules don't settle this yet.
+
+| Choice | What happens |
+|---|---|
+| **Its Own Hit** (default) | The extra damage is dealt as a separate hit of its own type, with that type's immunity and weakness. A typed surge gets a damage row of its own under the target. |
+| **Converts the Damage** | The extra damage is added to the main damage, and the whole of it becomes the new type. |
+
+Draw Steel: Triggers follows the same setting for damage its triggers add.
+
+### Surges of another type
+
+An effect can let a hero's surges deal other damage types. Give the effect the change `flags.draw-steel-combat-tools.surgeTypes` with the types as its value, such as `fire` or `fire cold`. The key is typed by hand, see [Effect Flags](Effect-Flags#flags-you-type-by-hand).
+
+When that hero adds a surge in the damage editor, the Add Modifier dialog shows a **Damage Type** under the amount. Leave it on **The ability's damage** for an ordinary surge, or pick a type. The pill then reads, for example, **Fire Surge**, and lands as Extra Damage of Another Type says. A retainer's surges come from its mentor, so they use the mentor's types.
 
 ## Squad Strikes
 
@@ -144,11 +161,11 @@ See [Module API](Module-API) for the full surface.
 |---|---|
 | Alternative Ability Roll UI | Replaces the ability roll window with the named modifier version |
 | Power Roll Modifiers in Chat | Shows each target's power roll modifiers under their result |
-| Modifier Roll Editor | Replaces the edit roll window with the compact editor |
-| Modifier Damage Editor | Replaces the edit damage window with the compact editor |
-| Cog Opens Add Modifier Directly | Skips the editor window and opens Add Modifier straight away |
+| Modifier Editors | Replaces the edit roll and edit damage windows with the compact editors |
+| Cog Opens Add Modifier Directly | Skips the editor window and opens Add Modifier straight away. On by default. Sits under Modifier Editors |
 | Damage Multiplier Override | Half and double always apply after bonuses, penalties, and surges |
 | No Multiplier Stacking | Duplicate halves or doubles have no effect and render dimmed |
+| Extra Damage of Another Type | Extra damage of a different type is its own hit, or converts the main damage to that type |
 
 ## Notes
 
@@ -164,5 +181,6 @@ See [Module API](Module-API) for the full surface.
 - [Aid Attack](Aid-Attack)
 - [Mark](Mark)
 - [Judgement](Judgement)
+- [Effect Flags](Effect-Flags)
 - [Module API](Module-API)
 - [Settings Reference](Settings-Reference)

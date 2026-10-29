@@ -39,6 +39,8 @@ Each target box gets whichever of these apply to that target:
 
 Rows report what they did. A grab button that has fired reads **Applied: Grabbed**, and applied effect rows name the effect they landed.
 
+A damage, heal or resource [flat effect](Flat-Effects) can go to **Other Creatures**, for lines like "each enemy adjacent to the target takes 2 damage". When it shows as rows rather than as an enricher, each of those creatures gets a row of its own below the targets. When the user picks the creatures, a **Pick** row comes first, and the rows appear once they are picked.
+
 Condition rows with a potency show whether this target is **Affected** or **Resisted**, in place of the characteristic Target Damage puts at the end of the button. See [Potency Checks](Potency-Checks). Every condition row also gets a cog for changing its potency, duration, saving throw or recurring damage on this target. See [Effect Modifiers](Effect-Modifiers).
 
 ## Apply All and Undo All
@@ -47,9 +49,19 @@ When a message has more than one target, DSCT adds an **Apply All** row above th
 
 Apply All applies every effect, not just damage, in the order the ability lists them: the damage on every target first, then the next effect on every target, and so on. Each row lands before the next one starts, rather than firing everything at once. That ordering matters: it keeps death tracking, squad stamina, and minion assignment from tripping over each other when one strike kills several things, and a push waits for the damage before it moves anyone. Applying or undoing the whole message says so in one notification rather than one per target.
 
-Some rows need a decision from you, so Apply All leaves them alone: grabs, teleports, Purifying Fire, forced movement that is not set to Auto, and any effect with a potency. Press those yourself. With **Potency Checks** set to **Show and auto-apply**, effects with a potency are applied when the target is affected and skipped when it resisted. See [Potency Checks](Potency-Checks).
+Some rows need a decision from you, so Apply All leaves them alone: grabs, teleports, Purifying Fire, forced movement that is not set to Auto, and any effect with a potency. Press those yourself. With **Potency Checks** set to **Show and Auto-Apply**, effects with a potency are applied when the target is affected and skipped when it resisted. See [Potency Checks](Potency-Checks).
 
 A player gets Undo All only when they could undo every damaged row on the message one by one, and they either own the ability or applied all of that damage themselves.
+
+### Target order
+
+Targets are listed nearest first, measured from the creature using the ability, so Apply All and the automatic sweep resolve the nearest target first. Height counts toward the distance.
+
+**Sort Targets Nearest First** (Ability Automation, Applying Results) is on **All Abilities** by default. Set it to **When an Ability Says So** to sort only abilities whose effect text says "starting with the target nearest to you" or "starting with the creature nearest to you". Every other message keeps the order you targeted in.
+
+### Effects after the roll
+
+An ability's effect text that happens after the power roll sits below the Target Damage panel, so the message reads in the order things happen: the roll, what it does to each target, then what comes after.
 
 ### Applying automatically
 
@@ -69,7 +81,9 @@ With several targets the boxes get crowded, so **Quick Forced Movement Button** 
 
 ## Flat Effects
 
-Flat effects become full per-target rows with apply, undo, and edit controls, matching the system's own damage rows. A summary line appears under the targeting header describing what the ability is about to do.
+With **Advanced Enrichers** on, most flat effects show as enrichers in the ability's text instead of rows. See [Flat Effects](Flat-Effects) and [Enrichers](Enrichers).
+
+The rest become full per-target rows with apply, undo, and edit controls, matching the system's own damage rows. A summary line appears under the targeting header describing what the ability is about to do.
 
 A flat damage row behaves like a damage row, with its own editor and its own modifiers, tracked separately from the ability rolled damage. Bonuses, penalties, and type changes stay in the row you added them to, halves and doubles apply to every row, and surges are not offered at all, since the rules spend them on rolled damage.
 
@@ -84,7 +98,7 @@ Everything described on the [Visible Modifiers](Visible-Modifiers) page rides on
 Minion squads get particular attention, since a squad is many tokens behind one damage number.
 
 - **Group Actions** coordinates a squad: when one minion uses a signature ability, the others in range target the same enemy.
-- The extra free strike damage from those additional minions is folded into that target's damage total, showing up as Primary Attacker and Free Strike modifiers. Group Actions is the only switch for it.
+- The extra free strike damage from those additional minions is folded into that target's damage total, showing up as Primary Attacker and Free Strike modifiers. Group Actions, in the Squad Tools window, is the only setting for it, and it needs the Squad Tools switch on.
 - **Auto-Assign Stamina Priority** decides which enemies receive extra free strikes from overflow minions. Coverage, meaning one minion per enemy, is always resolved first.
 - Hovering a squad's row highlights every minion contributing to it on the canvas.
 - **Group Squads in Damage Panels** folds a squad's target rows into one collapsible section with its own Apply All and Undo, so a message that hits a whole squad reads as one line instead of eight. **Open Squad Sections by Default** decides whether they start open. Both are under Squad Tools, and everyone sets their own.
@@ -107,13 +121,14 @@ Target Damage is required, so these are not filed away under compatibility. They
 |---|---|---|
 | Quick Forced Movement Button | Forced Movement | Condensed forced movement button in the collapsed target header |
 | Auto Path My Forced Movement | Forced Movement | Your own pushes and pulls start on Auto |
-| Apply My Abilities Automatically | Ability Automation, Applying Damage | Runs Apply All on your own abilities as soon as the result is in |
-| Potency Checks | Ability Automation, Applying Damage | Marks condition rows Affected or Resisted, and can apply only what lands |
-| Shorter Apply Buttons | Ability Automation, Applying Damage | Row buttons drop the word Apply; on by default, everyone sets their own |
-| Auto-Assign Stamina Priority | Ability Automation, Group Actions | How overflow minions choose which enemies to pile onto |
-| Squad Targeting Icon | Ability Automation, Group Actions | Icon shown on each minion during squad target selection |
+| Apply My Abilities Automatically | Ability Automation, Applying Results | Runs Apply All on your own abilities as soon as the result is in |
+| Potency Checks | Ability Automation, Applying Results | Marks condition rows Affected or Resisted, and can apply only what lands |
+| Sort Targets Nearest First | Ability Automation, Applying Results | Lists targets nearest first on every ability, or only when the ability says so |
+| Shorter Apply Buttons | Ability Automation, Applying Results | Row buttons drop the word Apply; on by default, everyone sets their own |
+| Auto-Assign Stamina Priority | Squad Tools, Group Actions | How overflow minions choose which enemies to pile onto |
+| Squad Targeting Icon | Squad Tools, Group Actions | Icon shown on each minion during squad target selection |
 
-Related settings live in their own menus: **Group Actions**, **Power Roll Modifiers in Chat**, **Modifier Roll Editor**, and **Modifier Damage Editor** under Ability Automation, **Area Damage Automation** under Conditions, and **Group Squads in Damage Panels** under Squad Tools.
+Related settings live in their own windows: **Group Actions** and **Group Squads in Damage Panels** under Squad Tools, **Power Roll Modifiers in Chat** and **Modifier Editors** under Ability Automation, and **Area Damage Automation** under Conditions & Damage.
 
 ## Notes
 

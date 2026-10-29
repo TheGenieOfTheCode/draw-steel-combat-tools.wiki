@@ -68,7 +68,7 @@ The test the book gives for judging it is a corner to corner one:
 
 > If you're not sure whether you have line of effect to a target, imagine drawing a straight line from any corner of the space you occupy on an encounter map to any corner of a space the target occupies. If one or more corners of your space connect to any corner of the target's space with no obstruction in between, you have line of effect to the target.
 
-The book also leaves flimsy obstructions, a glass window or a linen curtain, to the Director's discretion, and they may simply break when something is used through them. DSCT cannot make that judgement for you: it follows whatever the walls on the scene say, so a curtain you want ignored should be a wall that does not block sight.
+The book also leaves flimsy obstructions, a glass window or a linen curtain, to the Director's discretion, and they may break when something is used through them. DSCT cannot make that judgement for you: it follows whatever the walls on the scene say, so a curtain you want ignored should be a wall that does not block sight.
 
 With the setting on, the module changes the rule in two ways at once.
 
@@ -88,7 +88,7 @@ To watch this happen, run the **DSCT: Show Line of Effect** macro with a token s
 
 ### Strikes
 
-Abilities with the strike keyword never offer you as a target, and allies are kept out of the automatic selection. You can still pick an ally deliberately, in which case they are highlighted in orange rather than blue, and confirming warns you before it goes through.
+Abilities with the strike keyword never offer you as a target, and allies are kept out of the automatic selection. You can still pick an ally on purpose, in which case they are highlighted in orange rather than blue, and confirming warns you before it goes through.
 
 ### Objects and the Dead
 
@@ -121,7 +121,7 @@ It is on by default. Turn off **Area Picker** to go back to placing areas yourse
 - **Bursts** open already in place around you.
 - **Cubes and lines** follow your cursor. Click to place the area. Click the empty map or press **Move Area** to pick it up and place it again.
 
-While you are placing it, the scene is dark outside the ability's distance, with the area's own squares lit. The area only needs one of its squares within distance, so it can hang over the edge. Placing it out of reach is refused with a warning in the bar. Once it is placed, everything outside the area goes dark.
+While you are placing it, the scene is dark outside the ability's distance, with the area's own squares lit. The area only needs one of its squares within distance, so it can hang over the edge. Height counts toward distance: a square 3 squares above you is 3 squares away. Placing it out of reach is refused with a warning in the bar. Once it is placed, everything outside the area goes dark.
 
 Everyone the area would hit is marked as you move it, and the bar keeps count. Only what the ability targets counts: enemies for an enemy ability, allies for an ally ability, any creature for a creature ability. Nothing is actually targeted until you confirm, and clicking a creature during the pick never selects it.
 
@@ -131,19 +131,55 @@ The area picker opens even if you already had something targeted, and clears tho
 
 **Suggest**, or a double-click anywhere on the map, places the area where it covers the most of what the ability targets. If two spots tie, it picks the one with more of the area within distance, then the one closest to you. Suggestions always sit on the grid.
 
+Suggest only counts creatures you have line of effect to. When the creatures stand at different heights, it also tries every height in reach, and every tilt for a line.
+
 ### Cubes and lines
 
 Cubes always land on whole squares and never turn.
 
-Lines snap to the grid when they run along a row or column. Shift + scroll (or Ctrl + scroll) turns a line while you place it, as it does for any area in Foundry. The **Turn** button in the bar sets how far each turn goes, 5, 15, 30, 45 or 90 degrees. Click it for a bigger step and right-click it for a smaller one. Each pick starts at your **Line Turn Step** setting, 5 degrees unless you change it.
+Lines snap to the grid when they run along a row or column. Shift + scroll turns a line while you place it, as it does for any area in Foundry. The **Turn** button in the bar sets how far each turn goes, 5, 15, 30, 45 or 90 degrees. Click it for a bigger step and right-click it for a smaller one. Each pick starts at your **Line Turn Step** setting, 5 degrees unless you change it.
 
 A line at any other angle is built from single squares along its path, one per square of length, starting from the middle of a square's edge. Foundry's own diagonal line covers a staircase two squares wide, which catches more than the ability should. The area still measures like a line, with the length running corner to corner and the width on the edge it starts from.
 
 Right-drag still pans the view while you place an area, and middle-click does nothing. Panning when the cursor reaches the screen's edge is off while the picker is open, since the view already fits everything in reach.
 
+### Height
+
+Cubes and lines start at your own height and can be moved up and down.
+
+| Input | What it does |
+|---|---|
+| **Raise**, **Lower**, or Page Up / Page Down | Moves the area up or down one square |
+| Shift or Ctrl + scroll | Raises or lowers a cube |
+| Ctrl + scroll | Raises or lowers a line |
+| **Tilt Up**, **Tilt Down**, or [ and ] | Tilts a line so it climbs or drops as it goes, 15 degrees at a time, up to straight up or straight down |
+
+The bar shows the area's height, and a line's tilt once it has one.
+
+A creature only counts if its space reaches into the area's height, so a creature flying over a cube is left out. A burst reaches as many squares up and down from your space as it does across.
+
+### Origin square and barriers
+
+To place an area away from you, you need line of effect to at least one square of it (*Heroes* p. 76). That square is the area's **origin square**, and the area does not pass through solid barriers such as walls or ceilings (*Heroes*, Area of Effect). The Area Picker follows both rules for cubes and lines:
+
+- The origin square is a square of the area within the ability's distance that you have line of effect to. With **Origin Square** on Automatic, it is the one nearest you.
+- A creature in the area only counts if a straight line from the middle of the origin square reaches some part of it. A creature standing in the origin square always counts.
+- The bar shows how many creatures are behind a barrier, and they get an orange mark instead of a green one.
+- If no square of the area within distance is in your line of effect, the bar says so and the area cannot be placed there while **Enforce Ability Range** is on.
+
+A burst starts from you, so for a burst the line is drawn from you instead: a creature counts only if you have line of effect to it.
+
+With **Origin Square** on Manual, you choose the square first. Every square within distance that you have line of effect to is lit. Raise or lower first to choose a square above or below you, then click one. The area is then placed around it: a cube always includes it, and a line starts from it and turns toward your cursor. Escape while placing goes back to choosing the square, and Suggest keeps the square you chose.
+
+**Origin Square** is set by each person. The Director can set **Origin Square for Everyone** to Automatic or Manual for the whole table.
+
+Cover against an area is judged from the caster by default. **Area Cover From** can judge it from the origin square instead. See [Cover and Concealment](Cover-and-Concealment#cover-against-an-area).
+
 ### Leaving creatures out
 
 The Director can click a creature inside a placed area to leave it out. It gets an orange mark and is not targeted. Click it again to put it back. Players can do the same when **Players Can Exclude Area Targets** is on.
+
+Whoever can leave creatures out can also click a creature behind a barrier to count it anyway, for a barrier that should not stop this area. Click it again to leave it behind the barrier.
 
 ### Confirming
 
@@ -180,7 +216,10 @@ Walls and auras are still placed with Foundry's own tools. [Death Tracker](https
 | Auto-Confirm Target Selection | Confirms once enough targets are chosen, and skips the picker when there is no real choice |
 | Area Picker | Places burst, cube and line areas on the map before the roll window |
 | Line Turn Step | How far each scroll turns a line when the Area Picker opens. Everyone sets their own |
-| Players Can Exclude Area Targets | Lets players leave creatures out of an area they place. The Director always can |
+| Origin Square | Automatic uses the nearest square of the area you have line of effect to. Manual has you click it first. Everyone sets their own |
+| Origin Square for Everyone | Lets each person choose Origin Square, or sets Automatic or Manual for the whole table |
+| Area Cover From | Judges cover against an area from the caster or from its origin square |
+| Players Can Exclude Area Targets | Lets players leave creatures out of an area they place, or count one behind a barrier. The Director always can |
 | Enforce Ability Range | Stops the roll dialog opening when a target is out of range |
 | Director Bypasses Range Enforcement | Exempts the Director from that check |
 | Cancel Pickers on Right Click | Right-clicking the canvas cancels any active picker |

@@ -12,7 +12,8 @@ The picker appears when all of these are true:
 
 - The acting token is a minion in a squad
 - The ability is a **signature** ability
-- **Group Actions** is enabled, along with the Ability Automation master toggle
+- **Group Actions** is enabled, along with the **Squad Tools** switch above it
+- The Ability Automation master toggle is on, since the picker runs as part of an ability
 - Draw Steel: Target Damage is active
 
 The squad is read from the combat group, and each minion is checked against the ability's range on its own, so only the minions that can actually reach something take part.
@@ -73,7 +74,7 @@ For each target, the bane applies based on the **primary minion** attacking it, 
 | Auto-Assign Stamina Priority | Which enemies Suggestions piles overflow minions onto |
 | Squad Targeting Icon | The icon shown on each minion during selection |
 
-All three live under Ability Automation, in the Group Actions section, and the last two do nothing while Group Actions is off.
+All three live in the **Squad Tools** window, in its Group Actions section, and turning the Squad Tools switch off turns them all off. The last two do nothing while Group Actions is off. Group Actions shows greyed out while **Ability Targeting** in Ability Automation is off.
 
 ## Related Pages
 

@@ -1,12 +1,12 @@
 # Stealth Effect Flags
 
-Draw Steel has plenty of features that bend the hiding rules, such as a Shadow's smoke bomb letting them hide in the open. DSCT reads **twelve flags** off ordinary Active Effect changes instead of hard coding each one, so the exceptions in the book and any you invent are written the same way.
+Draw Steel has plenty of features that bend the hiding rules, such as a Shadow's smoke bomb letting them hide in the open. DSCT reads these flags off ordinary Active Effect changes instead of hard coding each one, so the exceptions in the book and any you invent are written the same way.
 
 ## Putting one on something
 
-Add an Active Effect and give it a change. Each change row has a **toolbox button** that fills the key in for you from a list, so you never have to remember or type one.
+Add an Active Effect and give it a change. Each change row has a **toolbox button** that fills the key in for you from a list, so you never have to remember or type one. The stealth flags are in its **Stealth** group. The other groups are on [Effect Flags](Effect-Flags).
 
-The key is always `flags.draw-steel-combat-tools.stealth.<name>` and the value is nearly always `true`.
+The key is always `flags.draw-steel-combat-tools.stealth.<name>`, with the name from the tables below. The value is `true` unless the table says otherwise.
 
 Most of these arrive already attached to the abilities and features that grant them, in the Enhanced Abilities and Enhanced Features compendiums, so you rarely have to build one by hand. See [Enhanced Abilities](Enhanced-Abilities).
 
@@ -14,50 +14,62 @@ Most of these arrive already attached to the abilities and features that grant t
 
 ### Hiding
 
-| Flag | What it does |
-| --- | --- |
-| **Can hide while observed** | Being watched no longer stops you hiding. Cover or concealment is enough. |
-| **Stays hidden anywhere** | Once hidden, you no longer need cover or concealment to stay hidden. |
-| **Keeps you hidden** | Doing something that would normally reveal you does not. |
-| **Can move freely** | Moving while hidden does not reveal you, without needing to sneak. |
-| **Can move through occupied squares** | Other creatures stop getting in the way. |
-| **Cannot hide** | Bars the creature from hiding at all. It is never offered the option, and the Hide maneuver refuses with a notice. |
+| Flag | Name | What it does |
+| --- | --- | --- |
+| **Can hide while observed** | `hideWhileObserved` | Being watched no longer stops you hiding. Cover or concealment is enough. |
+| **No cover needed to stay hidden** | `staysHiddenAnywhere` | Once hidden, losing cover or concealment does not reveal you. |
+| **Abilities do not reveal you** | `keepsHidden` | Using an ability while hidden keeps you hidden. |
+| **Movement does not reveal you** | `moveFreely` | Any willing move keeps you hidden, whatever the sneaking house rule says. Losing cover or concealment still counts. |
+| **Stay hidden through occupied squares** | `moveThroughOccupied` | A move where every square is occupied by another creature does not reveal you. |
+| **Cannot hide** | `cannotHide` | Bars the creature from hiding at all. It is never offered the option, and the Hide maneuver refuses with a notice. |
 
 ### Cover for hiding
 
-| Flag | What it does |
-| --- | --- |
-| **Allies are cover** | Your allies count as cover for the purpose of hiding. |
-| **Creatures are cover** | Any creature counts, not only allies. |
+| Flag | Name | What it does |
+| --- | --- | --- |
+| **Allies count as cover** | `alliesAreCover` | Your allies count as solid objects when hiding and when staying hidden. |
+| **Any creature counts as cover** | `creaturesAreCover` | Any creature counts, not only allies. |
 
 ### Being found
 
-| Flag | What it does |
-| --- | --- |
-| **Cannot be hidden from** | Nobody can be hidden from this creature. It is struck off every hide proposal and never offered as an observer to switch off. |
-| **Cannot be hidden from, range** | Not a flag of its own, but a number limiting the one above to a distance in squares. Set it to 2 and only creatures within 2 squares are affected. |
-| **Always observed by whoever applied this** | The one creature that applied the effect is always observing the bearer, so the bearer cannot hide from that creature and nobody else is affected. |
+| Flag | Name | What it does |
+| --- | --- | --- |
+| **Nobody can hide from this creature** | `cannotBeHiddenFrom` | Nobody can be hidden from this creature. It is struck off every hide proposal and never offered as an observer to switch off. |
+| **Range for nobody can hide** | `cannotBeHiddenRange` | A number of squares, with the Override type, limiting the flag above to that distance. Set it to 2 and only creatures within 2 squares are affected. Leave it out, or 0, for any distance. |
+| **Always observed by whoever applied this** | `observedBy` | The one creature that applied the effect is always observing the bearer, so the bearer cannot hide from that creature and nobody else is affected. |
+| **Exposed near whoever applied this** | `exposed` | While the creature that applied the effect is within the exposed range, the bearer cannot be hidden or concealed from anyone, and being invisible does not conceal it. |
+| **Exposed range** | `exposedRange` | A number of squares for the flag above. 0 means at any distance, and then the flag works without an applier. |
 
-**Always observed by whoever applied this** is the only flag that needs to know who put it there, so it only works on an effect delivered by an ability. An effect you add by hand has no applier to record, and the flag does nothing.
+**Always observed by whoever applied this** and **Exposed near whoever applied this** need to know who put them there, so they only work on an effect delivered by an ability. An effect you add by hand has no applier to record, and the flag does nothing, unless Exposed has a range of 0.
 
 Being impossible to hide from is checked twice: when someone hides, and again whenever one of these flags arrives. So marking a creature that is **already** hidden from you reveals it straight away, rather than leaving it hidden until something else disturbs it.
 
+### Searching
+
+| Flag | Name | What it does |
+| --- | --- | --- |
+| **Edges on searching** | `searchEdges` | A number, with the Add type: edges the bearer has on the Search for Hidden Creatures test. |
+| **Banes on searching** | `searchBanes` | A number, with the Add type: banes the bearer takes on the Search for Hidden Creatures test. |
+
 ### Banes
 
-| Flag | What it does |
-| --- | --- |
-| **Ignores the concealment bane** | Strikes by this creature take no bane against a concealed target, so the pill never appears. |
-| **Doubles the cover and concealment bane** | Any bane an ability takes from **this creature's** cover or concealment becomes two. |
+| Flag | Name | What it does |
+| --- | --- | --- |
+| **Ignores the cover bane** | `ignoresCoverBane` | Damaging abilities used by this creature take no bane against a target in cover, so the Cover pill never appears in its roll window. |
+| **Ignores the concealment bane** | `ignoresConcealmentBane` | Strikes by this creature take no bane against a concealed target, so the Concealment pill never appears. |
+| **Doubles the cover and concealment bane** | `concealmentBaneDoubled` | Any bane an ability takes from **this creature's** cover or concealment becomes two. |
 
-The last two sit on opposite sides of the roll: ignoring the bane belongs to the creature making the **strike**, doubling it to the **target**.
+The first two belong to the creature using the ability, doubling belongs to the **target**.
+
+For a benefit that lasts one strike, such as ignoring cover on your next strike, pair the flag with **Ends when used up** set to `strike`. See [Effect Flags](Effect-Flags#duration).
 
 ## Worked examples
 
-**Smoke Bomb** (*Heroes* p. 162) wants *can hide while observed* and *stays hidden anywhere* together, since it lets you use the Hide maneuver both while observed and without cover or concealment.
+**Smoke Bomb** (*Heroes* p. 162) wants *can hide while observed* and *no cover needed to stay hidden* together, since it lets you use the Hide maneuver both while observed and without cover or concealment.
 
-**Soulsight** (*Monsters* p. 67) wants *cannot be hidden from* with the range set to 2.
+**Soulsight** (*Monsters* p. 67) wants *nobody can hide from this creature* with the range set to 2.
 
-**Apex Predator** (*Heroes* p. 145) shows the difference between the two. *Cannot be hidden from* sits on the watcher and applies to everyone, which is right for a demon that senses souls. Apex Predator names one quarry, so the effect goes on the quarry with *always observed by whoever applied this*, and only the hunter who used the ability benefits.
+**Apex Predator** (*Heroes* p. 145) shows the difference between the two. *Nobody can hide from this creature* sits on the watcher and applies to everyone, which is right for a demon that senses souls. Apex Predator names one quarry, so the effect goes on the quarry with *always observed by whoever applied this*, and only the hunter who used the ability benefits.
 
 **Saint's Vigilance** (*Heroes* p. 84) puts its flag on someone else. The Censor does not get it. Whoever they **judge** gets *cannot hide*, so the effect belongs on the quarry.
 

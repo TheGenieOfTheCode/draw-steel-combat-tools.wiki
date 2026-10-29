@@ -2,7 +2,7 @@
 
 Whether a creature manages to hide depends on who was watching it, which is the Director's call. DSCT handles the bookkeeping around that decision: which statuses exist, who is hidden from whom, what happens when you move, when someone gets a bane, and what the map looks like when a creature cannot be made out.
 
-Turn the whole thing on or off with **Stealth System** at the top of the Stealth menu. It is one of only five settings in the module that need a reload, because the statuses are registered while the module starts up.
+Turn the whole thing on or off with **Draw Steel Stealth** at the top of the Stealth window. It is one of only four settings in the module that need a reload, because the statuses are registered while the module starts up.
 
 ## The two statuses
 
@@ -44,7 +44,7 @@ The Stealth menu is grouped under headers, with the two most reached for at the 
 | **Observation** | how far the suggestion looks, and how much cover it takes to lose someone |
 | **Cover and Concealment** | Cover Bane, Low Cover |
 
-**Everyone Knows Where Everyone Is** now lives in Home Rules, under Vision. It draws every combatant in the encounter for everyone, even with no line of effect to them, as a plain stand in instead of the real token art, and suits tables that prefer positions to be common knowledge. A creature you do have line of effect to is drawn normally rather than as a stand in.
+**Everyone Knows Where Everyone Is** now lives in the **Line of Effect** window, in its Line of Effect section. It draws every combatant in the encounter for everyone, even with no line of effect to them, as a plain stand in instead of the real token art, and suits tables that prefer positions to be common knowledge. A creature you do have line of effect to is drawn normally rather than as a stand in.
 
 **Blur Concealed Creatures** is yours alone and sets the strength of the blur. Set it to 0 to turn it off. It scales with how far you are zoomed in, so it looks the same however close you are.
 

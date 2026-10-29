@@ -27,7 +27,7 @@ Sneaking is in the book (*Heroes* p. 259). What is a house rule is allowing it d
 
 With it on, moving while hidden applies the **Sneaking** condition instead of revealing you. The module creates and removes that condition itself, so you are not left with a stray status in your palette.
 
-It has two modes. **Every square of the move** scans the whole route and reveals you if any square along it was in the open. **Start and end of the move** only looks at each end. The first is stricter and slower, the second forgiving and fast.
+It has two modes. **Every Square of the Move** scans the whole route and reveals you if any square along it was in the open. **Start and End of the Move** only looks at each end. The first is stricter and slower, the second forgiving and fast.
 
 ## Searching
 

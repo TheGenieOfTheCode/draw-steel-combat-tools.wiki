@@ -29,9 +29,11 @@ Toggle I'm No Threat off (run the macro again while in disguise) to restore the 
 
 ## Settings
 
+These sit in the **Class Features** window, under Shadow, along with the button that opens the animal list. Open it from the Class Features button in Ability Automation.
+
 | Setting | What It Does |
 |---|---|
-| Enable I'm No Threat | Toggle the automation on/off |
+| I'm No Threat | Toggle the automation on/off |
 | I'm No Threat Effect Icon | Icon used for the I'm No Threat active effects; change with the file picker |
 
 ## Notes

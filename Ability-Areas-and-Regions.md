@@ -15,7 +15,7 @@ Every area that ability places from then on comes out configured that way, so a 
 
 Anyone who owns the ability can do this. The Director does not have to place things on their behalf.
 
-Turn the button off with **Ability Template Configuration**, under Ability Automation.
+Turn the button off with **Configure Ability Templates**, in the Areas section of Ability Automation.
 
 ## Areas clear themselves
 
@@ -23,7 +23,7 @@ By default a placed area is cleared **five seconds after it lands, or at the end
 
 The delay is yours to set, and turning the cleanup off restores the old behaviour exactly.
 
-An area placed with the [Area Picker](Target-Pickers#area-picker) waits for the ability's chat message to post before that clock starts, so it doesn't vanish while you roll.
+An area placed with the [Area Picker](Target-Pickers#area-picker) waits for the ability's chat message to post before that clock starts, so it doesn't vanish while you roll. A cube or line raised, lowered or tilted in the Area Picker keeps its height on the map.
 
 ### Areas that should stay
 
@@ -46,20 +46,33 @@ An ongoing area is tracked by an effect on whoever placed it. The effect shows n
 
 ## Region behaviours
 
-DSCT adds four region behaviours, which appear in the usual list when you add a behaviour to a region:
+DSCT adds five region behaviours, which appear in the usual list when you add a behaviour to a region:
 
 | Behaviour | What it does |
 | --- | --- |
-| **Apply Status** | puts a status on whatever is in the region |
-| **Apply Status on Event** | the same, driven by a region event you pick |
-| **Apply Active Effect** | puts an effect on whatever is in the region |
-| **Apply Active Effect on Event** | the same, driven by an event |
+| **[DSCT] Status Effect** | gives a status to a creature that enters the region, and takes it away when it leaves |
+| **[DSCT] Status Effect (Events)** | toggles, applies or removes a status when an event you pick happens |
+| **[DSCT] Active Effect** | gives an Active Effect to a creature that enters the region, and deletes or disables it when it leaves |
+| **[DSCT] Active Effect (Events)** | adds, resets the duration of, enables, disables or deletes an Active Effect when an event you pick happens |
+| **[DSCT] Damage (Events)** | damages a creature when an event you pick happens |
+
+The events are a creature entering, exiting, moving in or moving out of the region, and the start or end of its turn or of the round while it is inside.
 
 Each can be filtered by **disposition**, so a region can affect enemies and leave allies alone.
 
 These are what Configure Template is offering when it asks about behaviours, so an ability can place an area that applies a condition to everyone caught in it, with no macro involved.
 
-> **A note on when these arrived.** These behaviours, the Configure Template button and the self clearing areas were all written some time ago, but a rule in the release build was leaving the folder they live in out of the published module. They only ever worked for people running the module from source. That is fixed, which is why they read as new.
+### Damage (Events)
+
+**[DSCT] Damage (Events)** is for areas that hurt whoever is in them, such as "each enemy who enters the area or starts their turn there takes 3 fire damage".
+
+| Field | What it does |
+| --- | --- |
+| **Damage** | A formula, read from the creature that placed the area, so `@R` is their Reason score. Starts as `@R`. |
+| **Damage Type** | The type of the damage. Untyped when left empty. |
+| **Once per Turn** | A creature takes this damage at most once on each turn, for lines like "enters the area for the first time on a turn or starts their turn there". |
+
+The damage counts as coming from the creature that placed the area, and from its ability. A region you draw by hand has no placer, so give it a plain number rather than a formula.
 
 ## Concealing areas
 
@@ -69,6 +82,7 @@ See [Cover and Concealment](Cover-and-Concealment) for how concealment is measur
 
 ## Related Pages
 
+- [Target Pickers](Target-Pickers)
 - [Cover and Concealment](Cover-and-Concealment)
 - [Macro Reference](Macro-Reference)
 - [Flat Effects](Flat-Effects)

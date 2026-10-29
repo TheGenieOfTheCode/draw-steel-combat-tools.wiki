@@ -49,7 +49,7 @@ On load the Director is whispered a nudge if the party is missing anybody, with 
 
 Who it adds:
 
-- Every character a player has **assigned in their User Config**. Ownership is deliberately not the test, since a player can own a shelf of actors that are nobody's idea of a party member.
+- Every character a player has **assigned in their User Config**. Ownership isn't the test, since a player can own a shelf of actors that are nobody's idea of a party member.
 - **Companions**, which nobody assigns in User Config, when their mentor is one of those assigned characters.
 
 If the party has some members but not all of them, the whisper names who is missing. It asks once and stays quiet while that ask is still near the bottom of the log.

@@ -1,30 +1,93 @@
 # Settings Overview
 
-DSCT settings are organized into submenus, each covering one feature area. Open them via **Settings > Module Settings > Draw Steel: Combat Tools** and then clicking the **Configure** button for each submenu.
+Open **Settings > Configure Settings** and pick the **Draw Steel: Combat Tools** tab. The tab is grouped under four headers, **Abilities**, **Combat**, **Table and Interface** and **Module**. Each feature area has a **Configure** button that opens its own window, and a few simple settings sit on the tab itself.
 
-A **Compatibility** submenu appears automatically when a supported third-party module is installed.
+Nearly every setting takes effect the moment you save it. The handful that cannot, because they are read while the module is starting up, carry a blue **Reload** badge beside their name, and saving one of those is the only time you are asked to reload. There are four.
 
-Nearly every setting takes effect the moment you save it. The handful that cannot, because they are read while the module is starting up, carry a blue **Reload** badge beside their name, and saving one of those is the only time you are asked to reload. There are five.
+For every setting with its default, see the [Settings Reference](Settings-Reference).
 
----
+## Finding Your Way Around
 
-## Forced Movement
-
-Controls the forced movement engine and the Wall Builder.
-
-Key options: enable/disable the system, animation step delay, fall damage cap, Director-only execution lock, corner-cutting mode, Stability resistance, and crooked movement. The Wall Builder is a nested submenu within this menu.
-
-See [Forced Movement](Overview) for feature details.
+- **Search.** Every window has a search box. It matches names and hints, and also finds settings in a window opened from this one. Foundry's own search on the tab reaches inside the windows too: matches show as chips under the window's button, and clicking one opens the window at that setting.
+- **Section chips.** Longer windows are split into sections, with a chip for each under the search box. Click one to jump there.
+- **Indents.** A setting that depends on another sits indented under it and greys out while that one is off.
+- **Books icon.** The books icon beside a section or setting opens the wiki page about it.
 
 ---
 
-## Conditions
+## Abilities
 
-Controls the Damage & Conditions panel, Frightened, Taunted, Bleeding, and the Grab system.
+### Ability Automation
 
-Key options: master toggle for all conditions, Bleeding mode (auto/manual), Illegal Movement behavior (block or allow), and grab size-check overrides.
+Everything that happens when an ability is used. Its master switch needs a reload.
 
-See [Conditions](Damage-and-Conditions-Panel) for feature details.
+Sections: **Targeting** (the target picker, range enforcement, right click to cancel, distance lines), **Areas** (the Area Picker, its origin square, cover against areas, and placed templates), **Applying Results** (auto-apply, potency checks, target order, shorter buttons), **Roll Window** (the Alternative Ability Roll UI and where it opens), **Modifiers in Chat** (modifier pills and the **Modifier Editors**), **Damage Rules** (multipliers and extra damage of another type), and **Enrichers**.
+
+At the bottom, **Class Features** opens a window of its own, with sections for **Maneuvers** (Aid Attack), **Censor**, **Tactician**, **Shadow**, **Null** and **Malice**. The Ability Automation switch turns all of those off too. **Seconds to Hold the Roll** for Judgement lives here; 0 means the roll is not held.
+
+See [Target Pickers](Target-Pickers), [Visible Modifiers](Visible-Modifiers) and [Judgement](Judgement) for feature details.
+
+### Flat Effects
+
+The switch for flat effects, and the values a new flat effect starts with, under **Cost**, **Damage and Movement**, **Conditions**, **Resources and Healing** and **Cleanse**.
+
+See [Flat Effects](Flat-Effects).
+
+### Triggered Actions
+
+The triggered action tracker: who it marks, and whether a creature needs a triggered ability on its sheet to be tracked.
+
+See [Triggered Actions](Triggered-Actions).
+
+The Abilities group also holds the Enhanced Abilities controls: the **Add Enhanced Abilities** button, when to prompt, keeping them current, and what to do on import.
+
+---
+
+## Combat
+
+### Conditions & Damage
+
+Frightened, Taunted, Bleeding, recurring damage and grabs. A **Status Icons** button at the top changes the icon for any status. Its master switch needs a reload.
+
+Sections: **Chat Buttons**, **Conditions** (including **Allow Illegal Movement**), **Bleeding and Recurring Damage**, and **Grab**.
+
+See [Damage & Conditions Panel](Damage-and-Conditions-Panel).
+
+### Forced Movement
+
+The forced movement engine and every rule it follows.
+
+Sections: **Moving** (animation speed, auto path), **Confirmations** (falls, friendly fire, with **Allow Allies to Dodge** under Friendly Fire Confirmation), **Rules** (fall damage cap, corner cutting, wiggly lines, corpses, burrowing and flying), **Buttons**, and **Wall Builder**, which opens the Wall Builder's own settings.
+
+See [Forced Movement](Overview).
+
+The **Teleport Tool** switch sits on the tab right after this window.
+
+### Stealth
+
+Hiding, searching, cover and concealment. Its master switch needs a reload.
+
+Sections: **Visuals**, **Hiding**, **Being Revealed**, **Observation**, and **Cover and Concealment**.
+
+See [Stealth Overview](Stealth-Overview).
+
+### Line of Effect
+
+How line of effect is judged, and the peek house rule. This window has no master switch.
+
+Sections: **Line of Effect** (True Line of Effect, Corner Precision, Everyone Knows Where Everyone Is, Grey Out What You Cannot See) and **Peek**.
+
+See [Cover and Concealment](Cover-and-Concealment).
+
+### Squad Tools
+
+Everything for minion squads. Turning the **Squad Tools** switch off turns all of it off, Group Actions included.
+
+Sections: **Group Actions** (squad targeting, which also needs Ability Targeting), **Squad Labels**, **Turns** (taking turns together and the subtle turn markers), **Squad HUD**, and **Damage Panels**.
+
+See [Squad Targeting](Squad-Targeting) and [Squad Labels](Squad-Labels).
+
+The **Complete Encounter Window** setting sits on the tab at the end of this group.
 
 ---
 
@@ -34,65 +97,31 @@ Death Tracker is now a module of its own, with its own settings. See its [Settin
 
 ---
 
-## Squad Labels
+## Table and Interface
 
-Controls automatic color-coded group labels on combat start.
+### Party Tools
 
-Key options: enable auto-relabeling, "I Am the Captain Now" auto-assignment, and the label reset trigger.
+The party sheet Overview tab and the nudge to set a party up, with sections for **Languages** and **Ignored Picks**.
 
-See [Squad Labels](Squad-Labels) for feature details.
+See [Party Tools](Party-Tools).
 
----
+### Module Button Visibility
 
-## Triggered Actions
+Choose which toolbar buttons appear: Forced Movement, Grab, Teleport, Damage & Conditions, and Wall Builder (Director only), or tuck them all into one Combat Toolbox button.
 
-Controls the triggered action resource tracker.
+### Compatibility
 
-Key options: enable the system, display scope (all combatants / heroes only / NPCs only / targeted), and auto vs. manual tracking mode.
+Options for other modules you have installed. Each section shows only while its module is active:
 
-See [Triggered Actions](Triggered-Actions) for feature details.
+- **DS Terrain Designer**: the High Ground edge, and whether a one square step up counts as a collision.
+- **Health Estimate**: what it shows for minions in a squad during an encounter.
 
----
+### Homebrew Options
 
-## Ability Automation
-
-Controls Judgement, Mark, Aid Attack, I'm No Threat, Hesitation Is Weakness, Crossfade, and Purifying Fire. Also controls the Alternative Ability Roll UI, target picker, and ability range enforcement.
-
-Key options: individual toggles for each automation, bane lock duration, auto-confirm target selection, visible modifiers, and range enforcement with Director bypass.
-
-See [Ability Automation](Judgement) for feature details.
+A switch on the tab itself. Turn it on to show the settings for third party supplements and homebrew, such as Crossfade and the Null's No Speed Penalty While Grabbing in Class Features.
 
 ---
 
-## Stealth
+## Module
 
-Everything to do with hiding, searching, cover and concealment.
-
-Key options: the master toggle, whether every combatant's position is common knowledge, the stealth markers and the blur on concealed creatures, the sneaking house rule, Fully Hide, how the observation suggestion is made, and the cover and low cover rules.
-
-See [Stealth Overview](Stealth-Overview) for feature details.
-
----
-
-## Home Rules
-
-Optional rules and table preferences that do not map to a single feature.
-
-Key options: fall damage cap, corpse collision (defeated tokens block FM), crooked push/pull, corner-cutting, and ignore-ally movement (heroes don't block each other).
-
----
-
-## Module Button Visibility
-
-Choose which toolbar buttons appear in the Combat Toolbox sidebar group.
-
-Options: Grab Panel, Forced Movement, Teleport, Damage & Conditions, Wall Builder (Director only). Each has a per-button visibility setting.
-
----
-
-## Compatibility
-
-Appears automatically when a supported third-party module is detected. Contains integration-specific options, including:
-
-- **Draw Steel: Target Damage**: quick FM button placement, player undo access.
-- **Health Estimate**: controls how Health Estimate displays on minion tokens in active combat squads (hide label, squad count, or vanilla).
+The **Install Macros** button, when to offer the sample macros, the online module news check, the **Settings Report** (a chat message, only to you, listing every setting that differs from its default), and **Debug Mode**.

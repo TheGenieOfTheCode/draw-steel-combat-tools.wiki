@@ -16,11 +16,11 @@ Everything in DSCT that asks about sight asks the same question: **how many corn
 
 Those three are exact complements, so every creature is in one of them. The hiding rules, the cover bane and the observation suggestion all read the same scale, which is why they agree with each other.
 
-With **True Line of Effect** on, the lines are drawn from each corner of your own square as well as your centre, which is what the book describes (*Heroes*, Cover, Concealment and Invisible Creatures p. 276). It is in Home Rules because it is slower and because plenty of tables do not want that much precision.
+With **True Line of Effect** on, the lines are drawn from each corner of your own square as well as your centre, which is what the book describes (*Heroes*, Cover, Concealment and Invisible Creatures p. 276). It is off by default, in the **Line of Effect** window, because it is slower and because plenty of tables do not want that much precision.
 
 ## Corner precision
 
-A corner is a single point, and walls are drawn along the same grid lines those corners sit on. A line aimed at the exact corner of a square therefore ends on the wall itself, and whether it counts as blocked comes down to a fraction of a pixel. **Corner Precision** in Home Rules decides how DSCT settles that, and the choice applies everywhere: targeting, cover, stealth, and the vision and fog change alike.
+A corner is a single point, and walls are drawn along the same grid lines those corners sit on. A line aimed at the exact corner of a square therefore ends on the wall itself, and whether it counts as blocked comes down to a fraction of a pixel. **Corner Precision** in the Line of Effect window decides how DSCT settles that, and the choice applies everywhere: targeting, cover, stealth, and the vision and fog change alike.
 
 | Choice | Where the corners sit | What it means at the table |
 | --- | --- | --- |
@@ -68,7 +68,22 @@ Two banes come out of all this, both shown as pills in the roll window so you ca
 | **Cover** | the target has cover from you. Controlled by **Cover Bane**. |
 | **Concealment** | the target is concealed and your ability has the Strike keyword |
 
-Some creatures change those. A creature that **ignores the concealment bane** never gets the pill at all. A creature whose **cover and concealment bane is doubled** turns either pill into two banes. Both are effect flags, so they are yours to hand out. See [Stealth Effect Flags](Stealth-Effect-Flags).
+Some creatures change those. A creature that **ignores the cover bane** never gets the Cover pill on its damaging abilities, and one that **ignores the concealment bane** never gets the Concealment pill on its strikes. A creature whose **cover and concealment bane is doubled** turns either pill into two banes against it. All three are effect flags, so they are yours to hand out. See [Stealth Effect Flags](Stealth-Effect-Flags).
+
+A creature that is **exposed** near whoever applied the effect cannot be concealed while that creature is in range, so the Concealment pill starts switched off against it.
+
+## Cover against an area
+
+The book judges cover from you, the creature using the ability (*Heroes*, Cover, Concealment and Invisible Creatures p. 276). For an area placed away from you, many tables would rather judge it from where the area starts.
+
+**Area Cover From**, in the Areas section of Ability Automation, picks which:
+
+| Choice | Cover is judged from |
+| --- | --- |
+| **The Caster** (default) | the creature using the ability, as written |
+| **The Origin Square** | the area's origin square, the square of the area you have line of effect to |
+
+The origin square is the one the [Area Picker](Target-Pickers#origin-square-and-barriers) chose when you confirmed the area. A burst always starts from you, and an area placed without the Area Picker has no origin square, so both are judged from the caster.
 
 ## Seeing it on the map
 
@@ -83,3 +98,4 @@ The blur is per client, set with **Blur Concealed Creatures**, and scales with z
 - [Stealth Overview](Stealth-Overview)
 - [The Observation Picker](Observation-Picker)
 - [Stealth Effect Flags](Stealth-Effect-Flags)
+- [Target Pickers](Target-Pickers)

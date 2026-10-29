@@ -16,9 +16,11 @@ The edge appears as a named modifier in the roll dialog (requires the Alternativ
 
 ## Settings
 
+These sit in the **Class Features** window, under Maneuvers. Open it from the Class Features button in Ability Automation.
+
 | Setting | What It Does |
 |---|---|
-| Enable Aid Attack | Toggle Aid Attack automation on/off |
+| Aid Attack | Toggle Aid Attack automation on/off |
 | Aid Attack Effect Icon | Icon used for the Aid Attack active effect; change with the file picker |
 
 ## Notes

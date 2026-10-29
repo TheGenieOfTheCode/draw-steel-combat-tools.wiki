@@ -2,7 +2,7 @@
 
 Offers the Censor an option to convert dealt damage to fire damage when their ability deals holy damage.
 
-Purifying Fire is disabled by default. Enable it in Ability Automation settings if your Censor uses this ability.
+Purifying Fire is on by default. Its switch is in the **Class Features** window, under Censor, which opens from the Class Features button in Ability Automation.
 
 ## How It Works
 
@@ -11,13 +11,13 @@ When the Censor uses an ability that deals holy damage and at least one targeted
 ## Requirements
 
 - The source actor must have the **Purifying Fire** ability on their sheet.
-- The feature must be enabled in Ability Automation settings.
+- **Purifying Fire** must be on in the Class Features window.
 
 ## Settings
 
 | Setting | What It Does |
 |---|---|
-| Enable Purifying Fire | Toggle the conversion prompt on/off |
+| Purifying Fire | Toggle the conversion prompt on/off |
 
 ## Notes
 

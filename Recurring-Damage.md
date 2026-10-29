@@ -21,11 +21,11 @@ At the start of the affected creature's turn, once per round, it takes the recur
 
 It is dealt as normal damage, so immunity, weakness, death and "takes damage" triggers all work as usual.
 
-## The chat card
+## The chat message
 
-Each time, a small **Recurring Damage** card lists every effect by name with what it dealt, such as "5 cold damage". The Director and the creature's owner see its button:
+Each time, a small **Recurring Damage** chat message lists every effect by name with what it dealt, such as "5 cold damage". The Director and the creature's owner see its button:
 
-- In **Auto-Apply (with undo)**, the damage is already applied and the button is **Undo Recurring Damage**, which restores the Stamina and removes the card.
+- In **Auto-Apply (with undo)**, the damage is already applied and the button is **Undo Recurring Damage**, which restores the Stamina and removes the chat message.
 - In **Manual (post damage to apply)**, the button is **Apply Recurring Damage**, and it becomes the undo once pressed.
 
 ## Changing it on a chat message
@@ -36,7 +36,7 @@ Before an effect with recurring damage is applied, the [Effect Modifiers](Effect
 
 | Setting | What It Does |
 |---|---|
-| Recurring Damage | Auto-Apply (with undo), Manual (post damage to apply), or Off. Found under Conditions, below Bleeding. |
+| Recurring Damage | Auto-Apply (with undo), Manual (post damage to apply), or Off. Found under Conditions & Damage, in the Bleeding and Recurring Damage section. |
 
 ## Related Pages
 

@@ -12,7 +12,9 @@ A bleeding creature loses Stamina when it acts. DSCT notices when that happens a
 
 When a bleeding creature posts a chat message for a main action, a triggered action, or a roll using Might or Agility, DSCT rolls 1d6 + the creature's level and posts it as its own chat message. It happens once per chat message, so one action never bleeds twice.
 
-It's a Stamina loss, not damage. Immunity doesn't reduce it, and [Draw Steel: Triggers](https://github.com/TheGenieOfTheCode/draw-steel-triggers/wiki) treats it as losing Stamina, so reactions to taking damage don't fire on it.
+DSCT reads the action type and the characteristic from the chat message's own data, not its text, so it works in any language and whether or not the ability's details are shown.
+
+It's a Stamina loss, not damage. Immunity doesn't reduce it and weakness doesn't add to it, and [Draw Steel: Triggers](https://github.com/TheGenieOfTheCode/draw-steel-triggers/wiki) treats it as losing Stamina, so reactions to taking damage don't fire on it.
 
 A squad minion's loss comes off the squad's shared Stamina.
 
@@ -36,11 +38,6 @@ Bleeding is one of Draw Steel's own conditions, so apply it however you apply co
 | Bleeding | Conditions & Damage, Bleeding | Rolls the Stamina loss when a bleeding creature acts |
 | Bleeding Automation Mode | Conditions & Damage, Bleeding | Auto-Apply (with undo) or Manual (post roll to apply) |
 | Status Icons | Conditions & Damage | Change the icon bleeding uses, along with every other status |
-
-## Notes
-
-- Weakness still adds to the loss. The rules say nothing can change it, so that's a known gap: removing it would also lose the squad Stamina handling.
-- DSCT reads the action type and the characteristic from the chat message, so a roll posted without them won't be caught.
 
 ## Related Pages
 

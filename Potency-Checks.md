@@ -25,7 +25,7 @@ Hover the stamp to see how the verdict was reached:
 - one line comparing the two, such as "Presence of 0 is not lower than the potency of 0.";
 - every modifier that changed the result, each with its reason.
 
-The tooltip opens beside the pointer and moves out of the way of the chat card.
+The tooltip opens beside the pointer and moves out of the way of the chat message.
 
 ## Changing the result
 
@@ -35,13 +35,13 @@ Draw Steel: Triggers adds these too, when a trigger changes the potency of an ab
 
 ## Applying what lands
 
-**Potency Checks** (Ability Automation, Applying Damage, Director's setting) has three choices:
+**Potency Checks** (Ability Automation, Applying Results, Director's setting) has three choices:
 
 | Choice | What happens |
 |---|---|
 | Off | No stamps and no checks. Rows with a potency are left for you to press. |
 | Show | The default. Rows get their stamp, and you still press them yourself. |
-| Show and auto-apply | **Apply All** and **Apply My Abilities Automatically** apply the conditions the target is affected by and skip the ones it resisted. |
+| Show and Auto-Apply | **Apply All** and **Apply My Abilities Automatically** apply the conditions the target is affected by and skip the ones it resisted. |
 
 With auto-apply, a condition waits while a triggered action is holding the damage, so a trigger that changes the potency gets its say before anything lands.
 

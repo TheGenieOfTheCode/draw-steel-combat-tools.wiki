@@ -76,6 +76,7 @@
 
 **Flat Effects**
 - [Flat Effects](Flat-Effects)
+- [Grant Action](Grant-Action)
 
 ---
 
@@ -106,3 +107,5 @@
 - [Macro Reference](Macro-Reference)
 - [Module API](Module-API)
 - [Enrichers](Enrichers)
+- [Advanced Enrichers](Advanced-Enrichers)
+- [Effect Flags](Effect-Flags)

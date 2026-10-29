@@ -15,6 +15,18 @@ At present they hold the Hide and Search maneuvers, the showcase abilities for t
 
 **Blessing of Fate and Destiny** asks which blessing you give, then puts a row on each target that applies it until the end of the encounter: three dice on their tests and on their abilities, keeping the highest two or the lowest two. The book lets a blessed creature choose which two dice to use, which the module reads as the highest two, and it cannot see you fall dying, so end the effect yourself if that happens first.
 
+**Unmooring**, **Choking Dust** and **Water Wing** put an effect on the creature they affect, so forced movement against it goes 2 squares farther while the effect lasts. Choking Dust and Water Wing also lower its stability as their text says.
+
+**Bloodbound Band** gives the wearer a **Bonded** effect, which lets bonded creatures use the highest recovery value among them and spend each other's Recoveries. Apply it from the ring's text to each creature in the bond. When a bonded creature takes damage, the ring's triggered ability deals 1 damage that can't be reduced to every bonded creature except the one that took the damage.
+
+### Triggered abilities that grant an action
+
+Seven entries hand out the action their trigger grants, through [Grant Action](Grant-Action): **Bait and Ambush**, **Melee Superiority**, **Trail of Cinders**, **Harlequin Gambit**, **Death Frenzy**, **Distant Death Frenzy** and **Rupture**. Melee Superiority makes its melee free strike, Trail of Cinders uses Black Ash Teleport, and so on.
+
+These, and Bloodbound Band's damage, are triggered abilities that [Draw Steel: Triggers](https://github.com/TheGenieOfTheCode/draw-steel-triggers/wiki) builds from the text of a feature or treasure, so they need that module. The entries add their effects to those abilities while **Keep Enhanced Abilities Current** is on.
+
+Movement they grant, like Harlequin Gambit's move or Bait and Ambush's shift, stays as text for you to resolve at the table.
+
 ## How they reach your actors
 
 **Basic** entries, such as Hide and Search, are handed to **every actor**. The first time a world loads you are asked whether you want them, and you are asked again on updates. The prompt **remembers your answer**: a remembered yes keeps every actor current on each load, a remembered no adds nothing. The setting behind it is **Keep Enhanced Abilities Current**, so you can change your mind later without hunting for the prompt.
@@ -33,11 +45,13 @@ This is how class abilities, monster features and kits reach you, since they are
 
 The swap only fires when an entry in the pack has the same identifier **and the same type** as what you imported, so a feature is never swapped for an ability. It follows the same **Keep Enhanced Abilities Current** setting as everything else, and it never touches a **locked** copy.
 
+Some entries carry only effects, like Bloodbound Band's Bonded effect. Those add their effects to your copy and leave its name, text and everything else alone, so they never ask before doing it.
+
 ### It asks the first time
 
 The first time a swap would happen, a dialog lists **every document about to be overwritten**, grouped by whose sheet it is on. Each one is a link, so you can go and look before deciding.
 
-Answer **Overwrite** or **Leave Them Alone**. The dialog remembers your answer unless you untick the box, so you answer once instead of on every import. **Overwrite On Import** in the settings holds that answer, and setting it back to **Ask the first time** makes it ask again.
+Answer **Overwrite** or **Leave Them Alone**. The dialog remembers your answer unless you untick the box, so you answer once instead of on every import. **Overwrite On Import** in the settings holds that answer, and setting it back to **Ask the First Time** makes it ask again.
 
 A swapped item is recorded as swapped rather than handed out, so the **Clean Up Enhanced Abilities** macro will not delete an ability you imported yourself onto an actor that does not meet its prerequisite.
 
@@ -88,3 +102,4 @@ If enhanced abilities have ended up on actors that should not have them, the **C
 - [Stealth Effect Flags](Stealth-Effect-Flags)
 - [Hiding and Searching](Hiding-and-Searching)
 - [Flat Effects](Flat-Effects)
+- [Grant Action](Grant-Action)

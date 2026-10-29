@@ -32,9 +32,11 @@ Marked is removed when:
 
 ## Settings
 
+These sit in the **Class Features** window, under Tactician. Open it from the Class Features button in Ability Automation.
+
 | Setting | What It Does |
 |---|---|
-| Enable Mark | Toggle Mark automation on/off |
+| Mark | Toggle Mark automation on/off |
 | Marked Effect Icon | Icon used for the Mark active effect; change with the file picker |
 
 ## Notes

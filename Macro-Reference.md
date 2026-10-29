@@ -1,6 +1,6 @@
 # Macro Reference
 
-DSCT ships a macro compendium that covers all major features. Install macros via the **Install Macros** button at the bottom of any settings submenu, or call `game.modules.get('draw-steel-combat-tools').api.installMacros()`.
+DSCT ships a macro compendium that covers all major features. Install macros via the **Install Macros** button in the Module group of the Combat Tools settings tab, or call `game.modules.get('draw-steel-combat-tools').api.installMacros()`.
 
 Macros are installed into a **Draw Steel: Combat Tools** folder in your macro directory, organized into subfolders by feature area.
 
@@ -101,7 +101,7 @@ Run the macro again to settle back into the square it is still mostly standing i
 - ending its turn while peeking
 - finishing the ability it was offered for, if the house rule offered it
 
-**Offer to Peek Around Corners** in Home Rules does that offering. With it on, a creature against a wall using a ranged ability or a strike is asked whether it wants to lean out first, but only when leaning out would reach something its own square cannot, and the prompt names what it would open up. **Peek Distance** and **Peek Duration** set how far and how slowly.
+**Offer to Peek Around Corners**, in the Line of Effect window under Peek, does that offering. With it on, a creature against a wall using a ranged ability or a strike is asked whether it wants to lean out first, but only when leaning out would reach something its own square cannot, and the prompt names what it would open up. **Peek Distance** and **Peek Duration** set how far and how slowly.
 
 ---
 

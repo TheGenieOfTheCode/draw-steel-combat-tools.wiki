@@ -6,13 +6,13 @@ DSCT requires four modules, and Foundry offers to install them alongside it: **l
 
 ## Settings
 
-Once the module is enabled in your world, open **Settings > Module Settings > Draw Steel: Combat Tools**. Everything is organized into submenus, one per feature area. Most things are on by default, so the main task here is turning off anything you don't want and checking the options for what you do.
+Once the module is enabled in your world, open **Settings > Module Settings > Draw Steel: Combat Tools**. The tab is grouped under four headers, Abilities, Combat, Table and Interface, and Module, and each feature area opens its own settings window. See [Settings Overview](Settings-Overview). Most things are on by default, so the main task here is turning off anything you don't want and checking the options for what you do.
 
 The **Module Button Visibility** submenu controls which toolbar buttons appear in the sidebar. If the default set is too cluttered, trim it down here. You can also enable the collapsible button group to tuck all four buttons under a single toggle.
 
 ## Macros
 
-On first load, DSCT will ask if you want to install its macro compendium. Say yes. It adds a folder to your macros with a macro for every major feature, ready to drag onto your hotbar. If you skipped the prompt, open any settings submenu and click **Install Macros** at the bottom.
+On first load, DSCT will ask if you want to install its macro compendium. Say yes. It adds a folder to your macros with a macro for every major feature, ready to drag onto your hotbar. If you skipped the prompt, click **Install Macros** in the Module group of the Combat Tools settings tab.
 
 ## Compatibility
 

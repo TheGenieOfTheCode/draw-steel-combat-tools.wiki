@@ -30,6 +30,7 @@ All currently targeted tokens. Target as many tokens as you like before hitting 
 | No Fall Damage | Target takes zero fall damage this move |
 | Ignore Stability | Bypass the target's Stability defense |
 | Fast Auto-Path | Skip the direction-picker for Push/Pull and go straight-line automatically |
+| Safely | Move the target only where it comes to no harm (see [Safely](Push-Pull-Slide#safely)) |
 | Execute button | Run the movement; label shows the full move (e.g., "Execute Push 3") |
 
 ## Basic Workflow

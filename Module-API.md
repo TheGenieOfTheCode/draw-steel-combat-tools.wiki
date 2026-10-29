@@ -11,6 +11,20 @@ The full DSCT API is available at `game.modules.get('draw-steel-combat-tools').a
 | `api.forcedMovement(options)` | Execute a forced movement programmatically |
 | `api.forcedMovementUI()` | Open the Forced Movement panel |
 
+Every forced movement chat message carries flags for logs under `flags['draw-steel-combat-tools']`: `isFmUndo`, `targetTokenId`, `targetSceneId`, `finalPos` (`x`, `y`, `elevation` of the landing square), `noMove` when the move was cut to 0 squares, and `fmLog`, which holds `movement` (push, pull or slide), `vertical`, `moved` (squares actually moved) and `source` (`name`, `src`, `tokenId`, `sceneId` of the creature that caused it, or null). A message covering several creatures has `isCombined` and an `entries` list, each entry with its own `fmLog`.
+
+---
+
+## Movement Handlers
+
+Another module can take over forced movement, teleports or falls. Each registration replaces the last, and registering `null` hands the job back to Combat Tools.
+
+| Function | Description |
+|---|---|
+| `api.registerForcedMovementHandler(handler)` | `handler.forcedMovement(options)` runs every push, pull and slide, from enrichers, rows and the panel. `handler.bypassNextFmGate()` is called in place of Combat Tools' own. An optional `handler.ownsMessage(message)` returning true makes Combat Tools leave that chat message's undo alone |
+| `api.registerTeleportHandler(handler)` | `handler.teleport(tokenDocument, { distance, color, duration, adjacentTo })` runs every teleport except moving a creature into another's space, and returns an id. An optional `handler.teleswap(documentA, documentB, { distance, color, duration })` runs swaps and returns an object of ids keyed by token ID. An optional `handler.undo(tokenDocument, id)` lets an advanced enricher undo either |
+| `api.registerFallHandler(fn)` | `fn(token, targetElevation, { silent, skipConfirm })` replaces `api.fall` everywhere |
+
 ---
 
 ## Conditions
@@ -64,6 +78,76 @@ Applying Grabbed with `applyStatus` makes a full grab, the same as the Grab pane
 | `api.triggeredActions()` | Open the Triggered Actions panel |
 | `api.disguisePanel()` | Toggle I'm No Threat |
 | `api.damageConditionsUI()` | Open the D&C panel |
+| `api.presetChoose(ability, picks)` | Answer an ability's [Choose](Choose) prompt ahead of its next use. Returns true when the picks fit |
+| `api.squadAttack(ability, assignments)` | Use a minion squad's ability with each minion's target already chosen. `assignments` is a Map, or a list of pairs, from minion token ID to target token ID |
+| `api.globalModifiers.addRoll(message, modifiers)` | Add power roll modifiers to every target of an ability's chat message |
+| `api.globalModifiers.addDamage(message, modifiers)` | Add damage modifiers to every target of an ability's chat message |
+
+`ability` is the ability item or its UUID. `picks` is a choice's name or index, a list of them for a Choose effect that picks several, or an object keyed by Choose effect name or ID when the ability has more than one. The picks last 5 minutes.
+
+The modifiers for `globalModifiers` take the same shape as the ones on [Visible Modifiers](Visible-Modifiers#for-module-developers), such as `{ kind: 'edge', amount: 1, reason: 'Flanking' }` for a roll or `{ kind: 'half', label: 'Shield' }` for damage.
+
+### Ability flags
+
+These flags go on an ability item under `flags['draw-steel-combat-tools']`.
+
+| Flag | Value | What it does |
+|---|---|---|
+| `chainTargets` | `{ links, range }` | After the roll, the user picks up to `links` more creatures or objects one at a time, each within `range` squares of the last, and each joins the targets with the same power roll |
+| `spendTargets` | `{ max, per }` | The ability can take up to `max` extra targets, each costing `per` of its Spend. The ability window's Spend starts at what the extra targets need |
+| `openingReach` | `true` | Targets out of sight can still be picked when a path through an opening reaches them within range. The picker draws the path |
+| `templateSpawn` | `{ name, uuid }` | Placing the ability's area also places a hidden object token of that name filling it, removed with the area. The object actor is found by name, or created by the Director from `uuid`. Needs **Clear Placed Areas** on |
+
+---
+
+## Advanced Enrichers
+
+`api.advancedEnrichers.registerKind(enricherId, kind)` gives another module's enricher the faces, apply and undo of [Advanced Enrichers](Advanced-Enrichers).
+
+`enricherId` is the `id` of an enricher in `CONFIG.TextEditor.enrichers`. It needs an `onRender`, and has to be registered before `registerKind` is called.
+
+| Field | Required | What it does |
+|---|---|---|
+| `id` | Yes | A name for the kind |
+| `applyMany(ctx, docs)` | Yes | Applies the enricher to these token documents and returns `{ [tokenUuid]: record }`. A target with a record counts as applied. `ctx` holds `message`, `a` (the link) and `st` (the stored state) |
+| `undo(doc, record)` | No | Undoes it for one target, given the record `applyMany` returned |
+| `recipient` | No | `'targets'` (the default) starts with the chat message's targets, `'speaker'` starts with the user |
+| `chipIcon` | No | A Font Awesome class, or a function of the link returning one |
+| `test(element, a)` | No | Narrows which of this enricher's links the kind handles, when one enricher has several kinds |
+
+```js
+Hooks.once('setup', () => {
+  game.modules.get('draw-steel-combat-tools')?.api?.advancedEnrichers?.registerKind('my.enricher', {
+    id: 'myKind',
+    recipient: 'speaker',
+    async applyMany(ctx, docs) {
+      const out = {};
+      for (const doc of docs) out[doc.uuid] = { done: await doMyThing(doc, ctx.a.dataset) };
+      return out;
+    },
+    undo: async (doc, record) => undoMyThing(doc, record),
+  });
+});
+```
+
+A chat message created with `flags['draw-steel-combat-tools'].autoApply` set to true treats every advanced enricher on it as one that applies automatically, so **Apply My Abilities Automatically** applies them all when it runs on that message.
+
+---
+
+## Services
+
+Combat Tools offers these through CTLib's `services`, and asks for two that another module can offer. Call them with `ctlib.services.get(name)?.(...)`.
+
+| Service | Offered by | What it does |
+|---|---|---|
+| `undoAutoEnrichers(message)` | Combat Tools | Undoes every applied advanced enricher on a chat message |
+| `reapplyDamageRow(message, targetKey)` | Combat Tools | Clicks the Target Damage apply damage button again for one target, on a chat message that was applied automatically. Returns true when it did |
+| `redealDamageRow(message, targetKey)` | Combat Tools | Undoes and reapplies the damage for one target, for instance after adding a modifier. Returns true when it did |
+| `undoDamageRow(message, targetKey)` | Combat Tools | Undoes the damage for one target and leaves it unapplied, so a modifier can be added before it is applied again. Returns true when it did |
+| `jumpToReach(casterToken, { range, candidates })` | Another module | Called and awaited before the target picker opens when nothing is in range, so the caster can be moved first. `candidates` are the token documents the ability could target at any distance |
+| `canJumpToReach(casterToken, { range, candidates })` | Another module | Asked when nothing is in range. Returning true opens the target picker instead of warning that there are no valid targets |
+
+`targetKey` is Target Damage's key for the target: the token's UUID with every `.` turned into `__`.
 
 ---
 
