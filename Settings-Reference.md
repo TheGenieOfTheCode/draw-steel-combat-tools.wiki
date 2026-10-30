@@ -46,6 +46,7 @@ These sit directly on the tab. A row marked (window) or (button) opens something
 | Line of Effect | (window) | Corner to corner line of effect, who shows through the fog, and peeking around corners. See [Line of Effect](#line-of-effect). |
 | Squad Tools Settings | (window) | Group actions, squad labels, turns taken together, the squad HUD and squads in damage panels. See [Squad Tools](#squad-tools). |
 | Complete Encounter Window | Show It (System Default) | The system asks about victories and resets whenever a combat ends. Accepting answers it with its defaults (1 victory, temporary Stamina, heroic resources and surges reset) without showing it; skipping closes it and applies nothing. |
+| Engaging in Hostilities | On | When combat starts or an NPC joins it, neutral NPCs turn Hostile and Noncombatants turn Neutral, so rules that look for enemies, like the bane on a ranged strike next to an enemy, count the right tokens. The Director gets a whisper with each changed token's portrait; click one to switch it back. Secret tokens are left alone and named in the whisper. |
 
 ### Table and Interface
 

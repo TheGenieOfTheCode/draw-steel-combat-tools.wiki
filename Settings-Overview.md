@@ -87,7 +87,7 @@ Sections: **Group Actions** (squad targeting, which also needs Ability Targeting
 
 See [Squad Targeting](Squad-Targeting) and [Squad Labels](Squad-Labels).
 
-The **Complete Encounter Window** setting sits on the tab at the end of this group.
+The **Complete Encounter Window** and **Engaging in Hostilities** settings sit on the tab at the end of this group.
 
 ---
 

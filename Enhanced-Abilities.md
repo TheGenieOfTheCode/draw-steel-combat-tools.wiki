@@ -27,6 +27,19 @@ These, and Bloodbound Band's damage, are triggered abilities that [Draw Steel: T
 
 Movement they grant, like Harlequin Gambit's move or Bait and Ambush's shift, stays as text for you to resolve at the table.
 
+### Features with choices
+
+**Melodrama**, the Troubadour's 4th level feature, gives each of its choices as a feature of its own instead of one block of text. It asks for two picks:
+
+- **First Event**: one of the five new events that grant drama.
+- **Second Choice**: another new event, or one event you already have, which then grants 1 more drama.
+
+Each event lands on the sheet as its own feature, such as **Melodrama: Natural 2**. The extra drama is a copy of the event it raises, such as **Melodrama: More from a Natural 19 or 20**, which reads "gain 4 drama instead of 3". [Draw Steel: Triggers](https://github.com/TheGenieOfTheCode/draw-steel-triggers/wiki/Heroic-Resource-Gains) gains drama from exactly the features on the sheet, so there is nothing to turn on. A raise of an event the hero doesn't have grants nothing.
+
+With **Overwrite On Import** set to **Always Overwrite**, the level up window asks for both picks along with everything else. Otherwise, or whenever Melodrama arrives without its picks, such as when it is swapped onto a Troubadour who already had it, a chat message whispered to the hero's owners and the Director carries a **Choose** button that opens the same window. Once the picks are made, the button reads **Chosen**.
+
+To change the picks later, use the arrow button beside each choice on the feature's **Advancement** tab.
+
 ## How they reach your actors
 
 **Basic** entries, such as Hide and Search, are handed to **every actor**. The first time a world loads you are asked whether you want them, and you are asked again on updates. The prompt **remembers your answer**: a remembered yes keeps every actor current on each load, a remembered no adds nothing. The setting behind it is **Keep Enhanced Abilities Current**, so you can change your mind later without hunting for the prompt.
@@ -44,6 +57,8 @@ Import Soulsight from the Draw Steel compendium onto a demon and what lands on t
 This is how class abilities, monster features and kits reach you, since they are never handed out. You import the ability you were going to take anyway and get the enhanced one.
 
 The swap only fires when an entry in the pack has the same identifier **and the same type** as what you imported, so a feature is never swapped for an ability. It follows the same **Keep Enhanced Abilities Current** setting as everything else, and it never touches a **locked** copy.
+
+A swapped feature that comes with choices, like [Melodrama](#features-with-choices), posts a chat message asking for them.
 
 Some entries carry only effects, like Bloodbound Band's Bonded effect. Those add their effects to your copy and leave its name, text and everything else alone, so they never ask before doing it.
 
