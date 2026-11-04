@@ -1,10 +1,12 @@
 # Target Damage Integration
 
+> **This page is for Draw Steel 1.1.** Draw Steel 1.2 gives every target a section of its own in the chat message, so Target Damage is not needed there and should be left off. See [Target Sections](Target-Sections).
+
 [Draw Steel: Target Damage](https://github.com/OmerCora/draw-steel-target-damage) (DSTD) replaces the system's damage buttons with a per-target panel, one collapsible box per target. When it is active, DSCT stops running its own damage automation and moves every button it would have added into those boxes instead.
 
 > **Visual coming soon**
 
-This is the single most impactful module to pair with DSCT. Several DSCT features exist only in this combination, including the whole chat half of [Visible Modifiers](Visible-Modifiers) and the per-target presentation of [Flat Effects](Flat-Effects).
+On Draw Steel 1.1, this is the single most impactful module to pair with DSCT. Several DSCT features exist only in this combination, including the whole chat half of [Visible Modifiers](Visible-Modifiers) and the per-target presentation of [Flat Effects](Flat-Effects).
 
 ## What Changes
 
@@ -115,7 +117,7 @@ If DSTD's own area targeting is enabled, placing a template targets the tokens i
 
 ## Settings
 
-Target Damage is required, so these are not filed away under compatibility. They live in the menus they belong to.
+These are not filed away under compatibility. They live in the menus they belong to.
 
 | Setting | Menu | What It Does |
 |---|---|---|
@@ -138,6 +140,7 @@ Related settings live in their own windows: **Group Actions** and **Group Squads
 
 ## Related Pages
 
+- [Target Sections (Draw Steel 1.2)](Target-Sections)
 - [Visible Modifiers](Visible-Modifiers)
 - [Potency Checks](Potency-Checks)
 - [Effect Modifiers](Effect-Modifiers)

@@ -59,7 +59,9 @@ Keep track of squads effortlessly, from their labels and captains to their turns
 
 DSCT detects the modules you have and adapts to them, and the Compatibility settings only show sections for what is actually active.
 
-**[Draw Steel: Target Damage](Target-Damage-Integration)** is a requirement rather than an option. DSCT puts all of its buttons into that module's per-target rows, and several features exist only there, including the chat half of [Visible Modifiers](Visible-Modifiers) and per-target [Flat Effects](Flat-Effects).
+On Draw Steel 1.1, **[Draw Steel: Target Damage](Target-Damage-Integration)** is recommended. DSCT puts its buttons into that module's per-target rows, including the chat half of [Visible Modifiers](Visible-Modifiers) and per-target [Flat Effects](Flat-Effects).
+
+On Draw Steel 1.2, the system gives every target a section of its own, and DSCT works inside those. Leave Target Damage off there. See [Target Sections](Target-Sections).
 
 DSCT also integrates with DS Terrain Designer, Tagger, Health Estimate, Draw Steel: Ability HUD, Draw Steel Plus, and others, with no configuration needed.
 

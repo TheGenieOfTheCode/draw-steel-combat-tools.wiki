@@ -4,7 +4,7 @@ Uses the system's own Frightened condition, makes sure it always knows who cause
 
 ## Applying Frightened
 
-Every way of applying Frightened works: the token HUD, the actor sheet, an ability's effect button, an apply [enricher](https://github.com/MetaMorphic-Digital/draw-steel/wiki/Enrichers) in ability text, the Target Damage message, and the [Damage & Conditions Panel](Damage-and-Conditions-Panel).
+Every way of applying Frightened works: the token HUD, the actor sheet, an ability's effect button, an apply [enricher](https://github.com/MetaMorphic-Digital/draw-steel/wiki/Enrichers) in ability text, the Target Damage message on Draw Steel 1.1, and the [Damage & Conditions Panel](Damage-and-Conditions-Panel).
 
 Frightened always needs a source, the creature causing the fear:
 

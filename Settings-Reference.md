@@ -8,7 +8,9 @@ Inside a window, a setting that depends on another sits indented under it and gr
 
 A setting that only takes effect after a reload carries a blue **Reload** badge. There are four: the Ability Automation and Conditions master switches, the Draw Steel Stealth master switch, and Super Compact Enrichers. Everything else applies as soon as you save, and saving a window only asks you to reload when one of those four actually changed.
 
-DSCT requires **libWrapper**, **socketlib**, **Color Picker**, **Draw Steel: Target Damage** and **Draw Steel: CTLib**, and Foundry installs them with it. A great deal of the module works by patching Foundry and the system through libWrapper, and a great deal more is presented inside the Target Damage panel, so nothing here is written as though either might be missing.
+DSCT requires **libWrapper**, **socketlib**, **Color Picker** and **Draw Steel: CTLib**, and Foundry installs them with it. A great deal of the module works by patching Foundry and the system through libWrapper, so nothing here is written as though it might be missing.
+
+On Draw Steel 1.1, **Draw Steel: Target Damage** is recommended, and several settings below change its panel. On Draw Steel 1.2, leave it off: the system gives every target a section of its own, and those settings do nothing. See [Target Sections](Target-Sections).
 
 ## Finding a Setting
 
@@ -103,6 +105,8 @@ These sit directly on the tab. A row marked (window) or (button) opens something
 
 ### Applying Results
 
+These work on Target Damage's panel, on Draw Steel 1.1. On Draw Steel 1.2, each target's section shows its own potency verdict, see [Target Sections](Target-Sections).
+
 | Setting | Default | What It Does |
 |---|---|---|
 | Apply My Abilities Automatically | Off | When you use one of your own abilities on targets, apply everything as soon as the result is in, one effect at a time. Grabs, teleports and pushes without Auto stay manual. For the Director, that is every creature no online player owns. Everyone sets their own. |
@@ -125,6 +129,7 @@ These sit directly on the tab. A row marked (window) or (button) opens something
 | Compact Modifier Pills | Off | Modifier pills in chat messages shrink to their amount and show their full detail on hover. Everyone sets their own. |
 | Modifier Editors | On | Replaces the edit roll and edit damage windows on an ability in chat with compact editors in the Alternative Ability Roll UI style. What you add is listed under the roll or the damage and can be taken off again. |
 | Cog Opens Add Modifier Directly | On | The cog on a damage or power roll row goes straight to adding one modifier, instead of opening the editor first. Hold Shift while clicking it for the full editor. |
+| Modified Marker on Results | On | Shows a cog beside the target picture when modifiers changed a result. Hover it to list them by section, click it to open the result menu. Draw Steel 1.2. Everyone sets their own. |
 
 ### Damage Rules
 
@@ -292,7 +297,7 @@ While Draw Steel: Target Damage is active, Damage Buttons Follow Your Target and
 | Setting | Default | What It Does |
 |---|---|---|
 | Frightened | On | A frightened creature cannot willingly move closer to whatever frightens it. The system handles its bane and edge. |
-| Taunted | On | Adds an Apply Taunted button to Target Damage messages. The system handles the double bane. |
+| Taunted | On | Adds an Apply Taunted button to Target Damage messages, on Draw Steel 1.1. The system handles the double bane. |
 | One Judgement, One Mark | On | A new judgement ends the Censor's last one, and a creature carries one mark: Mark ends the Tactician's oldest (two with Anticipation). Works with the system's own effect and Combat Tools' alike. |
 | Allow Illegal Movement | Off | Let a creature move anyway when a condition should stop it, warning you instead of blocking the move. |
 

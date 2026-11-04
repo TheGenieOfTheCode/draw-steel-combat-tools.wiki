@@ -83,6 +83,8 @@ Other enrichers typed into an ability's text by hand wait for a click. So does a
 
 When the enrichers cover everything a chat message does, its Target Damage panel hides. The panel's own apply rows give way to apply enrichers in the same message.
 
+Applying automatically runs on Target Damage's panel, so it needs Draw Steel 1.1 with Target Damage active. On Draw Steel 1.2, advanced enrichers still find the targets of the chat message and apply from the text when clicked. See [Target Sections](Target-Sections).
+
 ## Options
 
 These go inside any enricher's brackets, after the formula, and work on damage, heal, gain, apply, push, pull, slide, teleport and cleanse.

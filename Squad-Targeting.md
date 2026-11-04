@@ -4,7 +4,9 @@ When one minion in a squad uses a signature ability, the whole squad strikes wit
 
 > **Visual coming soon**
 
-> **Draw Steel: Target Damage is required.** Squad Targeting is built on the per-target rows that module provides, and does nothing without it. See [Target Damage Integration](Target-Damage-Integration).
+> **On Draw Steel 1.1, Draw Steel: Target Damage is required.** Squad Targeting is built on the per-target rows that module provides, and does nothing without it. See [Target Damage Integration](Target-Damage-Integration).
+>
+> On Draw Steel 1.2, leave Target Damage off. The extra free strikes show as **Free Strike** damage modifiers in each target's section of the chat message, and the system's own Minions field in the roll window is hidden while Group Actions is on. See [Target Sections](Target-Sections#squads).
 
 ## When It Runs
 
@@ -14,7 +16,7 @@ The picker appears when all of these are true:
 - The ability is a **signature** ability
 - **Group Actions** is enabled, along with the **Squad Tools** switch above it
 - The Ability Automation master toggle is on, since the picker runs as part of an ability
-- Draw Steel: Target Damage is active
+- On Draw Steel 1.1, Draw Steel: Target Damage is active. On Draw Steel 1.2, it is not
 
 The squad is read from the combat group, and each minion is checked against the ability's range on its own, so only the minions that can actually reach something take part.
 
@@ -60,6 +62,8 @@ That extra damage is added straight into the target's damage total, and appears 
 
 Hovering the Primary Attacker modifier draws a thick black and gold line to the minion it names.
 
+On Draw Steel 1.2, each additional minion adds a **Free Strike** modifier, named after that minion, to the damage in the target's section. There is no Primary Attacker modifier there.
+
 ## Adjacent Enemy on Ranged Strikes
 
 A squad attacking at range is really several minions in several places, so a single bane covering the whole squad is wrong. For ranged squad abilities, DSCT removes the system's blanket **Adjacent Enemy** bane and works it out per target instead.
@@ -82,6 +86,7 @@ All three live in the **Squad Tools** window, in its Group Actions section, and 
 - [Squad Simultaneous Turns](Squad-Simultaneous-Turns)
 - [Floating Squad HUD](Squad-HUD)
 - [Target Damage Integration](Target-Damage-Integration)
+- [Target Sections](Target-Sections)
 - [Visible Modifiers](Visible-Modifiers)
 - [Target Pickers](Target-Pickers)
 - [Settings Reference](Settings-Reference)

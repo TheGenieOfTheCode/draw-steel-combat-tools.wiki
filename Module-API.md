@@ -85,7 +85,7 @@ Applying Grabbed with `applyStatus` makes a full grab, the same as the Grab pane
 
 `ability` is the ability item or its UUID. `picks` is a choice's name or index, a list of them for a Choose effect that picks several, or an object keyed by Choose effect name or ID when the ability has more than one. The picks last 5 minutes.
 
-The modifiers for `globalModifiers` take the same shape as the ones on [Visible Modifiers](Visible-Modifiers#for-module-developers), such as `{ kind: 'edge', amount: 1, reason: 'Flanking' }` for a roll or `{ kind: 'half', label: 'Shield' }` for damage.
+The modifiers for `globalModifiers` take the same shape as the ones on [Visible Modifiers](Visible-Modifiers#for-module-developers), such as `{ kind: 'edge', amount: 1, reason: 'Flanking' }` for a roll or `{ kind: 'half', label: 'Shield' }` for damage. Both work on Draw Steel 1.1 and 1.2, and return how many modifiers were added. On 1.2 they go into every target section, and a roll modifier of kind `potency` changes the potency of each target's effects. See [Result Modifiers](#result-modifiers-draw-steel-12).
 
 ### Ability flags
 
@@ -147,7 +147,7 @@ Combat Tools offers these through CTLib's `services`, and asks for two that anot
 | `jumpToReach(casterToken, { range, candidates })` | Another module | Called and awaited before the target picker opens when nothing is in range, so the caster can be moved first. `candidates` are the token documents the ability could target at any distance |
 | `canJumpToReach(casterToken, { range, candidates })` | Another module | Asked when nothing is in range. Returning true opens the target picker instead of warning that there are no valid targets |
 
-`targetKey` is Target Damage's key for the target: the token's UUID with every `.` turned into `__`.
+`targetKey` is Target Damage's key for the target: the token's UUID with every `.` turned into `__`. The three damage row services are offered only while Target Damage is active, on Draw Steel 1.1.
 
 ---
 
@@ -209,13 +209,18 @@ The handle returned by `begin` carries `setStatus`, `flashWarning`, `setTokens`,
 
 ## Visible Modifiers
 
+`api.rollDialog.addPill` and the damage modifier helpers work on both systems. The functions that write to a chat message by `targetKey`, the provider, `damagePills.setEnabled` and `extraDamage` work with Target Damage, on Draw Steel 1.1. On Draw Steel 1.2, use [Result Modifiers](#result-modifiers-draw-steel-12) instead.
+
 | Function | Description |
 |---|---|
 | `api.rollDialog.addPill(app, options)` | Add a modifier to an open roll dialog |
-| `api.rollDialog.addResultPill(messageId, targetKey, pill)` | Add a modifier under one target's result on a message already in chat, including a Base Roll or a potency change |
+| `api.rollDialog.addResultPill(messageId, targetKey, pill)` | Add a modifier under one target's result on a message already in chat, including a Base Roll or a potency change. Draw Steel 1.1 |
 | `api.rollDialog.potencyVerdict({ actor, characteristic, value, shift, force, resistWith })` | Run the potency check for one target, returning the potency, the target's score and whether it is affected |
-| `api.rollDialog.potencyEffectsOf(messageId, targetKey)` | List the effects with a potency that a message applies to one target, as `{ effectId, label }` |
-| `api.damagePills.registerProvider(fn)` | Register a provider of extra damage modifiers |
+| `api.rollDialog.potencyEffectsOf(messageId, targetKey)` | List the effects with a potency that a message applies to one target, as `{ effectId, label }`. Draw Steel 1.1 |
+| `api.damagePills.registerProvider(fn)` | Register a provider of extra damage modifiers. Draw Steel 1.1 |
+| `api.damagePills.setEnabled(message, { targetUuid, label, enabled })` | Switch a provider's damage modifier off or back on, by its label: the one for `targetUuid`, or the message-wide one when it is left out. Draw Steel 1.1 |
+| `api.extraDamage.add(message, { targetUuid, id, amount, type, label, enabled })` | Add a separate damage row of its own type for one target. Draw Steel 1.1 |
+| `api.extraDamage.setEnabled(message, { targetUuid, id, enabled })` | Switch such a row off or back on. Draw Steel 1.1 |
 | `api.damagePills.open(config)` | Open the damage modifier editor directly |
 | `api.damagePills.fold(base, pills)` | Compute the final amount from a base and a modifier list |
 | `api.damagePills.displayList(pills)` | Resolve a modifier list into what should be shown |
@@ -223,6 +228,32 @@ The handle returned by `begin` carries `setStatus`, `flashWarning`, `setTokens`,
 | `api.damagePills.typeLabel(type)` | Localized label for a damage type |
 
 A provider is called with the chat message and returns `{ opId, pill }` entries. An `opId` of `'*'` fans one modifier across every damage row in the message. See [Visible Modifiers](Visible-Modifiers), [Potency Checks](Potency-Checks) and [Effect Modifiers](Effect-Modifiers).
+
+---
+
+## Result Modifiers (Draw Steel 1.2)
+
+On Draw Steel 1.2, `api.resultModifiers` adds and switches the modifiers in each target's section of an ability chat message. See [Target Sections](Target-Sections).
+
+`target` is a token, a token document, an actor, a UUID, or the section's part ID. The `add` calls return true when they added the modifier, and false when the section was not found. Damage, power roll, potency and forced movement modifiers are also skipped, returning false, when the same one is already there.
+
+| Function | Description |
+|---|---|
+| `api.resultModifiers.active()` | True on Draw Steel 1.2 with Target Damage off, when the functions below do anything |
+| `api.resultModifiers.partFor(message, target)` | The target's section. With no target, the ability's own result |
+| `api.resultModifiers.pills(message, target)` | The section's modifiers, as `{ partId, roll, damage }`, where `damage` is keyed by roll index |
+| `api.resultModifiers.addDamage(message, target, pill, { index })` | Add a damage modifier, such as `{ kind: 'delta', value: 2, label: 'Fire Surge', src: 'Ash' }`. `index` picks the damage roll, the first by default |
+| `api.resultModifiers.setDamageEnabled(message, target, { label, src, kind }, enabled)` | Switch damage modifiers with that label off or back on |
+| `api.resultModifiers.addRoll(message, target, pill)` | Add a power roll modifier, such as `{ kind: 'edge', amount: 1, reason: 'Flanking' }`. The tier and damage are worked out again |
+| `api.resultModifiers.setRollEnabled(message, target, { reason, src, kind }, enabled)` | Switch power roll modifiers with that reason off or back on |
+| `api.resultModifiers.addPotency(message, target, { amount, reason, src, effectId })` | Raise or lower the potency of the target's effects, or of one effect with `effectId` |
+| `api.resultModifiers.potencyEffects(message, target)` | List the target's effects with a potency, as `{ effectId, label }` |
+| `api.resultModifiers.addEffect(message, target, pill)` | Add an applied effect modifier, with `effectId` and a `kind` of `effectEnd`, `saveMod`, `recurAmount`, `recurMult`, `recurType` or `recurIgnore` |
+| `api.resultModifiers.addForced(message, target, { distance, label, desc, src, changes }, { index })` | Add a forced movement modifier. `distance` adds squares, and `changes` sets fields such as `movement`, `vertical` or `ignoreStability` |
+| `api.resultModifiers.setForcedEnabled(message, target, { label, src }, enabled, { index })` | Switch forced movement modifiers with that label off or back on |
+| `api.resultModifiers.addTarget(message, token)` | Add a target section for another creature, with the same power roll as the others |
+
+Every modifier can carry `src` (the name of what caused it), `srcTokenId`, and `source` (`'trigger'`, `'surge'` or `'manual'`), which the tooltips show.
 
 ---
 

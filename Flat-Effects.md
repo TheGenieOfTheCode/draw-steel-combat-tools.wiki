@@ -42,6 +42,8 @@ A flat Damage effect that goes to each target, with one damage type the ability'
 
 An effect that can't be written as an enricher, such as damage worked out per target with `@target`, keeps its own row in the Target Damage panel. With Advanced Enrichers off, every flat effect gets a row there instead, with apply, undo and edit controls. Grant Action needs Advanced Enrichers.
 
+On Draw Steel 1.2, those rows are buttons in each target's section of the chat message, acting on that section's target, and a flat Damage effect that joins the rolled damage shows as a damage modifier there. See [Target Sections](Target-Sections).
+
 With **Apply My Abilities Automatically** on, flat effects apply along with the rest of the chat message. A Teleport, a Cleanse without **Every Match**, a Forced Movement not set to auto path, and anything that costs a resource wait for a click.
 
 ## Who It Reaches
@@ -176,5 +178,6 @@ A flat Damage enricher's cog opens the [Visible Modifiers](Visible-Modifiers) da
 - [Enrichers](Enrichers)
 - [Visible Modifiers](Visible-Modifiers)
 - [Target Damage Integration](Target-Damage-Integration)
+- [Target Sections](Target-Sections)
 - [Teleport](Teleport)
 - [Settings Reference](Settings-Reference)

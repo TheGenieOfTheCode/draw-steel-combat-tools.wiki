@@ -6,17 +6,20 @@ Visible Modifiers is the system that shows every edge, bane, bonus, penalty, and
 
 An individual entry is called a **modifier**. It carries a name, an amount, and often a source token, and most of them can be clicked to switch off.
 
-> **Draw Steel: Target Damage is required for most of this.**
+> **On Draw Steel 1.1, Draw Steel: Target Damage is needed for most of this.**
 >
-> Visible Modifiers is built on top of [Draw Steel: Target Damage](Target-Damage-Integration), and that is where the system actually lives. Without it, the roll dialog still lists modifiers by name, but nothing survives the roll: there are no modifiers under a result in chat, nothing to toggle after the fact, and no modifier editors. If you want the system described on this page, make sure you are using [Draw Steel: Target Damage](Target-Damage-Integration).
+> On Draw Steel 1.1, the chat half of Visible Modifiers lives in [Draw Steel: Target Damage](Target-Damage-Integration). Without it, the roll dialog still lists modifiers by name, but nothing survives the roll: there are no modifiers under a result in chat, nothing to toggle after the fact, and no modifier editors.
+>
+> On Draw Steel 1.2, leave Target Damage off. Each target's section in the chat message has its own modifier windows, opened from its three dots menu. See [Target Sections](Target-Sections).
 
 ## Where Modifiers Appear
 
 | Place | What you see | Requires |
 |---|---|---|
 | Roll dialog | Every edge and bane that applies to this roll, listed by name | Alternative Ability Roll UI |
-| Under a power roll in chat | Each target's modifiers, with the tier updating as you toggle them | Power Roll Modifiers in Chat, plus Draw Steel: Target Damage |
-| Under a damage button in chat | Halves, doubles, bonuses, surges, and damage type changes | Modifier Editors, plus Draw Steel: Target Damage |
+| Under a power roll in chat | Each target's modifiers, with the tier updating as you toggle them | Power Roll Modifiers in Chat, plus Draw Steel: Target Damage on Draw Steel 1.1 |
+| Under a damage button in chat | Halves, doubles, bonuses, surges, and damage type changes | Modifier Editors, plus Draw Steel: Target Damage on Draw Steel 1.1 |
+| A target's section in chat | The same modifiers, in windows opened from the three dots menu | Draw Steel 1.2, see [Target Sections](Target-Sections) |
 
 ## In the Roll Dialog
 
@@ -57,7 +60,7 @@ In chat every die is shown in the order it was rolled, with the dropped ones fad
 
 ## In Chat
 
-With [Draw Steel: Target Damage](Target-Damage-Integration) active, the modifiers travel with the roll into the chat message and appear under each target's result.
+With [Draw Steel: Target Damage](Target-Damage-Integration) active on Draw Steel 1.1, the modifiers travel with the roll into the chat message and appear under each target's result. On Draw Steel 1.2 they appear in each target's section instead, see [Target Sections](Target-Sections).
 
 Click a modifier to switch it off. The tier is recalculated immediately and retroactively, so a bane you should not have taken can be removed after the fact without rerolling. Click it again to switch it back on. Modifiers that were already disabled in the roll dialog stay visible in chat as crossed out, so nothing silently disappears.
 
@@ -137,11 +140,11 @@ When that hero adds a surge in the damage editor, the Add Modifier dialog shows 
 
 ## Squad Strikes
 
-When a minion squad attacks, the contribution of each minion shows up as damage modifiers: a **Primary Attacker** modifier naming the minion who acted, and a **Free Strike** modifier for each additional minion joining in. See [Squad Labels](Squad-Labels).
+When a minion squad attacks, the contribution of each minion shows up as damage modifiers: a **Primary Attacker** modifier naming the minion who acted, and a **Free Strike** modifier for each additional minion joining in. See [Squad Labels](Squad-Labels). On Draw Steel 1.2, each additional minion adds a **Free Strike** modifier in that target's section.
 
 ## For Module Developers
 
-Other modules can contribute their own modifiers.
+Other modules can contribute their own modifiers. The functions below work with Target Damage on Draw Steel 1.1. On Draw Steel 1.2, use `api.resultModifiers` and `api.globalModifiers`, see [Module API](Module-API#result-modifiers-draw-steel-12).
 
 | Function | Description |
 |---|---|
@@ -175,6 +178,7 @@ See [Module API](Module-API) for the full surface.
 ## Related Pages
 
 - [Target Damage Integration](Target-Damage-Integration)
+- [Target Sections](Target-Sections)
 - [Effect Modifiers](Effect-Modifiers)
 - [Potency Checks](Potency-Checks)
 - [Flat Effects](Flat-Effects)

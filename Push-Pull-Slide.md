@@ -77,7 +77,7 @@ A move cut to 0 squares still posts a chat message, saying what stopped it.
 
 ## Forced Movement From Abilities
 
-An ability's own push, pull or slide appears as a row under each target in the [Target Damage](Target-Damage-Integration#forced-movement) panel.
+An ability's own push, pull or slide appears as a row under each target in the [Target Damage](Target-Damage-Integration#forced-movement) panel on Draw Steel 1.1. On Draw Steel 1.2 it is a **Forced Movement** row in each target's section, changed from the section's three dots menu. See [Target Sections](Target-Sections#forced-movement).
 
 Its distance can use `@spend`, the Heroic Resource spent on the ability beyond its cost. `push 1 + @spend` pushes 1 square farther for each extra point spent, and the extra squares show as a **Spent** modifier on the row.
 
@@ -112,3 +112,4 @@ When several tokens are targeted:
 - [Collision Rules](Collision-Rules)
 - [Effect Flags](Effect-Flags)
 - [Target Damage Integration](Target-Damage-Integration)
+- [Target Sections](Target-Sections)

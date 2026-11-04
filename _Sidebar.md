@@ -98,7 +98,8 @@
 ---
 
 **Compatibility**
-- [Target Damage Integration](Target-Damage-Integration)
+- [Target Sections (Draw Steel 1.2)](Target-Sections)
+- [Target Damage Integration (Draw Steel 1.1)](Target-Damage-Integration)
 
 ---
 

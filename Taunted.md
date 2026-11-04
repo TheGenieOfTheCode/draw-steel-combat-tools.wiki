@@ -4,7 +4,7 @@ Uses the system's own Taunted condition and makes sure it always knows who did t
 
 ## Applying Taunted
 
-Every way of applying Taunted works: the token HUD, the actor sheet, an ability's effect button, an apply [enricher](https://github.com/MetaMorphic-Digital/draw-steel/wiki/Enrichers) in ability text, the Target Damage message, Censor's Judgement, and the [Damage & Conditions Panel](Damage-and-Conditions-Panel).
+Every way of applying Taunted works: the token HUD, the actor sheet, an ability's effect button, an apply [enricher](https://github.com/MetaMorphic-Digital/draw-steel/wiki/Enrichers) in ability text, the Target Damage message on Draw Steel 1.1, Censor's Judgement, and the [Damage & Conditions Panel](Damage-and-Conditions-Panel).
 
 Taunted always needs a source, the taunting creature:
 
@@ -33,7 +33,7 @@ Taunted ends when:
 | Setting | What It Does |
 |---|---|
 | Conditions | Master toggle for everything on this page |
-| Taunted | Adds an Apply Taunted button to Target Damage messages |
+| Taunted | Adds an Apply Taunted button to Target Damage messages on Draw Steel 1.1. On Draw Steel 1.2 the system's own button in each target's section applies it |
 | Status Icons | Change the icon Taunted uses |
 
 ## Notes

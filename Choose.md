@@ -49,15 +49,15 @@ Dismissing the choice cancels the ability dialogue without anything spent.
 From there the pick is applied in four places:
 
 - **The chat message** shows the choice's Story Text, Keywords, Distance and Target, and only the effects that apply.
-- **The rolls**. Damage belonging to a mode you did not pick is not rolled at all, so it never reaches the message or the Target Damage panel. A choice with no power roll effects of its own does not make a power roll.
+- **The rolls**. Damage belonging to a mode you did not pick is not rolled at all, so it never reaches the message or the target rows. A choice with no power roll effects of its own does not make a power roll.
 - **The ability window** hides a spend attached to another mode, and hides the damage type question when nothing that is still in play offers a choice of types.
-- **The Target Damage panel** offers only the damage, forced movement and conditions that belong to the mode you picked.
+- **The Target Damage panel** offers only the damage, forced movement and conditions that belong to the mode you picked. On Draw Steel 1.2, each target's section does the same.
 
 Because the pick is recorded on the message itself, reloading or reopening the message shows the same thing, and everyone else sees what you saw.
 
 ## After the Roll
 
-The ability is used and rolled with nothing asked. The options then wait on the chat message: as buttons under "Choose one:" in the Target Damage panel, or as clickable lines in the ability's text where it has a `[[/choose]]` enricher. Only the chat message's owner can pick.
+The ability is used and rolled with nothing asked. The options then wait on the chat message: as buttons under "Choose one:" in the Target Damage panel (under the ability on Draw Steel 1.2), or as clickable lines in the ability's text where it has a `[[/choose]]` enricher. Only the chat message's owner can pick.
 
 Once you pick, the chosen line stays with its enrichers working and the others disappear. The chat message, the rolls and the panel then follow the pick as they do for Before the Use.
 

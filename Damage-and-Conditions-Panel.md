@@ -100,5 +100,6 @@ Damage and conditions are independent. You can apply one, the other, or both in 
 - [Taunted](Taunted)
 - [Bleeding](Bleeding)
 - [Target Pickers](Target-Pickers)
-- [Target Damage Integration](Target-Damage-Integration)
+- [Target Damage Integration (Draw Steel 1.1)](Target-Damage-Integration)
+- [Target Sections (Draw Steel 1.2)](Target-Sections)
 - [Settings Reference](Settings-Reference)

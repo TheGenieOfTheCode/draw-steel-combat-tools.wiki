@@ -2,7 +2,7 @@
 
 Condition rows on a chat message get their own cog, so you can change how a condition lands on one target before you apply it: its potency, how long it lasts, its saving throw, and any recurring damage it carries.
 
-> **Draw Steel: Target Damage is required.** These rows are part of [Target Damage Integration](Target-Damage-Integration).
+> On Draw Steel 1.1, these rows are part of [Target Damage Integration](Target-Damage-Integration) and need Draw Steel: Target Damage. On Draw Steel 1.2, each applied effect has a **Modify** entry in its target section's three dots menu instead, offering the duration, saving throw and recurring damage modifiers below. Potency changes there come from the system's **Adjust Potency** and from triggers. See [Target Sections](Target-Sections#applied-effects).
 
 ## The cog
 
@@ -53,3 +53,4 @@ Draw Steel: Triggers adds these pills itself when a triggered action changes an 
 - [Recurring Damage](Recurring-Damage)
 - [Visible Modifiers](Visible-Modifiers)
 - [Target Damage Integration](Target-Damage-Integration)
+- [Target Sections](Target-Sections)

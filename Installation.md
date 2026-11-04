@@ -2,7 +2,9 @@
 
 ## Requirements
 
-DSCT requires four modules, and Foundry offers to install them alongside it: **libWrapper**, **socketlib**, **Color Picker** and **[Draw Steel: Target Damage](Target-Damage-Integration)**. They are requirements rather than suggestions because the module is built on them, and most of what it does either patches something through libWrapper or presents itself inside the Target Damage panel.
+DSCT requires **libWrapper**, **socketlib**, **Color Picker** and **[Draw Steel: CTLib](https://github.com/TheGenieOfTheCode/draw-steel-ctlib/wiki)**, and Foundry offers to install them alongside it. Most of what the module does patches something through libWrapper, and CTLib is the shared code the Combat Tools family is built on.
+
+DSCT runs on Draw Steel 1.1 and 1.2. On Draw Steel 1.1, also install **[Draw Steel: Target Damage](Target-Damage-Integration)**: DSCT puts its per-target buttons and modifiers into that module's panel. On Draw Steel 1.2 the system has a section for each target of its own, so leave Target Damage off. See [Target Sections](Target-Sections).
 
 ## Settings
 

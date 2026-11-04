@@ -2,7 +2,7 @@
 
 When an ability applies a condition with a potency, Combat Tools checks it against each target for you and marks the row **Affected** or **Resisted**.
 
-> **Draw Steel: Target Damage is required.** The check lives on the per-target rows of [Target Damage Integration](Target-Damage-Integration).
+> On Draw Steel 1.1, the check lives on the per-target rows of [Target Damage Integration](Target-Damage-Integration) and needs Draw Steel: Target Damage. This page describes that. On Draw Steel 1.2, each applied effect gets an **Applied Effect** row in its target's section that reads **Applies** or **Resisted**, whatever the Potency Checks setting. See [Target Sections](Target-Sections#the-applied-effect-row).
 
 ## The stamp
 
@@ -49,5 +49,6 @@ With auto-apply, a condition waits while a triggered action is holding the damag
 
 - [Effect Modifiers](Effect-Modifiers)
 - [Target Damage Integration](Target-Damage-Integration)
+- [Target Sections](Target-Sections)
 - [Visible Modifiers](Visible-Modifiers)
 - [Settings Reference](Settings-Reference)
