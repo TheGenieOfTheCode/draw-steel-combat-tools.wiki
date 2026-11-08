@@ -89,7 +89,7 @@ An **ability** delivers its flag as a button on the message, and the flag lasts 
 | **Defensive Roll** (*Heroes* p. 163) | you can hide while observed, for the Hide after the shift | end of turn | |
 | **"Fire Up the Night"** (*Heroes* p. 209) | each target ignores the concealment bane | end of turn | the book keeps it running while the performance does, so reapply it each turn. Searching as a free maneuver is manual still. |
 | **Puppet Strings** (*Heroes* p. 169) | using an ability no longer reveals you | end of turn | |
-| **Revelator** (*Heroes* p. 84) | each target cannot hide | end of turn | revealing creatures that are already hidden is done from the Hide message |
+| **Revelator** (*Heroes* p. 84) | each target cannot hide | start of the censor’s next turn | revealing creatures that are already hidden is done from the Hide message |
 | **Sticky Bomb** (*Heroes* p. 165) | using an ability no longer reveals you, so planting the bomb leaves you hidden | end of turn | |
 
 ### Features and kits
