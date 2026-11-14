@@ -68,7 +68,7 @@ Both Hide and Search do the same thing the enhanced abilities do. Use the abilit
 | Macro | Description |
 |---|---|
 | **Distribute Abilities** | Adds DSCT abilities to all actors in the world so automations can detect them |
-| **Apply Fall** | Triggers a fall for the selected token |
+| **Apply Fall** | Drops the selected or targeted token onto the surface below it and applies fall damage. A creature that can fly or hover stays aloft |
 | **Skill Tally** | Posts a whisper to the Director showing which skills the party has and which are uncovered |
 | **Show Line of Effect** | Draws every line the module tests between the selected token and your targets, marking where each one is blocked |
 | **Peek** | Leans the selected token part way into an adjacent space so it can see past a corner, without giving up the square it stands in |

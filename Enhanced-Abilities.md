@@ -19,6 +19,8 @@ At present they hold the Hide and Search maneuvers, the showcase abilities for t
 
 **Bloodbound Band** gives the wearer a **Bonded** effect, which lets bonded creatures use the highest recovery value among them and spend each other's Recoveries. Apply it from the ring's text to each creature in the bond. When a bonded creature takes damage, the ring's triggered ability deals 1 damage that can't be reduced to every bonded creature except the one that took the damage.
 
+**Null Field** comes with **Null Field Effect**, the 1 discipline free maneuver its text mentions. It asks which of Null Field's three additional effects you want and gives you that effect until the start of your next turn, once on each of your turns. The "free maneuver" in the enhanced Null Field's text uses it. Null Field Effect is added with the enhanced Null Field and removed with it, and [Draw Steel: Triggers](https://github.com/TheGenieOfTheCode/draw-steel-triggers/wiki) only reminds you of Gravitic Disruption and Synaptic Break while their effect is active.
+
 ### Triggered abilities that grant an action
 
 Seven entries hand out the action their trigger grants, through [Grant Action](Grant-Action): **Bait and Ambush**, **Melee Superiority**, **Trail of Cinders**, **Harlequin Gambit**, **Death Frenzy**, **Distant Death Frenzy** and **Rupture**. Melee Superiority makes its melee free strike, Trail of Cinders uses Black Ash Teleport, and so on.
@@ -46,7 +48,7 @@ To change the picks later, use the arrow button beside each choice on the featur
 
 Newly created actors get them too, and the sweep reaches unlinked tokens on every scene, not just world actors.
 
-**Everything else is never handed out.** Class abilities, monster features and kits stay in the compendium for you to drag onto whoever should have them. A Shadow does not want every Fury feature, and no player character wants Soulsight.
+**Everything else is never handed out.** Class abilities, monster features and kits stay in the compendium for you to drag onto whoever should have them. The one exception is an entry another entry brings with it, such as Null Field Effect, which arrives and leaves with the enhanced Null Field. A Shadow does not want every Fury feature, and no player character wants Soulsight.
 
 ## The swap
 

@@ -42,6 +42,15 @@ Any other fall, such as a teleport that ends in midair or the **Apply Fall** mac
 - the damage, or that the fall was too short to deal any, or that the creature was caught
 - that the creature lands prone, when the fall dealt damage
 
+## Falls on Draw Steel 1.2
+
+Draw Steel 1.2 posts its own falling chat message with a **Fall** button. DSCT fits in around it:
+
+- The ground follows DSCT's terrain, so raised ground and Solid Blocks count as floors. On a scene without levels, a creature above the ground falls to the ground.
+- During combat, a creature left in the air falls straight away, for example when a flying creature loses its flight, instead of at the end of its turn. A creature that can fly or hover stays aloft.
+- With **Resolve Falls Automatically** on, the fall resolves as soon as the message appears. The creature's full Agility reduction is taken off as the system's own edit, then it drops, takes the damage and lands prone. The Fall button shows it as applied, its tooltip lists the result, and the small segment beside it undoes the fall. With the setting off, click **Fall** to resolve it.
+- Changing a fall with the system's **Modify Fall** applies the new damage.
+
 ## Fall Confirmation
 
 With **Fall Confirmation** on, a chat message asks before a fall is resolved, so the Director can cancel it, for example when the creature has a fly speed the module does not know about. A fall at the end of a teleport is never asked about. It is off by default.
@@ -60,6 +69,7 @@ Check **No Fall Damage** in the panel to skip fall damage for this move regardle
 |---|---|---|
 | Fall Damage Cap | 50 | The most damage one fall can deal |
 | Fall Confirmation | Off | Ask in chat before resolving a fall |
+| Resolve Falls Automatically | On | On Draw Steel 1.2, resolve the system's falling chat message as soon as it appears, with an Undo button |
 
 ## Related Pages
 

@@ -6,6 +6,8 @@ DSCT requires **libWrapper**, **socketlib**, **Color Picker** and **[Draw Steel:
 
 DSCT runs on Draw Steel 1.1 and 1.2. On Draw Steel 1.1, also install **[Draw Steel: Target Damage](Target-Damage-Integration)**: DSCT puts its per-target buttons and modifiers into that module's panel. On Draw Steel 1.2 the system has a section for each target of its own, so leave Target Damage off. See [Target Sections](Target-Sections).
 
+Foundry 13 tables can stay on Combat Tools 1.2.8; it no longer gets fixes.
+
 ## Settings
 
 Once the module is enabled in your world, open **Settings > Module Settings > Draw Steel: Combat Tools**. The tab is grouped under four headers, Abilities, Combat, Table and Interface, and Module, and each feature area opens its own settings window. See [Settings Overview](Settings-Overview). Most things are on by default, so the main task here is turning off anything you don't want and checking the options for what you do.

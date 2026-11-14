@@ -337,6 +337,7 @@ While Draw Steel: Target Damage is active, Damage Buttons Follow Your Target and
 | Setting | Default | What It Does |
 |---|---|---|
 | Fall Confirmation | Off | Ask in chat before resolving a fall, rather than dropping the creature straight away. |
+| Resolve Falls Automatically | On | On Draw Steel 1.2, drop a falling creature, deal the damage and knock it prone as soon as the system's falling chat message appears, with an Undo button. Off leaves the Fall button to click. |
 | Friendly Fire Confirmation | On | Ask in chat when a forced move would send an ally into something and hurt them. |
 | Allow Allies to Dodge | Off | Allow smaller allies to get out of the way of big enemies using a chat confirmation prompt. Requires Friendly Fire Confirmation. |
 

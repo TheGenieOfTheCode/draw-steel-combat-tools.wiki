@@ -112,6 +112,12 @@ A [Choose](Choose) effect that is picked after the roll shows its options under 
 
 Draw Steel 1.2 applies some edges and banes itself. When it does, the [Alternative Ability Roll UI](Visible-Modifiers#in-the-roll-dialog) shows **Prone**, **High Ground** and **Adjacent Enemy** as named labels for the system's edge or bane, so nothing is counted twice.
 
+## Melee or Ranged
+
+An ability that can be melee or ranged opens in the mode its targets need: ranged when any target is beyond melee reach, otherwise melee. The system's switch in the roll window still lets you pick the other one, and switching rebuilds each target's edges and banes. Forced movement, the size rule and melee-only riders follow the mode the ability was used in.
+
+Switching to melee while a target is out of reach whispers a reminder. A mode you picked by hand is kept when a held roll resumes against the same targets.
+
 ## Applying and Undo
 
 Applying, undo and **Apply All Damage** come from [Draw Steel: CTLib](https://github.com/TheGenieOfTheCode/draw-steel-ctlib/wiki). It adds a small undo button beside each apply button, and lets players apply to creatures they do not own through the Director. See the CTLib wiki for details.
