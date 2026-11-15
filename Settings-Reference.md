@@ -126,10 +126,10 @@ These work on Target Damage's panel, on Draw Steel 1.1. On Draw Steel 1.2, each 
 | Setting | Default | What It Does |
 |---|---|---|
 | Power Roll Modifiers in Chat | On | Lists each target’s banes and edges by name under the roll result in chat. Rolls made in the Alternative Ability Roll UI keep their names and sources, and a later edit to a roll is listed too and can be taken off again. |
-| Compact Modifier Pills | Off | Modifier pills in chat messages shrink to their amount and show their full detail on hover. Everyone sets their own. |
+| Compact Modifier Pills | Off | Modifier pills in chat messages shrink to their amount and show their full detail on hover. Everyone sets their own. With Draw Steel: Battle Log active, this setting lives in Battle Log's settings instead, and your choice carries over. |
 | Modifier Editors | On | Replaces the edit roll and edit damage windows on an ability in chat with compact editors in the Alternative Ability Roll UI style. What you add is listed under the roll or the damage and can be taken off again. |
 | Cog Opens Add Modifier Directly | On | The cog on a damage or power roll row goes straight to adding one modifier, instead of opening the editor first. Hold Shift while clicking it for the full editor. |
-| Modified Marker on Results | On | Shows a cog beside the target picture when modifiers changed a result. Hover it to list them by section, click it to open the result menu. Draw Steel 1.2. Everyone sets their own. |
+| Modified Marker on Results | On | When modifiers changed a result, the target's name is underlined. Hover the name or picture to list the modifiers by section. Draw Steel 1.2. Everyone sets their own. |
 
 ### Damage Rules
 

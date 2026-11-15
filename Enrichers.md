@@ -28,7 +28,7 @@ Every enricher takes a custom label in braces after the brackets, like `[[/push 
 
 The link reads "Push 2", or "Vertical Push 2" with `vertical`, and its tooltip spells out each option.
 
-In a journal, or with Advanced Enrichers off, clicking it moves your targeted tokens, or your one selected token when nothing is targeted, away from your selected token. See [Push, Pull, and Slide](Push-Pull-Slide).
+In a journal, or with Advanced Enrichers off, clicking it moves your targeted tokens, or your one selected token when nothing is targeted. In a chat message they move away from the creature that used the ability; in a journal, away from your selected token. See [Push, Pull, and Slide](Push-Pull-Slide#who-does-the-moving).
 
 ```
 [[/push 3]]

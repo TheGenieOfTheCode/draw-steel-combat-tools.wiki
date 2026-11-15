@@ -41,6 +41,10 @@ All three movement types are reduced by the target's **Stability** value (*Heroe
 
 When Stability takes the whole move, the target stays put and the chat message says so, such as "Stability reduced Slide 2 to 0".
 
+## Who Does the Moving
+
+Forced movement started from an ability's chat message always uses the creature that used the ability as its source, whatever token you have selected. When the move has a source of its own, such as a push away from another creature, that creature is used instead. Only the [Forced Movement panel](Overview), macros and journal links go by your selected token.
+
 ## Size Bonus
 
 If the source token is a larger size than the target and the ability has the Melee and Weapon keywords, both the horizontal and vertical distance increase by 1. A notification says so, and on a Target Damage row the bonus shows as a **Big vs Little** modifier.
