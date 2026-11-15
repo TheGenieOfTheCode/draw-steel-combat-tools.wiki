@@ -215,6 +215,7 @@ The handle returned by `begin` carries `setStatus`, `flashWarning`, `setTokens`,
 |---|---|
 | `api.rollDialog.addPill(app, options)` | Add a modifier to an open roll dialog |
 | `api.rollDialog.addResultPill(messageId, targetKey, pill)` | Add a modifier under one target's result on a message already in chat, including a Base Roll or a potency change. Draw Steel 1.1 |
+| `api.rollDialog.extraBanes(app)` | The banes Combat Tools' own modifiers will add to an open roll dialog, such as Cover, as `{ global, targets }` with `targets` keyed by token id. Useful before the dialog renders |
 | `api.rollDialog.potencyVerdict({ actor, characteristic, value, shift, force, resistWith })` | Run the potency check for one target, returning the potency, the target's score and whether it is affected |
 | `api.rollDialog.potencyEffectsOf(messageId, targetKey)` | List the effects with a potency that a message applies to one target, as `{ effectId, label }`. Draw Steel 1.1 |
 | `api.damagePills.registerProvider(fn)` | Register a provider of extra damage modifiers. Draw Steel 1.1 |
@@ -226,6 +227,8 @@ The handle returned by `begin` carries `setStatus`, `flashWarning`, `setTokens`,
 | `api.damagePills.displayList(pills)` | Resolve a modifier list into what should be shown |
 | `api.damagePills.pillType(pills)` | Read the damage type a modifier list overrides to |
 | `api.damagePills.typeLabel(type)` | Localized label for a damage type |
+
+`addPill` takes negative amounts too: `{ kind: 'bane', amount: -1 }` negates a bane on that row.
 
 A provider is called with the chat message and returns `{ opId, pill }` entries. An `opId` of `'*'` fans one modifier across every damage row in the message. See [Visible Modifiers](Visible-Modifiers), [Potency Checks](Potency-Checks) and [Effect Modifiers](Effect-Modifiers).
 
@@ -252,8 +255,10 @@ On Draw Steel 1.2, `api.resultModifiers` adds and switches the modifiers in each
 | `api.resultModifiers.addForced(message, target, { distance, label, desc, src, changes }, { index })` | Add a forced movement modifier. `distance` adds squares, and `changes` sets fields such as `movement`, `vertical` or `ignoreStability` |
 | `api.resultModifiers.setForcedEnabled(message, target, { label, src }, enabled, { index })` | Switch forced movement modifiers with that label off or back on |
 | `api.resultModifiers.addTarget(message, token)` | Add a target section for another creature, with the same power roll as the others |
-| `api.resultModifiers.sections(message, target)` | Every modifier in the section, ready to show: `{ partId, roll, damage, forced, effects }`. `damage` and `forced` are keyed by index, `effects` by effect id. Each pill is `{ key, text, short, sub, off, tone, locked, srcTokenIds, lineFrom, lineStyle }`, where `tone` is `edge`, `bane`, `plus`, `minus` or `neutral`, `locked` is true while the result it belongs to is applied, and `srcTokenIds` lists the tokens it came from. Put the ids on the pill as `data-src-token-id` (one) or `data-src-token-ids` (comma separated), with `data-line-from` and `data-line-style` when given, and hovering it inside a chat message lights up those tokens and draws the source lines |
+| `api.resultModifiers.sections(message, target)` | Every modifier in the section, ready to show: `{ partId, roll, damage, forced, effects }`. `damage` and `forced` are keyed by index, `effects` by effect id. Each pill is `{ key, text, short, sub, note, global, off, tone, locked, srcTokenIds, lineFrom, lineStyle }`, where `note` is a line or list of lines for the tooltip, such as what a negated pill negates, `global` marks a global modifier shown in this target's section, where `tone` is `edge`, `bane`, `plus`, `minus` or `neutral`, `locked` is true while the result it belongs to is applied, and `srcTokenIds` lists the tokens it came from. Put the ids on the pill as `data-src-token-id` (one) or `data-src-token-ids` (comma separated), with `data-line-from` and `data-line-style` when given, and hovering it inside a chat message lights up those tokens and draws the source lines |
 | `api.resultModifiers.toggle(message, target, key, enabled)` | Switch the pill with that `key` off or on, exactly as clicking it in its window does. Leave out `enabled` to flip it. Returns false for a locked pill |
+| `api.resultModifiers.globalPills(message)` | The global power roll modifiers of a message with more than one target, in the same shape as `sections` |
+| `api.resultModifiers.toggleGlobal(message, key)` | Switch a global modifier off or on for every target that is not applied yet |
 | `api.resultModifiers.open(message, target, section, index)` | Open a modifier window: `section` is `roll`, `damage`, `forced` or `effect`, and `index` is the damage or forced movement index, or the effect id. Returns false while that result is applied |
 
 Every modifier can carry `src` (the name of what caused it), `srcTokenId`, and `source` (`'trigger'`, `'surge'` or `'manual'`), which the tooltips show.

@@ -50,6 +50,12 @@ Active Effects that write to `power.roll.edges` or `power.roll.banes` also appea
 
 Some of these are situational rules that the system does not apply automatically. They are presented rather than forced, so you can switch one off before rolling if it should not apply.
 
+### Negating an Edge or Bane
+
+The **+** button's form has a **Negate** switch for Edge, Bane, Double Edge and Double Bane. With it on, the modifier takes away instead of adding, as **−1 Bane** or **−2 Edges**. It sits on the row you add it to, so put it where the edge or bane is: the Global row for Weakened, a target's row for that target's Cover. A negated pill is coloured by what it does for you, and its tooltip says what it negates.
+
+A trigger that negates a bane, such as Master of Arms, adds one of these for you.
+
 ### Extra Dice
 
 The **+** button in the roll dialog also offers **+ Dice (Drop Lowest)** and **+ Dice (Drop Highest)**, for anything that has you roll three dice and keep two. With one of them on, the roll becomes 3d10 keeping the highest or lowest two, and a drop lowest and a drop highest cancel each other out.

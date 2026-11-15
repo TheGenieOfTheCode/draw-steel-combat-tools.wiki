@@ -24,6 +24,7 @@ The Director and the owner of the chat message see these entries in each section
 | Entry | What it opens |
 |---|---|
 | **Modify Power Roll** | The power roll window for this target |
+| **Modify Power Roll (Global)** | One window for every target's power roll, when the ability has more than one target |
 | **Modify 7 Damage** | The damage window for that damage roll. It takes the place of the system's own Modify Damage Roll entry |
 | **Modify Forced Movement** | The forced movement window for the ability's push, pull or slide |
 | **Modify Slowed** | The window for that applied effect, one entry per effect |
@@ -51,6 +52,12 @@ A damage modifier added by a trigger can be switched off but not removed. Hover 
 Add edges, banes, bonuses and tier changes for this target only. The modifiers the roll was made with are listed too, by the names the roll window gave them, such as **+1 Edge · Flanking**, and clicking one switches it off. The tier is worked out again as soon as you apply, and the damage follows the new tier. A tier set by a modifier reads **(Automatic)** beside it.
 
 Hover the power roll result to see every modifier on it.
+
+The window has a **Global** row above the target's own row, as the roll window does. Global modifiers sit there, and switching one off there changes this target only.
+
+### Global
+
+**Modify Power Roll (Global)** changes the power roll for every target at once. It lists the global modifiers from the roll window, such as **+1 Bane · Weakened**, and anything added with its **+**, including a negated bane. Applying it works out every target again. A target that is already applied keeps its roll, and catches up once you undo it.
 
 ### Damage
 

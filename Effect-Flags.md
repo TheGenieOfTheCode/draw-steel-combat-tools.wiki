@@ -23,6 +23,7 @@ Many of these arrive already attached to the abilities and features that use the
 | Flag | Key | Type | What it does |
 | --- | --- | --- | --- |
 | **Ends when used up** | `flags.draw-steel-combat-tools.consumeOn` | Override | The effect ends once the bearer makes the roll it was for. |
+| **Until Source Is Dying** | `flags.draw-steel-combat-tools.sourceDying` | Override | The effect also expires when the creature it came from becomes dying. It is a toggle in the effect sheet's Duration tab, under Ending Effects. Marks always count, so their toggle shows on and locked. |
 
 The value says which roll uses it up:
 

@@ -42,6 +42,10 @@ With **Overwrite On Import** set to **Always Overwrite**, the level up window as
 
 To change the picks later, use the arrow button beside each choice on the feature's **Advancement** tab.
 
+### Features that change another item
+
+Some enhanced features swap in a different version of another item. The enhanced Anticipation turns the Tactician's Mark into its two target version, in place, so it keeps its hotbar slot. Remove Anticipation and the normal Mark comes back. See [Mark](Mark#the-enhanced-mark).
+
 ## How they reach your actors
 
 **Basic** entries, such as Hide and Search, are handed to **every actor**. The first time a world loads you are asked whether you want them, and you are asked again on updates. The prompt **remembers your answer**: a remembered yes keeps every actor current on each load, a remembered no adds nothing. The setting behind it is **Keep Enhanced Abilities Current**, so you can change your mind later without hunting for the prompt.

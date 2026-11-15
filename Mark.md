@@ -15,7 +15,7 @@ While a target is Marked:
 - Allies of the Tactician gain edge on power rolls targeting the marked creature.
 - The edge is injected automatically into the roll dialog as a named modifier.
 
-When a marked creature is defeated, a reminder chat message is posted noting that the Mark has been cleared.
+When a marked creature is reduced to 0 Stamina, the Tactician can mark a new target. With [Draw Steel: Triggers](https://github.com/TheGenieOfTheCode/draw-steel-triggers/wiki) active, this comes up as **On to the Next** on the Trigger Stack, and its chat message has the **Apply Mark** button. Without Triggers, a reminder chat message with the same button is posted instead.
 
 ## Replacement Rule
 
@@ -27,8 +27,17 @@ Marked is removed when:
 
 - A new target is marked by the same source.
 - The marked creature is defeated.
+- The Tactician becomes dying. The mark expires and stops counting, and the system clears it when combat ends. The effect sheet shows this as **Until Source Is Dying**, switched on and locked, see [Effect Flags](Effect-Flags#duration).
 - The duration expires.
 - The Director removes it manually.
+
+## The Enhanced Mark
+
+The enhanced Mark in the [Enhanced Abilities](Enhanced-Abilities) compendium keeps its chat message short. It shows the mark and its edge, then links **On to the Next** and **Seize the Opening**, the two triggers [Draw Steel: Triggers](https://github.com/TheGenieOfTheCode/draw-steel-triggers/wiki) builds from it, instead of the full rules text.
+
+Seize the Opening asks which benefit you spend the focus on. Once you pick, its chat message shows only that benefit's text and button: extra damage, spending a Recovery, shifting, or taunting.
+
+With the Mastermind's **Anticipation**, the enhanced Anticipation turns Mark into its two target version in place, with a link to Anticipation in its text. Remove Anticipation and the normal Mark comes back.
 
 ## Settings
 
