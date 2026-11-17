@@ -12,8 +12,9 @@ DSCT validates that the source actor has the Mark ability before applying. If th
 
 While a target is Marked:
 
-- Allies of the Tactician gain edge on power rolls targeting the marked creature.
+- The Tactician and their allies gain an edge on power rolls targeting the marked creature.
 - The edge is injected automatically into the roll dialog as a named modifier.
+- The edge needs the Tactician's line of effect, to the marked creature and to the ally rolling, as the rules say. Without it, the Mark pill starts switched off and its tooltip says why, such as "has no line of effect to the target". Click the pill to give the edge anyway.
 
 When a marked creature is reduced to 0 Stamina, the Tactician can mark a new target. With [Draw Steel: Triggers](https://github.com/TheGenieOfTheCode/draw-steel-triggers/wiki) active, this comes up as **On to the Next** on the Trigger Stack, and its chat message has the **Apply Mark** button. Without Triggers, a reminder chat message with the same button is posted instead.
 

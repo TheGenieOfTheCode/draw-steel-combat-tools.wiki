@@ -52,6 +52,12 @@ Players always see the full HUD for squads they own or that are **Friendly** dis
 | Bar only | Bar only, Stamina numbers hidden |
 | Hidden | HUD hidden entirely; individual token bars restored |
 
+## Fade Summoned Minions
+
+A Summoner can fill the map with minions. **Fade Summoned Minions**, the ghost button in the Combat Toolbox group of the token controls, makes summoned minions nearly see-through on your screen only. Their names and Stamina bars stay readable, and everyone else's view is untouched. Click it again to bring them back.
+
+A minion counts as summoned when an ability's summon placed it, through the system's summon button or a summon enricher. Minions placed by hand don't fade.
+
 ## Settings
 
 Found in the **Squad Labels** settings panel.

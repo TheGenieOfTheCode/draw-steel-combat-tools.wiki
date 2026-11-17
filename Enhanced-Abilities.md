@@ -21,6 +21,8 @@ At present they hold the Hide and Search maneuvers, the showcase abilities for t
 
 **Null Field** comes with **Null Field Effect**, the 1 discipline free maneuver its text mentions. It asks which of Null Field's three additional effects you want and gives you that effect until the start of your next turn, once on each of your turns. The "free maneuver" in the enhanced Null Field's text uses it. Null Field Effect is added with the enhanced Null Field and removed with it, and [Draw Steel: Triggers](https://github.com/TheGenieOfTheCode/draw-steel-triggers/wiki) only reminds you of Gravitic Disruption and Synaptic Break while their effect is active.
 
+**Cavalry Call** and **Summon Source of Earth** summon for real. Their chat message has a **Summon** button: Cavalry Call asks which of your portfolio's signature minions to bring and places 6 of them, and Summon Source of Earth places the Source of Earth. The Source keeps its Stamina between summons during the encounter, as the ability says. Every creature they summon is marked as theirs, so [Draw Steel: Triggers](https://github.com/TheGenieOfTheCode/draw-steel-triggers/wiki) knows "these minions" and "the source".
+
 ### Triggered abilities that grant an action
 
 Seven entries hand out the action their trigger grants, through [Grant Action](Grant-Action): **Bait and Ambush**, **Melee Superiority**, **Trail of Cinders**, **Harlequin Gambit**, **Death Frenzy**, **Distant Death Frenzy** and **Rupture**. Melee Superiority makes its melee free strike, Trail of Cinders uses Black Ash Teleport, and so on.

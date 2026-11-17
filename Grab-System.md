@@ -52,6 +52,8 @@ The grabber's speed is halved if the creature it is holding is the same size or 
 
 When the grabber moves, the grabbed creature comes along automatically.
 
+Two creatures can grab each other. Being grabbed doesn't make you let go of a creature you hold, so both grabs stay until one of them ends the usual way. With **Allow Illegal Movement** on, the one that moves drags the other along, and both grabs stay.
+
 ## Repositioning
 
 The grabber can use a maneuver to move the grabbed creature to an unoccupied space next to itself. Use the reposition control on the grab's row in the panel, and pick the square through the usual [picker](Target-Pickers), which lights only the legal squares next to the grabber.
@@ -59,6 +61,8 @@ The grabber can use a maneuver to move the grabbed creature to an unoccupied spa
 ## Knockback Guard
 
 A grabbed creature cannot be knocked back, because the grab is physically holding it in place. Forced movement aimed at it is refused, and the Director can override that for a single move with the **No Knockback Guard** toggle in the forced movement panel.
+
+The creature holding it is the exception: a grabber can push, pull or slide the creature it has grabbed. If that leaves them no longer adjacent, the grab ends, and undoing the movement brings it back.
 
 The reverse also matters: a grabber who is force moved away from the creature it holds loses the grab, since they are no longer adjacent.
 
