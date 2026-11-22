@@ -20,13 +20,17 @@ When a marked creature is reduced to 0 Stamina, the Tactician can mark a new tar
 
 ## Replacement Rule
 
-Marking a new target clears the old Mark from the same Tactician. DSCT handles this automatically without requiring a manual removal step.
+Using Mark again ends the Tactician's older mark from Mark (the oldest two with Anticipation). DSCT handles this automatically without requiring a manual removal step. Creatures marked together in one click count as one use, so they all keep their mark.
+
+Marks from other abilities don't count toward that limit. **Fog of War**, **Targets of Opportunity**, **Battle Plan**, **Hustle!** and **That One Is Mine!** each mark with their own enricher in their [enhanced versions](Enhanced-Abilities), so marking two creatures with Targets of Opportunity leaves your mark from Mark in place.
+
+When a marked creature falls and you mark a new target (On to the Next, or the Apply Mark button on the reminder chat message), the new mark takes the place of the fallen one and ends no other mark. It keeps the kind of the mark it replaces, so a creature that falls with a mark from Targets of Opportunity passes on a mark from Targets of Opportunity.
 
 ## Removal
 
 Marked is removed when:
 
-- A new target is marked by the same source.
+- The Tactician uses Mark again (marks from Mark only).
 - The marked creature is defeated.
 - The Tactician becomes dying. The mark expires and stops counting, and the system clears it when combat ends. The effect sheet shows this as **Until Source Is Dying**, switched on and locked, see [Effect Flags](Effect-Flags#duration).
 - The duration expires.
