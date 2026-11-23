@@ -34,7 +34,7 @@ A square is a valid destination when:
 - Nothing solid stands there. An obstacle tile blocks unless it is broken or an open door.
 - Anything you would land on top of is within reach. You can teleport onto a wall or platform, but not onto a surface higher above you than the teleport's own distance.
 
-If the destination is above the ground, the token falls after arriving, exactly as it would from forced movement. With **Fall Confirmation** enabled you are told the distance and the damage first, and can back out, in which case the token stays where it landed instead. See [Vertical Movement & Falls](Vertical-Movement-and-Falls).
+If the destination is above the ground, the token falls after arriving, through the same falling chat message as forced movement, and **Undo Teleport** takes back the fall too. A square with a creature in it is only off limits when the token would arrive at that creature's height, so you can teleport into the air above someone and fall onto them. See [Vertical Movement & Falls](Vertical-Movement-and-Falls).
 
 ## What Teleporting Clears
 
@@ -99,7 +99,7 @@ An ability with a flat Teleport effect does not get this button, since its enric
 | Teleport Tool | Shows the toolbar button, and the automatic Teleport button on ability messages |
 | Show Teleport Button | Show or hide the toolbar button on its own |
 
-Teleport also follows the shared movement settings: **Fall Confirmation**, **Fall Damage Cap**, and **Undo Expiration Check**.
+Teleport also follows the shared movement settings: **Resolve Falls Automatically**, **Fall Damage Cap**, and **Undo Expiration Check**.
 
 ## API
 

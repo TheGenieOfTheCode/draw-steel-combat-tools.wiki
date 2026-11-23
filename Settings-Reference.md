@@ -42,7 +42,7 @@ These sit directly on the tab. A row marked (window) or (button) opens something
 | Setting | Default | What It Does |
 |---|---|---|
 | Conditions & Damage | (window) | Frightened, taunted, bleeding, grabs, and damage that hits an area. See Conditions & Damage below. |
-| Forced Movement Settings | (window) | How forced movement animates, the prompts before a fall or hitting an ally, the rules it follows, and who may change a move. See [Forced Movement](#forced-movement). |
+| Forced Movement Settings | (window) | How forced movement animates, the prompt before hitting an ally, the rules it follows, and who may change a move. See [Forced Movement](#forced-movement). |
 | Teleport Tool | On | Teleporting a controlled token across the map: the toolbar button, and a Teleport button on any ability that teleports. |
 | Stealth | (window) | See [Stealth](#stealth). |
 | Line of Effect | (window) | Corner to corner line of effect, who shows through the fog, and peeking around corners. See [Line of Effect](#line-of-effect). |
@@ -336,8 +336,7 @@ While Draw Steel: Target Damage is active, Damage Buttons Follow Your Target and
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Fall Confirmation | Off | Ask in chat before resolving a fall, rather than dropping the creature straight away. |
-| Resolve Falls Automatically | On | On Draw Steel 1.2, drop a falling creature, deal the damage and knock it prone as soon as the system's falling chat message appears, with an Undo button. Off leaves the Fall button to click. |
+| Resolve Falls Automatically | On | Drop a falling creature, deal the damage and knock it prone as soon as the system's falling chat message appears, with an Undo button. Every fall uses that message, from forced movement, teleports and turns ending in the air. Off leaves the Fall button to click. |
 | Friendly Fire Confirmation | On | Ask in chat when a forced move would send an ally into something and hurt them. |
 | Allow Allies to Dodge | Off | Allow smaller allies to get out of the way of big enemies using a chat confirmation prompt. Requires Friendly Fire Confirmation. |
 

@@ -17,43 +17,36 @@ When you click Execute with a vertical distance set, a popup appears to let you 
 
 ## The Falling Rule
 
-A creature that falls 2 or more squares takes 2 damage for each square it falls, to a maximum of 50, and lands prone. It can reduce the effective height of the fall by its Agility score, to a minimum of 0. Being force moved downward counts as falling (*Heroes*, Falling).
+A creature that falls 2 or more squares takes 2 damage for each square it falls, to a maximum of 50, and lands prone. It can reduce the effective height of the fall by its Agility score, to a minimum of 0 (*Heroes*, Falling).
 
 A creature that lands on another creature deals that creature the same damage. The falling creature then lands in the nearest unoccupied space, and the creature it landed on is knocked prone if the faller's size is greater than its Might score.
 
+## Driven Into the Ground
+
+Forced movement that moves a creature down counts as a fall for the distance it travels down, and its Agility doesn't reduce that fall. If the creature reaches the ground with distance left over, it also collides with the ground like any other object: 2 damage plus 1 for each square left.
+
 ## How DSCT Resolves a Fall
 
-1. The distance fallen, in squares, is the drop from where the creature ends up to the ground or the top of whatever stands beneath it. The ground follows CTLib **Terrain** regions and DS Terrain Designer heights, so a creature lands on top of a solid block or at the bottom of a pit.
+Every fall goes through Draw Steel's own falling chat message and its **Fall** button: a forced movement that ends in the air, a teleport that arrives above the ground, a creature that loses its flight, and a turn that ends in the air.
+
+1. The distance fallen, in squares, is the drop from where the creature ends up to the ground or the top of whatever stands beneath it. The ground follows CTLib **Terrain** regions and DS Terrain Designer heights, so a creature lands on top of a solid block or at the bottom of a pit. On a scene without levels, a creature above the ground falls to the ground.
 2. The creature's **Agility** is taken off that distance, along with any **Fall Reduction** set in the panel and anything a trigger takes off or adds.
 3. If 2 or more squares remain, the creature takes 2 damage per square, up to the **Fall Damage Cap**, and lands prone.
-4. A creature that can fly does not fall.
+4. A creature that can fly or hover does not fall.
 
-A trigger can also catch a creature, so it lands safely with no damage, or stop the fall in the air.
+A trigger can also catch a creature, so it lands safely with no damage, or stop the fall in the air. A fall onto a breakable tile can break it, the same way a collision does.
 
-## Fall Chat Messages
+With **Resolve Falls Automatically** on, the fall resolves as soon as the message appears. The creature's Agility reduction is taken off as the system's own edit, then it drops, takes the damage and lands prone. The Fall button shows it as applied, its tooltip lists the result, and the small segment beside it undoes the fall. With the setting off, click **Fall** to resolve it, which also gives the Director a moment to check the fall first. A creature driven into the ground always falls straight away.
 
-A fall from forced movement is reported in the forced movement chat message, with the distance, what reduced it and the damage.
+Changing a fall with the system's **Modify Fall** applies the new damage.
 
-Any other fall, such as a teleport that ends in midair or the **Apply Fall** macro, posts a chat message of its own before the damage is dealt. It lists:
+During combat, a creature left in the air falls straight away, for example when a flying creature loses its flight, instead of at the end of its turn.
 
-- how far the creature falls
-- how much its Agility reduces the fall
-- each trigger that reduced or increased the fall, by name
-- the damage, or that the fall was too short to deal any, or that the creature was caught
-- that the creature lands prone, when the fall dealt damage
+The **Apply Fall** macro is the exception: it drops the selected creature at once and posts a chat message of its own, with the distance, the reductions, the damage and an Undo.
 
-## Falls on Draw Steel 1.2
+## Undo
 
-Draw Steel 1.2 posts its own falling chat message with a **Fall** button. DSCT fits in around it:
-
-- The ground follows DSCT's terrain, so raised ground and Solid Blocks count as floors. On a scene without levels, a creature above the ground falls to the ground.
-- During combat, a creature left in the air falls straight away, for example when a flying creature loses its flight, instead of at the end of its turn. A creature that can fly or hover stays aloft.
-- With **Resolve Falls Automatically** on, the fall resolves as soon as the message appears. The creature's full Agility reduction is taken off as the system's own edit, then it drops, takes the damage and lands prone. The Fall button shows it as applied, its tooltip lists the result, and the small segment beside it undoes the fall. With the setting off, click **Fall** to resolve it.
-- Changing a fall with the system's **Modify Fall** applies the new damage.
-
-## Fall Confirmation
-
-With **Fall Confirmation** on, a chat message asks before a fall is resolved, so the Director can cancel it, for example when the creature has a fly speed the module does not know about. A fall at the end of a teleport is never asked about. It is off by default.
+The forced movement or teleport chat message says that the creature falls and points to the falling message. Its **Undo** takes back the fall too, including the damage to any creature it landed on. Undoing the fall alone, from the falling message, leaves the move in place.
 
 ## Fall Reduction
 
@@ -68,8 +61,7 @@ Check **No Fall Damage** in the panel to skip fall damage for this move regardle
 | Setting | Default | What It Does |
 |---|---|---|
 | Fall Damage Cap | 50 | The most damage one fall can deal |
-| Fall Confirmation | Off | Ask in chat before resolving a fall |
-| Resolve Falls Automatically | On | On Draw Steel 1.2, resolve the system's falling chat message as soon as it appears, with an Undo button |
+| Resolve Falls Automatically | On | Resolve every falling chat message as soon as it appears, with an Undo button. Off leaves the Fall button to click |
 
 ## Related Pages
 

@@ -60,7 +60,7 @@ A move marked **Safely** follows this term from the Brewery Expanded Glossary: "
 Combat Tools reads it this way:
 
 - **No collisions.** A step into a wall, an object, a creature, a wall corner or a steep step up isn't allowed, and neither is an occupied square. Nothing breaks and nobody takes collision damage.
-- **No falls that hurt.** The creature can't end where its fall would deal damage: 2 or more squares after its Agility and any fall reduction, the same count a real fall uses. A creature that can fly never falls. A vertical push up is allowed when the drop back down is harmless, and a slam down is refused when it would deal damage. Passing over a pit or a ledge on the way is fine, since the fall only happens at the end.
+- **No falls that hurt.** The creature can't end where its fall would deal damage: 2 or more squares after its Agility and any fall reduction, the same count a real fall uses. A creature that can fly never falls. A vertical push up is allowed when the drop back down is harmless, and a push down is refused when it would hit the ground with squares left over or fall 2 or more squares (see [Driven Into the Ground](Vertical-Movement-and-Falls#driven-into-the-ground)). Passing over a pit or a ledge on the way is fine, since the fall only happens at the end.
 - **No harmful areas.** Combat Tools' Damage (Events) areas, its areas that apply a condition, and damaging terrain. The move can't pass through one that acts when a creature enters or moves inside it, and can't end in any of them, even one that only acts at the start or end of a turn. An area limited to some dispositions is safe for everyone else.
 - Ending a grab doesn't count as harm.
 
