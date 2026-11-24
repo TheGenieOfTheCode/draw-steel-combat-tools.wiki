@@ -336,7 +336,9 @@ While Draw Steel: Target Damage is active, Damage Buttons Follow Your Target and
 
 | Setting | Default | What It Does |
 |---|---|---|
-| Resolve Falls Automatically | On | Drop a falling creature, deal the damage and knock it prone as soon as the system's falling chat message appears, with an Undo button. Every fall uses that message, from forced movement, teleports and turns ending in the air. Off leaves the Fall button to click. |
+| Resolve Falls Automatically | On | When a creature falls, the system's fall confirmation message is applied automatically and can be undone afterwards. Forced movement falls always resolve immediately. |
+| When Creatures Fall | Right After They Move | When an airborne creature checks if it falls during combat: right after it moves, or at the end of its turn as the core Draw Steel system does. Forced movement falls always happen as part of the forced movement. |
+| Fly Status Counts as Flying | Off | A creature with the Fly status counts as flying, staying airborne and making any forced movement against it vertical, even without a fly speed. |
 | Friendly Fire Confirmation | On | Ask in chat when a forced move would send an ally into something and hurt them. |
 | Allow Allies to Dodge | Off | Allow smaller allies to get out of the way of big enemies using a chat confirmation prompt. Requires Friendly Fire Confirmation. |
 
@@ -349,7 +351,7 @@ While Draw Steel: Target Damage is active, Damage Buttons Follow Your Target and
 | Wiggly Lines for Push/Pull | Off | A push or a pull you draw by hand does not have to travel in a straight line. Strictly against the rules, but it is fun, so it is here. |
 | Corpses Block Movement | Off | Creatures that have fallen still block forced movement, and cannot be shifted out of the way. |
 | Below the Ground Counts as Burrowing | On | A creature at a negative elevation cannot be moved by force, since it counts as burrowing. Turn this off on maps whose ground goes below elevation 0. A creature with the Burrow status is still safe either way. |
-| Burrow and Fly Statuses Decide | Off | The Burrow and Fly statuses settle how a creature is moved, whatever its elevation: a burrowing creature cannot be moved by force at all, and a flying one is always moved up or down rather than across. |
+| Burrow and Fly Statuses Decide | Off | The Burrow and Fly statuses settle how a creature is moved, whatever its elevation: a burrowing creature cannot be moved by force at all, and a flying one is always moved up or down rather than across. A flying creature is one with the Fly status that can fly, see Fly Status Counts as Flying. |
 
 ### Buttons
 

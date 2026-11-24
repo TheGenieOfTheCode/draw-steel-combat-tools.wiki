@@ -32,15 +32,15 @@ Every fall goes through Draw Steel's own falling chat message and its **Fall** b
 1. The distance fallen, in squares, is the drop from where the creature ends up to the ground or the top of whatever stands beneath it. The ground follows CTLib **Terrain** regions and DS Terrain Designer heights, so a creature lands on top of a solid block or at the bottom of a pit. On a scene without levels, a creature above the ground falls to the ground.
 2. The creature's **Agility** is taken off that distance, along with any **Fall Reduction** set in the panel and anything a trigger takes off or adds.
 3. If 2 or more squares remain, the creature takes 2 damage per square, up to the **Fall Damage Cap**, and lands prone.
-4. A creature that can fly or hover does not fall.
+4. A creature that can fly does not fall: it has a fly speed or Hover, and it isn't prone, restrained or at speed 0. The Flying condition alone doesn't count, as in the core Draw Steel system, unless **Fly Status Counts as Flying** is on.
 
 A trigger can also catch a creature, so it lands safely with no damage, or stop the fall in the air. A fall onto a breakable tile can break it, the same way a collision does.
 
-With **Resolve Falls Automatically** on, the fall resolves as soon as the message appears. The creature's Agility reduction is taken off as the system's own edit, then it drops, takes the damage and lands prone. The Fall button shows it as applied, its tooltip lists the result, and the small segment beside it undoes the fall. With the setting off, click **Fall** to resolve it, which also gives the Director a moment to check the fall first. A creature driven into the ground always falls straight away.
+With **Resolve Falls Automatically** on, the fall resolves as soon as the message appears. The creature's Agility reduction is taken off as the system's own edit, then it drops, takes the damage and lands prone. The Fall button shows it as applied, its tooltip lists the result, and the small segment beside it undoes the fall. With the setting off, click **Fall** to resolve it, which also gives the Director a moment to check the fall first. Falls from forced movement always resolve straight away, as part of the move.
 
 Changing a fall with the system's **Modify Fall** applies the new damage.
 
-During combat, a creature left in the air falls straight away, for example when a flying creature loses its flight, instead of at the end of its turn.
+During combat, a creature left in the air falls straight away, for example after moving or teleporting into the air, or when a flying creature loses its flight, instead of at the end of its turn. **When Creatures Fall** can leave those falls to the end of the creature's turn, as the core Draw Steel system does on its own. Falls from forced movement always happen as part of the forced movement.
 
 The **Apply Fall** macro is the exception: it drops the selected creature at once and posts a chat message of its own, with the distance, the reductions, the damage and an Undo.
 
@@ -61,7 +61,9 @@ Check **No Fall Damage** in the panel to skip fall damage for this move regardle
 | Setting | Default | What It Does |
 |---|---|---|
 | Fall Damage Cap | 50 | The most damage one fall can deal |
-| Resolve Falls Automatically | On | Resolve every falling chat message as soon as it appears, with an Undo button. Off leaves the Fall button to click |
+| Resolve Falls Automatically | On | Resolve every falling chat message as soon as it appears, with an Undo button. Off leaves the Fall button to click. Forced movement falls always resolve |
+| When Creatures Fall | Right After They Move | When an airborne creature checks if it falls during combat: right after it moves or teleports, or at the end of its turn |
+| Fly Status Counts as Flying | Off | The Fly status alone keeps a creature in the air and lets forced movement move it up or down |
 
 ## Related Pages
 
